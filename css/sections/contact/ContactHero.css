@@ -1,0 +1,57 @@
+/* Figma: Contact Us S1 hero band (2609:2775, y 0–600). See ContactHero.tsx.
+   1440: pink-50, 600 tall. Guides at y 96 (24 under the header) and y 432; the text centred, top at y 176 (80 below
+   the upper guide); 168px below the lower guide, where the contact card starts.
+   Uniform hero heights (owner, 2 Dec 2026; note 2781:3604): the pink band and grid now run to y 840 (was 600), so the
+   band ends behind the card's lower half; the text and the card don't move. */
+.ContactHero_hero {
+  --guide-out: 0px; /* the guides are the band's own edges */
+  --hero-cross: var(--neutral-950); /* ink crosshairs (Figma 2623:2871) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 24px) 0 408px; /* 840 − 432 */
+  background: var(--pink-50);
+}
+
+/* The band between the guides: 336 tall (y 96–432). */
+.ContactHero_band {
+  position: relative; /* no z-index: the guides (z −2) stay in the hero's stacking context */
+  height: 336px;
+}
+.ContactHero_inner {
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Text: centred, 720 max ── */
+.ContactHero_text { max-width: 720px; margin: 0 auto; padding-top: 80px; text-align: center; }
+.ContactHero_title {
+  font-size: clamp(48px, 4.45vw, 64px); /* Display/Desktop 64/68, −2.5% */
+  line-height: 1.0625;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+}
+.ContactHero_body { margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--neutral-800); text-wrap: balance; } /* Body LG */
+
+/* ── Below 1024 (not designed): as phones, wider; the card starts on the lower guide, 96 above the end of the pink ── */
+@media (max-width: 1023px) {
+  .ContactHero_hero { padding: calc(var(--header-h) + 24px) 0 96px; } /* below 1024 the hero follows its content */
+  .ContactHero_band { height: auto; padding: 48px 0 56px; }
+  .ContactHero_inner { max-width: 720px; }
+  .ContactHero_text { max-width: 600px; padding-top: 0; }
+  .ContactHero_title { font-size: clamp(40px, 6vw, 56px); }
+  .ContactHero_body { margin-top: 20px; font-size: 18px; line-height: 28px; }
+}
+/* ── Phones: Figma Contact Us — Mobile 390 (2699:3505). Guides at y 76 and 324 (the band's edges); the text 36 below
+   the top guide; the card starts on the lower guide, so the hero runs 96 under it (pink-50 to y 420). ── */
+@media (max-width: 599px) {
+  .ContactHero_hero { --gutter: 24px; padding: calc(var(--header-h) + 12px) 0 96px; } /* 24px gutters */
+  .ContactHero_band { padding: 36px 0 40px; }
+  .ContactHero_text { max-width: none; }
+  .ContactHero_title { font-size: 38px; line-height: 44px; letter-spacing: -0.025em; } /* Display/Mobile 38/44 */
+  .ContactHero_body { margin-top: 16px; font-size: 18px; line-height: 28px; } /* Body LG/Mobile */
+}

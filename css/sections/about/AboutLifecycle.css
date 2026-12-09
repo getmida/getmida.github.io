@@ -1,0 +1,146 @@
+/* Figma: About Us v2 S5 Designed in from day one (2650:2967). See AboutLifecycle.tsx.
+   A 1440 × 1060 stage in Figma coordinates, centred and scaled down in steps below 1280. */
+.AboutLifecycle_section { overflow: clip; background: var(--pink-50); }
+.AboutLifecycle_wrap {
+  --s: 1;
+  position: relative;
+  height: calc(1060px * var(--s));
+}
+@media (max-width: 1279px) { .AboutLifecycle_wrap { --s: 0.84; } }
+@media (max-width: 1099px) { .AboutLifecycle_wrap { --s: 0.74; } }
+.AboutLifecycle_stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 1060px;
+  margin-left: -720px;
+  transform: scale(var(--s));
+  transform-origin: 50% 0;
+}
+
+.AboutLifecycle_label {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  right: 0;
+  /* H1 48/56, −2% (owner, 1 Dec 2026: "still small, make it bigger"; Figma 2650:2968, note 2656:2974).
+     Counter-scaled so it stays 48px when the stage is scaled down below 1280. */
+  font-size: calc(48px / var(--s));
+  line-height: calc(56px / var(--s));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--pink-700);
+}
+.AboutLifecycle_statement {
+  position: absolute;
+  top: 552px;
+  left: 370px;
+  width: 700px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.54px; /* H2 */
+  text-align: center;
+  color: var(--neutral-950);
+}
+
+/* ── Arc: centre (720, 820), r 500 ── */
+.AboutLifecycle_arc { position: absolute; inset: 0; overflow: visible; pointer-events: none; } /* over the text: keep it selectable */
+.AboutLifecycle_arcTrack { stroke: rgba(12, 16, 23, 0.15); stroke-width: 1.5; }
+.AboutLifecycle_arcProgress { stroke: var(--pink-500); stroke-width: 3; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+
+/* ── Stages: each li sits on its node's centre; the card is placed around it ── */
+.AboutLifecycle_stages { list-style: none; }
+.AboutLifecycle_item { position: absolute; width: 0; height: 0; }
+.AboutLifecycle_s1 { left: 220px; top: 820px; }
+.AboutLifecycle_s2 { left: 366.4px; top: 466.4px; }
+.AboutLifecycle_s3 { left: 720px; top: 320px; }
+.AboutLifecycle_s4 { left: 1073.6px; top: 466.4px; }
+.AboutLifecycle_s5 { left: 1220px; top: 820px; }
+
+.AboutLifecycle_node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pink-500);
+  box-shadow: 0 0 0 3px var(--white);
+  transform: translate(-50%, -50%);
+  transition: width 250ms var(--ease-out), height 250ms var(--ease-out), background-color 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+}
+/* The current stage: 22px, the white ring, then a 48px halo (pink-500 18%) under it. */
+.AboutLifecycle_item[data-stage="current"] .AboutLifecycle_node {
+  width: 22px;
+  height: 22px;
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 13px rgba(237, 15, 132, 0.18);
+}
+.AboutLifecycle_item[data-stage="upcoming"] .AboutLifecycle_node { background: var(--white); box-shadow: inset 0 0 0 2px rgba(12, 16, 23, 0.35); }
+
+.AboutLifecycle_card { position: absolute; display: flex; flex-direction: column; gap: 6px; white-space: nowrap; }
+.AboutLifecycle_s1 .AboutLifecycle_card,
+.AboutLifecycle_s5 .AboutLifecycle_card { top: 24px; left: 0; align-items: center; transform: translateX(-50%); }
+.AboutLifecycle_s3 .AboutLifecycle_card { bottom: 24px; left: 0; align-items: center; transform: translateX(-50%); }
+.AboutLifecycle_s2 .AboutLifecycle_card { top: -47.4px; right: 24.4px; align-items: flex-end; }
+.AboutLifecycle_s4 .AboutLifecycle_card { top: -47.4px; left: 24.4px; align-items: flex-start; }
+
+.AboutLifecycle_head { display: flex; align-items: center; gap: 8px; }
+.AboutLifecycle_num { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-700); }
+.AboutLifecycle_name { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--neutral-950); } /* H4 */
+.AboutLifecycle_note { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.AboutLifecycle_chips { display: flex; gap: 6px; }
+.AboutLifecycle_chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .AboutLifecycle_node { transition: none; }
+}
+
+/* ── Below 1024: Figma MA-S5 (phone, 390 × 860): label · 24 · statement 28/36 · 24 · the stages as a vertical list,
+   rows 26 apart (58 tall; Recovery 82 with its note). Nodes centred 12 in from the list's edge and 11 below each row's
+   top; the text 44 in. The rail runs node to node: pink-500 3px through the passed stages up to the current one,
+   then neutral-950 15% 1.5px. */
+@media (max-width: 1023px) {
+  .AboutLifecycle_section { padding: 72px var(--gutter); }
+  .AboutLifecycle_wrap { height: auto; max-width: 720px; margin: 0 auto; }
+  .AboutLifecycle_stage { position: static; width: auto; height: auto; margin: 0; transform: none; }
+  .AboutLifecycle_label { position: static; font-size: 32px; line-height: 40px; letter-spacing: -0.015em; text-align: left; } /* H1/Mobile (2704:3552) */
+  .AboutLifecycle_statement { position: static; width: auto; margin-top: 24px; font-size: 28px; line-height: 36px; letter-spacing: -0.34px; text-align: left; }
+  .AboutLifecycle_arc { display: none; }
+  .AboutLifecycle_stages { display: flex; flex-direction: column; gap: 26px; margin-top: 24px; padding-left: 44px; }
+  .AboutLifecycle_item { position: relative; left: auto; top: auto; width: auto; height: auto; }
+  /* The rail segment from this node to the next. */
+  .AboutLifecycle_item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 11px;
+    left: -32.75px;
+    width: 1.5px;
+    height: calc(100% + 26px);
+    background: rgba(12, 16, 23, 0.15);
+  }
+  .AboutLifecycle_item[data-stage="passed"]:not(:last-child)::after { left: -33.5px; width: 3px; background: var(--pink-500); }
+  .AboutLifecycle_stages { isolation: isolate; }
+  .AboutLifecycle_node { top: 11px; left: -32px; }
+  .AboutLifecycle_card,
+  .AboutLifecycle_s1 .AboutLifecycle_card,
+  .AboutLifecycle_s2 .AboutLifecycle_card,
+  .AboutLifecycle_s3 .AboutLifecycle_card,
+  .AboutLifecycle_s4 .AboutLifecycle_card,
+  .AboutLifecycle_s5 .AboutLifecycle_card { position: static; align-items: flex-start; transform: none; white-space: normal; }
+  .AboutLifecycle_chips { flex-wrap: wrap; }
+}
+@media (max-width: 599px) {
+  .AboutLifecycle_section { --gutter: 24px; }
+}

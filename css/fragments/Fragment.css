@@ -1,0 +1,44 @@
+/* Shared shell for illustrative "data-ui" fragments (taste-skill: product-performs). */
+.Fragment_card {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-fragment);
+  overflow: hidden;
+  container-type: inline-size;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+.Fragment_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--neutral-50);
+}
+.Fragment_titleStack {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.Fragment_title { font-size: 15px; line-height: 24px; color: var(--neutral-950); }
+.Fragment_subtitle { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+
+.Fragment_pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.Fragment_success { background: var(--success-tint); color: var(--success); }
+.Fragment_muted { background: var(--neutral-100); color: var(--neutral-600); }
+.Fragment_tyche { background: var(--tyche-tint); color: var(--tyche); }
+
+@media (max-width: 599px) {
+  .Fragment_topbar { padding: 14px 16px; }
+}

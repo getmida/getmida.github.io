@@ -1,0 +1,362 @@
+/* Figma: Voice by Mida S3 Voice by Mida in action #in-action (2500:2210), player states 2504:2383. See VoiceInAction.tsx.
+   1440: H2 at 112 · the frame 48 below it (1240×712, a 16px border: as wide as the MidaOne video) · 112 below. Inside
+   the frame, a 1208×680 card. The card is a size container: below 1208 the poster and the player's chrome scale with
+   it (cqi = 1% of the card's width, so 56px at 1208 = 4.636cqi), and under 680 the poster stacks (not designed; the
+   proposal). */
+.VoiceInAction_section {
+  /* PROPOSED colours (not design-system variables yet), so they are local to this section, like the hero's. */
+  --voice-frame: #bde4fa; /* a deeper ai-tint */
+  --voice-navy: #0a1e4a;
+  --voice-blue: #1353ca;
+  background: var(--ai-tint);
+  padding: 112px 0;
+  scroll-margin-top: var(--header-h);
+}
+.VoiceInAction_inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.VoiceInAction_title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.54px;
+  color: var(--neutral-950);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ── The frame and the card ── */
+.VoiceInAction_frame {
+  width: min(1240px, 100%);
+  margin: 48px auto 0;
+  padding: 16px;
+  border-radius: 40px;
+  background: var(--voice-frame);
+  box-sizing: border-box;
+}
+.VoiceInAction_card {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--white);
+}
+
+/* ── Poster (before play, and again once the call ends): in flow, so it gives the card its 16:9 height ── */
+.VoiceInAction_poster {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 9;
+  background: var(--white);
+  cursor: pointer;
+  transition: opacity 240ms var(--ease-out), visibility 0s;
+}
+.VoiceInAction_card[data-started] .VoiceInAction_poster {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms var(--ease-out), visibility 0s linear 240ms;
+}
+.VoiceInAction_photo {
+  position: absolute;
+  top: 0;
+  left: 40.977%; /* 495 / 1208 */
+  width: 59.023%;
+  height: 100%;
+  object-fit: cover;
+}
+.VoiceInAction_fade {
+  position: absolute;
+  top: 0;
+  left: 40.977%;
+  width: 23.179%; /* 280 / 1208 */
+  height: 100%;
+  background: linear-gradient(to right, var(--white), rgba(255, 255, 255, 0));
+}
+.VoiceInAction_logo {
+  position: absolute;
+  top: 3.642cqi; /* 44 */
+  left: 4.636cqi; /* 56 */
+  width: max(72px, 8.346cqi); /* 100.815 × 56 */
+  height: auto;
+}
+/* The quote and the description, 360 wide, centred on the card's height. */
+.VoiceInAction_posterText {
+  position: absolute;
+  top: 50%;
+  left: 4.636cqi;
+  width: max(240px, 29.801cqi);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.325cqi, 16px);
+  transform: translateY(-50%);
+}
+/* H1/Desktop 48/56, -2%, in Voice navy */
+.VoiceInAction_quote {
+  font-size: clamp(28px, 3.974cqi, 48px);
+  line-height: 1.1667;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--voice-navy);
+}
+.VoiceInAction_description { font-size: 15px; line-height: 24px; color: var(--neutral-600); }
+
+/* 112px white play button, centred on the card, pink-600 triangle 36×40 set 4px right of centre (Figma's optical
+   offset), soft navy shadow. */
+.VoiceInAction_bigPlay {
+  --size: clamp(72px, 9.272cqi, 112px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(10, 30, 74, 0.22);
+  transform: translate(-50%, -50%);
+  transition: transform 160ms var(--ease-out), box-shadow 200ms ease;
+}
+.VoiceInAction_bigPlay img {
+  width: calc(var(--size) * 0.3214);
+  height: auto;
+  margin-left: calc(var(--size) * 0.0714);
+}
+.VoiceInAction_bigPlay:focus-visible { outline-offset: 4px; border-radius: 50%; }
+
+/* ── Player: under the poster until play, then the video with Figma's chrome over its empty top and bottom bands ── */
+.VoiceInAction_player {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--white);
+  outline: none;
+}
+.VoiceInAction_video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.VoiceInAction_callHeader {
+  position: absolute;
+  top: clamp(14px, 2.318cqi, 28px);
+  left: clamp(16px, 2.649cqi, 32px);
+  right: clamp(16px, 2.649cqi, 32px);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.VoiceInAction_identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-800);
+  white-space: nowrap;
+}
+.VoiceInAction_identity img { flex: none; width: 18.62px; height: 20px; }
+.VoiceInAction_identityText { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* Controls: 40 tall, 32 in from the card's edges. Toggle | 16 | progress | 16 | time | 16 | sound */
+.VoiceInAction_controls {
+  position: absolute;
+  left: clamp(16px, 2.649cqi, 32px);
+  right: clamp(16px, 2.649cqi, 32px);
+  bottom: clamp(14px, 2.649cqi, 32px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.VoiceInAction_toggle,
+.VoiceInAction_sound {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.VoiceInAction_toggle { background: var(--pink-600); }
+.VoiceInAction_sound { background: var(--neutral-100); }
+.VoiceInAction_toggle:focus-visible,
+.VoiceInAction_sound:focus-visible { border-radius: 50%; }
+
+.VoiceInAction_progress {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 24px;
+}
+.VoiceInAction_segments { display: flex; gap: 4px; width: 100%; }
+.VoiceInAction_segment {
+  flex-basis: 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--neutral-200);
+}
+.VoiceInAction_played {
+  display: block;
+  height: 100%;
+  background: var(--pink-500);
+  transform-origin: left center;
+}
+/* The native range input does the seeking (keyboard and pointer), invisible over the track. */
+.VoiceInAction_seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.VoiceInAction_progress:has(.VoiceInAction_seek:focus-visible) {
+  outline: 2px solid var(--pink-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.VoiceInAction_time {
+  flex: none;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-600);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The repeated caption: narrow cards only. */
+.VoiceInAction_liveCaption { display: none; }
+.VoiceInAction_spoken { color: var(--neutral-950); }
+.VoiceInAction_unspoken { color: var(--neutral-300); }
+.VoiceInAction_agent { font-weight: 500; color: var(--voice-blue); } /* as in the video */
+.VoiceInAction_borrower { font-weight: 500; color: var(--neutral-600); }
+
+/* ── Hover and press (pointer devices only for hover) ── */
+@media (hover: hover) and (pointer: fine) {
+  .VoiceInAction_poster:hover .VoiceInAction_bigPlay { box-shadow: 0 16px 40px rgba(10, 30, 74, 0.28); }
+  .VoiceInAction_toggle:hover { background: var(--pink-700); }
+  .VoiceInAction_sound:hover { background: var(--neutral-200); }
+}
+.VoiceInAction_bigPlay:active { transform: translate(-50%, -50%) scale(0.97); }
+.VoiceInAction_toggle:active,
+.VoiceInAction_sound:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .VoiceInAction_poster,
+  .VoiceInAction_card[data-started] .VoiceInAction_poster { transition: none; }
+  .VoiceInAction_bigPlay,
+  .VoiceInAction_toggle,
+  .VoiceInAction_sound { transition: none; }
+}
+
+/* ── Narrower cards (not designed; the proposal): the poster stacks, photo first with the play button over it, and
+   the player's header and controls sit above and below the video. ── */
+@container (max-width: 679px) {
+  .VoiceInAction_poster {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+  }
+  .VoiceInAction_card[data-started] .VoiceInAction_poster { display: none; }
+  .VoiceInAction_photo {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-position: 50% 30%;
+  }
+  .VoiceInAction_fade { display: none; }
+  .VoiceInAction_bigPlay { top: 40cqi; } /* the photo's centre: 5:4 → 80cqi tall */
+  .VoiceInAction_logo {
+    position: static;
+    width: 79px; /* 44 tall */
+    margin: 20px 20px 0;
+  }
+  .VoiceInAction_posterText {
+    position: static;
+    width: auto;
+    padding: 16px 20px 24px;
+    transform: none;
+  }
+  .VoiceInAction_quote { font-size: 28px; line-height: 34px; letter-spacing: -0.56px; }
+
+  .VoiceInAction_player { display: none; }
+  .VoiceInAction_card[data-started] .VoiceInAction_player {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .VoiceInAction_callHeader { position: static; padding: 14px 16px; }
+  .VoiceInAction_video { height: auto; aspect-ratio: 16 / 9; }
+  .VoiceInAction_liveCaption {
+    display: block;
+    min-height: 88px; /* three 28px lines plus the 4px padding (border-box), so the controls don't jump */
+    padding: 4px 16px 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    letter-spacing: -0.1px;
+  }
+  .VoiceInAction_controls {
+    position: static;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+    padding: 12px 16px 16px;
+  }
+  .VoiceInAction_progress { order: -1; flex-basis: 100%; }
+  .VoiceInAction_sound { margin-left: auto; }
+}
+@container (max-width: 359px) {
+  .VoiceInAction_liveCaption { min-height: 116px; } /* the longest caption page runs to four lines here */
+}
+@container (max-width: 299px) {
+  .VoiceInAction_liveCaption { min-height: 144px; } /* and five on the narrowest phones */
+}
+
+@media (max-width: 1023px) {
+  .VoiceInAction_section { padding: 72px 0; }
+  .VoiceInAction_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .VoiceInAction_frame { margin-top: 40px; padding: 12px; border-radius: 32px; }
+  .VoiceInAction_card { border-radius: 20px; }
+}
+/* The poster's text below the frame: phones only. */
+.VoiceInAction_phoneText { display: none; }
+
+/* ── Phone: Figma Voice by Mida — Mobile 390, MV-S4 (2707:3606, 390 × 538) ──
+   H2/Mobile left · 24 · the frame (342 wide: the desktop frame and poster at the card's scale, so the border is 4.4
+   and the radii 11 / 6.6) showing only the photo, its fade and the play button (9.272cqi, ~31px) · 24 · the quote
+   (20/28, Voice navy) · 8 · the description (16/26). Once playing, the player stacks as on narrow cards. */
+@media (max-width: 599px) {
+  .VoiceInAction_inner { padding: 0 24px; }
+  .VoiceInAction_title { font-size: 28px; line-height: 36px; letter-spacing: -0.336px; text-align: left; }
+  .VoiceInAction_frame { margin-top: 24px; padding: 4.4px; border-radius: 11px; }
+  .VoiceInAction_card { border-radius: 6.6px; }
+  .VoiceInAction_poster { display: block; aspect-ratio: 16 / 9; }
+  .VoiceInAction_photo { position: absolute; width: 59.023%; height: 100%; aspect-ratio: auto; object-position: 50% 50%; }
+  .VoiceInAction_fade { display: block; }
+  .VoiceInAction_logo,
+  .VoiceInAction_posterText { display: none; }
+  .VoiceInAction_bigPlay { --size: 9.272cqi; top: 50%; box-shadow: 0 3.3px 8.8px rgba(10, 30, 74, 0.22); }
+  .VoiceInAction_phoneText { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .VoiceInAction_phoneQuote { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.1px; color: var(--voice-navy); }
+  .VoiceInAction_phoneDescription { font-size: 16px; line-height: 26px; color: var(--neutral-600); }
+}

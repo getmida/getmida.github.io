@@ -1,0 +1,169 @@
+/* Figma: S3 Our solutions (25:184); mobile M-S3 (2149:1125). */
+.OtherSolutions_section {
+  background: var(--white);
+  padding: 112px 0;
+}
+
+/* Section header (25:185): H2 560 | intro 520, bottom-aligned, 1240 wide. */
+.OtherSolutions_header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.OtherSolutions_title {
+  flex: 0 1 560px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.OtherSolutions_intro {
+  flex: 0 1 520px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+
+/* Panels: 1312 wide (64 inset at 1440), 24 apart, radius 32. */
+.OtherSolutions_panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1312px;
+  margin: 64px auto 0;
+  padding: 0 max(16px, calc(var(--gutter) - 36px));
+  box-sizing: content-box;
+}
+
+/* Every panel is text | fragment; .flip puts the fragment on the left (Voice by Mida, Recovery) while the DOM keeps
+   the text first for reading order. The fragment column is the fragment's own width: each fragment is drawn at its
+   640px Figma size and zoomed by --frag-s (min of a width step and, for Voice by Mida, a height step), so it is pixel-exact
+   at 1440 and scales as one piece below that. */
+.OtherSolutions_panel {
+  --fs-w: 1;
+  --fs-h: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.OtherSolutions_flip { grid-template-columns: auto minmax(0, 1fr); }
+.OtherSolutions_flip .OtherSolutions_fragment { grid-column: 1; grid-row: 1; }
+.OtherSolutions_flip .OtherSolutions_text { grid-column: 2; grid-row: 1; }
+
+.OtherSolutions_fragment {
+  width: 640px;
+  zoom: min(var(--fs-w), var(--fs-h));
+}
+
+/* Panel geometry at 1440 (Figma): text column 450 / 474 / 516, fragment 640. */
+.OtherSolutions_midaone { background: var(--pink-50); padding: 56px 72px 56px 112px; column-gap: 38px; }      /* 2206:1523, 548 tall */
+.OtherSolutions_ai { background: var(--ai-tint); padding: 56px 112px 56px 72px; column-gap: 38px; }            /* 25:188, 730 tall */
+.OtherSolutions_collect { background: var(--collect-tint); padding: 56px 72px 56px 112px; column-gap: 38px; }  /* 2206:1563, 559 tall */
+.OtherSolutions_recovery {                                                                                      /* 25:201, 603 tall */
+  background: var(--recovery-tint);
+  padding: 95px 71px 94px;
+  column-gap: 56px;
+  align-items: start;
+}
+.OtherSolutions_tyche { background: var(--tyche-tint); padding: 69px 32px 69px 80px; column-gap: 44px; }      /* 25:214, 607 tall */
+/* Tyche's text column sits 27px below the fragment's top (y 96, level with Recovery's), not centred. */
+@media (min-width: 1440px) {
+  .OtherSolutions_tyche { align-items: start; }
+  .OtherSolutions_tyche .OtherSolutions_text { margin-top: 27px; }
+}
+
+/* Stacking cards (StackedPanels.tsx), per Figma build note 25:235: stepped sticky tops 96 / 112 / 128 / 144 / 160px
+   (clears the header when it reappears), so covered panels peek out above as a staircase;
+   GSAP scales the covered ones down. */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .OtherSolutions_panel { position: -webkit-sticky; position: sticky; top: 96px; will-change: transform; }
+  .OtherSolutions_panel:nth-child(2) { top: 112px; }
+  .OtherSolutions_panel:nth-child(3) { top: 128px; }
+  .OtherSolutions_panel:nth-child(4) { top: 144px; }
+  .OtherSolutions_panel:nth-child(5) { top: 160px; }
+  /* Runway after the last card. StackedPanels gives the shorter panels a margin-bottom that lines their bottoms up
+     with the tallest pinned one (Voice by Mida: 112 + 730), so this spacer is pure hold: ≈ 24 gap + 116 = 140px before
+     the stack leaves together. Must be content (not padding): sticky elements can't enter padding. */
+  .OtherSolutions_panels::after {
+    content: "";
+    flex-shrink: 0;
+    height: 116px;
+  }
+}
+
+/* Voice by Mida: the call card (523 tall) sits centred in Figma's 618 fragment slot, so the panel stays 730 tall. On shorter
+   screens the slot scales down so the pinned panel fits below its 112px pin line (panel = 112 + 618 × scale). */
+.OtherSolutions_callSlot { display: flex; align-items: center; min-height: 618px; }
+@media (max-height: 860px) { .OtherSolutions_ai { --fs-h: 0.9; } }   /* ≤ 860: 668 */
+@media (max-height: 800px) { .OtherSolutions_ai { --fs-h: 0.85; } }  /* ≤ 800: 637 */
+@media (max-height: 760px) { .OtherSolutions_ai { --fs-h: 0.8; } }   /* ≤ 760: 606 */
+
+.OtherSolutions_text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+.OtherSolutions_headline {
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 52px;
+  letter-spacing: -0.76px;
+}
+.OtherSolutions_copy {
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+
+/* Names: product logos at their Figma sizes. Collections and Recovery show their names in text instead
+   (Figma 2465:2097/2098, 26 Nov 2026): H3, 24/32 Medium; H4 18/26 on phones (2465:2099/2100). */
+/* Collections and Recovery are names in text, set at logo scale (40/48, −1%; the logos are 45–59 tall) and in their
+   offering accent, so they read as names rather than a second headline (Figma S3 update, 28 Nov 2026). */
+.OtherSolutions_name { font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -0.4px; color: var(--neutral-950); }
+.OtherSolutions_nameCollect { color: var(--collect); }
+.OtherSolutions_nameRecovery { color: var(--recovery); }
+.OtherSolutions_logoMidaone { width: 163px; height: 45px; object-fit: contain; }
+.OtherSolutions_logoVoice { width: 115.1px; height: 64px; object-fit: contain; }
+.OtherSolutions_logoTyche { width: 189px; height: 58.66px; object-fit: contain; }
+
+/* ── Below 1440 the panels narrow: one shared layout, fragments zoomed down in steps so the text keeps ≥ 370px. ── */
+@media (max-width: 1439px) {
+  .OtherSolutions_panel { --fs-w: 0.9; padding: 48px 56px; column-gap: 48px; align-items: center; }
+}
+@media (max-width: 1279px) {
+  .OtherSolutions_panel { --fs-w: 0.8; }
+  .OtherSolutions_text { gap: 24px; }
+  .OtherSolutions_headline { font-size: 32px; line-height: 42px; letter-spacing: -0.64px; }
+  .OtherSolutions_copy { font-size: 18px; line-height: 28px; }
+}
+@media (max-width: 1151px) {
+  .OtherSolutions_panel { --fs-w: 0.72; }
+}
+
+/* ── Tablet + mobile (M-S3, 2149:1125): text-only panels, illustrations hidden (owner's call). ── */
+@media (max-width: 1023px) {
+  .OtherSolutions_section { padding: 72px 0; }
+  .OtherSolutions_header { flex-direction: column; align-items: stretch; gap: 16px; }
+  .OtherSolutions_title { flex: none; font-size: 28px; line-height: 36px; letter-spacing: -0.336px; }
+  .OtherSolutions_intro { flex: none; font-size: 16px; line-height: 26px; }
+  .OtherSolutions_panels { gap: 16px; margin-top: 40px; padding: 0 var(--gutter); }
+
+  .OtherSolutions_panel { display: block; padding: 28px 24px; }
+  .OtherSolutions_fragment { display: none; }
+  .OtherSolutions_text { gap: 16px; max-width: 600px; }
+  .OtherSolutions_headline { font-size: 24px; line-height: 32px; letter-spacing: -0.12px; }
+  .OtherSolutions_copy { font-size: 16px; line-height: 26px; }
+
+  .OtherSolutions_logoMidaone { width: 130px; height: 36px; }
+  .OtherSolutions_logoVoice { width: 100.7px; height: 56px; }
+  .OtherSolutions_name { font-size: 32px; line-height: 40px; letter-spacing: -0.32px; }
+}

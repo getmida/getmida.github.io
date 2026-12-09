@@ -1,0 +1,90 @@
+/* Desktop: factors (196) → connectors (28) → strategy (368), exactly as the 640 frame. */
+.RecoveryStrategy_body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 196px 28px minmax(0, 1fr);
+  align-items: center;
+  padding: 24px;
+}
+.RecoveryStrategy_connector {
+  position: absolute;
+  left: 220px;
+}
+
+.RecoveryStrategy_factors {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+.RecoveryStrategy_factor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 64px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--neutral-50);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.RecoveryStrategy_factor dt { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.RecoveryStrategy_factor dd { margin: 0; font-size: 15px; line-height: 24px; color: var(--neutral-950); }
+
+.RecoveryStrategy_strategy {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--recovery-tint);
+}
+.RecoveryStrategy_strategyTitle {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--recovery);
+}
+.RecoveryStrategy_steps { display: flex; flex-direction: column; gap: 10px; }
+.RecoveryStrategy_step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.RecoveryStrategy_note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--pink-700);
+}
+
+/* Narrow: stack factors in a 2-col grid above the strategy, drop the connectors. */
+@container (max-width: 600px) {
+  .RecoveryStrategy_body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+  .RecoveryStrategy_connector { display: none; }
+  .RecoveryStrategy_factors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 8px;
+    gap: 8px;
+  }
+  .RecoveryStrategy_factor { height: auto; white-space: normal; }
+  .RecoveryStrategy_strategy { grid-column: 1; padding: 14px; }
+  .RecoveryStrategy_step { white-space: normal; }
+}

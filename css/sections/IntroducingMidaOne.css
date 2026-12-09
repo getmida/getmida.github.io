@@ -1,0 +1,424 @@
+/* Figma 90:389 + build note 91:417 — S2 Introducing MidaOne (motion stage). White ground, 1389 tall at 1440. */
+.IntroducingMidaOne_section {
+  background: var(--white);
+  padding: 112px var(--gutter) 106px;
+}
+
+/* ── Header: centred, 880 ── */
+.IntroducingMidaOne_header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+.IntroducingMidaOne_title {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 56px;
+  letter-spacing: -0.96px;
+  text-wrap: balance;
+}
+.IntroducingMidaOne_body {
+  max-width: 760px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+.IntroducingMidaOne_cta { margin-top: 32px; } /* Figma: 24 gap + 8 spacer + 24 gap between body and button */
+
+/* ── Chapter list: 4 × 280 columns, 30 gap, rail through node centres ── */
+.IntroducingMidaOne_chapters {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 280px);
+  justify-content: space-between;
+  max-width: 1210px;
+  margin: 64px auto 0;
+}
+.IntroducingMidaOne_rail {
+  position: absolute;
+  top: 19px;
+  left: 140px;
+  right: 140px;
+  height: 2px;
+  background: var(--pink-300);
+}
+.IntroducingMidaOne_railFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  max-width: 100%;
+  background: var(--pink-600);
+  transition: width 900ms var(--ease-out);
+}
+.IntroducingMidaOne_chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-weight: 500;
+}
+.IntroducingMidaOne_node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--pink-600);
+  border-radius: 20px;
+  background: var(--white);
+  transition: background-color 400ms var(--ease-out);
+}
+.IntroducingMidaOne_node img { transition: filter 400ms var(--ease-out); }
+.IntroducingMidaOne_chapterNum {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #7a818c;
+  transition: color 400ms var(--ease-out);
+}
+.IntroducingMidaOne_chapterName {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-600);
+  transition: color 400ms var(--ease-out);
+}
+.IntroducingMidaOne_chapter[aria-current] .IntroducingMidaOne_node { background: var(--pink-600); }
+.IntroducingMidaOne_chapter[aria-current] .IntroducingMidaOne_node img { filter: brightness(0) invert(1); }
+.IntroducingMidaOne_chapter[aria-current] .IntroducingMidaOne_chapterNum { color: var(--pink-600); }
+.IntroducingMidaOne_chapter[aria-current] .IntroducingMidaOne_chapterName { color: var(--neutral-950); }
+
+/* Static list (with the launch film): no active chapter, all nodes in the resting state. */
+.IntroducingMidaOne_chaptersStatic .IntroducingMidaOne_chapterNum { color: var(--pink-600); }
+.IntroducingMidaOne_chaptersStatic .IntroducingMidaOne_chapterName { color: var(--neutral-950); }
+
+.IntroducingMidaOne_stageWrap {
+  max-width: 1240px;
+  margin: 16px auto 0;
+}
+
+/* ═══ Video version (Figma 90:389 "video — see build note", note 91:417) ════════════════════════════════
+   Section ground = the film's own ground #090F16 (a literal: Neutral 950 #0C1017 leaves a visible seam), so the
+   frameless video blends in. 1515 tall at 1440: header 112 → 442, video 556 → 1254, controls 1287 → 1323. */
+.IntroducingMidaOne_section { background: #090f16; padding-bottom: 192px; }
+.IntroducingMidaOne_title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--white);
+}
+/* Line 1: "Introducing" + the on-dark MidaOne logo, baseline-aligned, 20 apart. The logo is sized in em
+   (67.08 / 48) so it scales with the heading on smaller screens. */
+.IntroducingMidaOne_titleLine1 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4167em; /* 20px at 48 */
+}
+.IntroducingMidaOne_titleLogo {
+  display: block;
+  height: 1.3975em;
+  width: auto;
+}
+.IntroducingMidaOne_titleLine2 { display: block; }
+.IntroducingMidaOne_body { color: var(--neutral-300); }
+.IntroducingMidaOne_section .IntroducingMidaOne_stageWrap { margin-top: 103px; } /* header ends 470, video starts 573 */
+
+/* 1240 × 698 (16:9), radius 24, no border, shadow or player chrome. */
+.IntroducingMidaOne_videoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #090f16; /* the film's ground, so nothing flashes before it loads */
+}
+.IntroducingMidaOne_video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.IntroducingMidaOne_videoFrame + .IntroducingMidaOne_controls { margin-top: 33px; }
+@media (max-width: 1023px) {
+  .IntroducingMidaOne_section .IntroducingMidaOne_stageWrap { margin-top: 56px; }
+  .IntroducingMidaOne_videoFrame { border-radius: 16px; }
+  .IntroducingMidaOne_videoFrame + .IntroducingMidaOne_controls { margin-top: 20px; }
+}
+
+/* ── Retired motion stage (kept for reference; markup commented out in IntroducingMidaOne.tsx) ──
+   1240×620 design canvas, scaled to fit (--k set by ResizeObserver). */
+.IntroducingMidaOne_frame {
+  --k: 1;
+  position: relative;
+  height: calc(620px * var(--k));
+  overflow: hidden;
+}
+.IntroducingMidaOne_stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1240px;
+  height: 620px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+.IntroducingMidaOne_dots, .IntroducingMidaOne_paths {
+  position: absolute;
+  inset: 0;
+  width: 1240px;
+  height: 620px;
+  max-width: none;
+}
+/* Edges fade to the section ground so the stage has no visible frame (Figma 90:439). */
+.IntroducingMidaOne_edgeFade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 620px 310px at 50% 50%, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 45%, #fff 100%);
+}
+
+/* Halo rings turn slowly, in opposite directions */
+.IntroducingMidaOne_halo { position: absolute; max-width: none; }
+.IntroducingMidaOne_halo420 { left: 410px; top: 100px; width: 420px; height: 420px; animation: IntroducingMidaOne_spin 90s linear infinite; }
+.IntroducingMidaOne_halo300 { left: 470px; top: 160px; width: 300px; height: 300px; animation: IntroducingMidaOne_spin 70s linear infinite reverse; }
+@keyframes IntroducingMidaOne_spin { to { transform: rotate(360deg); } }
+
+/* Pulses travel along each data path from its card into the hub (curves fitted to the Figma dashes). */
+.IntroducingMidaOne_pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  offset-rotate: 0deg;
+  offset-anchor: 50% 50%;
+  animation: IntroducingMidaOne_travel 3000ms linear infinite;
+  opacity: 0;
+}
+.IntroducingMidaOne_pulse img { width: 26px; height: 26px; }
+.IntroducingMidaOne_pulse0 { offset-path: path("M400 131 C446 131 446 282 492.5 282"); }
+.IntroducingMidaOne_pulse1 { offset-path: path("M840 131 C794 131 794 282 747.5 282"); animation-delay: -750ms; }
+.IntroducingMidaOne_pulse2 { offset-path: path("M400 471 C446 471 446 338 492.5 338"); animation-delay: -1500ms; }
+.IntroducingMidaOne_pulse3 { offset-path: path("M840 471 C794 471 794 338 747.5 338"); animation-delay: -2250ms; }
+@keyframes IntroducingMidaOne_travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.55; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+/* The active chapter's pulse is the bright one. */
+.IntroducingMidaOne_pulse[data-active] { animation-name: IntroducingMidaOne_travelActive; }
+@keyframes IntroducingMidaOne_travelActive {
+  0% { offset-distance: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Hub — MidaOne */
+.IntroducingMidaOne_hub {
+  position: absolute;
+  left: 492.5px;
+  top: 237.64px;
+  width: 255px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 32px 24px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 56, 0.06), 0 16px 40px rgba(1, 28, 56, 0.08);
+}
+.IntroducingMidaOne_hubLogo { width: 162.4px; height: 44.72px; }
+.IntroducingMidaOne_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--success-tint);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--neutral-800);
+  white-space: nowrap;
+}
+.IntroducingMidaOne_statusDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.IntroducingMidaOne_statusDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--success);
+  animation: IntroducingMidaOne_ping 3000ms var(--ease-out) infinite;
+}
+@keyframes IntroducingMidaOne_ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  60%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Capability chips: the active one lifts and picks up a pink edge; data updates in sequence 01 → 04. */
+.IntroducingMidaOne_chip {
+  position: absolute;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 56, 0.06), 0 16px 40px rgba(1, 28, 56, 0.08);
+  transition: transform 500ms var(--ease-out), border-color 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+.IntroducingMidaOne_chip[data-active] {
+  transform: translateY(-6px);
+  border-color: var(--pink-300);
+  box-shadow: 0 4px 10px rgba(209, 12, 118, 0.08), 0 24px 48px rgba(1, 28, 56, 0.12);
+}
+.IntroducingMidaOne_chipTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+.IntroducingMidaOne_chipIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--pink-50);
+}
+.IntroducingMidaOne_chipRow { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.IntroducingMidaOne_chipText { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.IntroducingMidaOne_chipTitle { font-size: 17px; font-weight: 500; line-height: 28px; color: var(--neutral-950); }
+.IntroducingMidaOne_chipMeta { font-size: 14px; line-height: 20px; color: var(--neutral-600); }
+.IntroducingMidaOne_tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  transition: transform 300ms var(--ease-out);
+}
+.IntroducingMidaOne_chip[data-active] .IntroducingMidaOne_tag { animation: IntroducingMidaOne_tagPop 500ms var(--ease-out); }
+@keyframes IntroducingMidaOne_tagPop {
+  0% { transform: scale(0.9); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.IntroducingMidaOne_green { background: var(--success-tint); color: var(--success); }
+.IntroducingMidaOne_ai { background: var(--ai-tint); color: var(--ai); }
+.IntroducingMidaOne_recovery { background: var(--recovery-tint); color: var(--recovery); }
+
+/* Pause everything continuous when not playing (off-screen, paused, or reduced motion). */
+.IntroducingMidaOne_section[data-playing="false"] .IntroducingMidaOne_halo,
+.IntroducingMidaOne_section[data-playing="false"] .IntroducingMidaOne_pulse,
+.IntroducingMidaOne_section[data-playing="false"] .IntroducingMidaOne_statusDot::after { animation-play-state: paused; }
+
+/* ── Controls ── */
+/* Dark pills on the video ground (Figma 93:545): neutral-950 fill, neutral-800 border, white label. */
+.IntroducingMidaOne_controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.IntroducingMidaOne_control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid var(--neutral-800);
+  border-radius: 999px;
+  background: var(--neutral-950);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--white);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.IntroducingMidaOne_control:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .IntroducingMidaOne_control:hover { background: var(--neutral-800); border-color: #3a3d42; }
+}
+.IntroducingMidaOne_control:focus-visible { outline-color: var(--pink-300); }
+
+/* Reduced motion: poster still (chapter 01), no continuous motion; Play is user-initiated. */
+@media (prefers-reduced-motion: reduce) {
+  .IntroducingMidaOne_railFill, .IntroducingMidaOne_node, .IntroducingMidaOne_node img, .IntroducingMidaOne_chapterNum, .IntroducingMidaOne_chapterName, .IntroducingMidaOne_chip, .IntroducingMidaOne_control { transition: none; }
+  .IntroducingMidaOne_chip[data-active] .IntroducingMidaOne_tag { animation: none; }
+}
+
+/* ── Narrower desktops: chapter columns shrink ── */
+@media (max-width: 1279px) {
+  .IntroducingMidaOne_chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .IntroducingMidaOne_rail { left: 12.5%; right: 12.5%; }
+  .IntroducingMidaOne_chapterName { font-size: 15px; line-height: 22px; }
+}
+
+/* ── Mobile: vertical numbered list; stage = hub on top, cards stacked underneath ── */
+@media (max-width: 1023px) {
+  .IntroducingMidaOne_section { padding: 80px var(--gutter); }
+  .IntroducingMidaOne_title { font-size: 32px; line-height: 40px; letter-spacing: -0.64px; }
+  .IntroducingMidaOne_body { font-size: 18px; line-height: 28px; }
+
+  .IntroducingMidaOne_chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 420px;
+    margin-top: 48px;
+  }
+  .IntroducingMidaOne_rail { top: 20px; bottom: 20px; left: 19px; right: auto; width: 2px; height: auto; }
+  .IntroducingMidaOne_railFill { display: none; }
+  .IntroducingMidaOne_chapter {
+    display: grid;
+    grid-template-columns: 40px auto 1fr;
+    align-items: center;
+    grid-column-gap: 12px;
+    column-gap: 12px;
+    text-align: left;
+  }
+  .IntroducingMidaOne_chapterNum { margin: 0; }
+  .IntroducingMidaOne_chapterName { margin: 0; font-size: 17px; line-height: 24px; }
+
+  .IntroducingMidaOne_stageWrap { margin-top: 40px; }
+  .IntroducingMidaOne_frame { height: auto; overflow: hidden; } /* clips the halo rings, which are wider than a phone */
+  .IntroducingMidaOne_stage {
+    position: relative;
+    width: auto;
+    height: auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 0 8px;
+  }
+  .IntroducingMidaOne_dots, .IntroducingMidaOne_paths, .IntroducingMidaOne_pulse, .IntroducingMidaOne_edgeFade { display: none; }
+  .IntroducingMidaOne_halo420 { left: 50%; top: -40px; margin-left: -210px; }
+  .IntroducingMidaOne_halo300 { left: 50%; top: 20px; margin-left: -150px; }
+  .IntroducingMidaOne_hub { position: relative; left: auto; top: auto; margin-bottom: 20px; }
+  .IntroducingMidaOne_chip { position: relative; left: auto !important; top: auto !important; width: 100%; max-width: 420px; }
+  .IntroducingMidaOne_controls { justify-content: center; margin-top: 16px; }
+}

@@ -1,0 +1,66 @@
+.TycheSchedule_crumbs { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.TycheSchedule_product { font-size: 15px; font-weight: 500; line-height: 24px; color: var(--tyche); }
+.TycheSchedule_sep { font-size: 14px; line-height: 20px; color: var(--neutral-300); }
+.TycheSchedule_account { font-size: 14px; line-height: 20px; color: var(--neutral-600); overflow: hidden; text-overflow: ellipsis; }
+
+.TycheSchedule_summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+  padding: 20px 24px 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.TycheSchedule_summary div { display: flex; flex-direction: column; gap: 2px; }
+.TycheSchedule_summary dt { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.TycheSchedule_summary dd { margin: 0; font-size: 20px; line-height: 28px; letter-spacing: -0.1px; color: var(--neutral-950); }
+.TycheSchedule_summary dd.TycheSchedule_accent { color: var(--tyche); }
+
+.TycheSchedule_tableWrap {
+  padding: 0 24px 24px;
+  overflow-x: auto;
+}
+.TycheSchedule_table {
+  width: 100%;
+  min-width: 592px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Column widths from the 592 frame: 112 / 92 / 80 / 100 / 100 / 108 */
+.TycheSchedule_table th:nth-child(1), .TycheSchedule_table td:nth-child(1) { width: 112px; }
+.TycheSchedule_table th:nth-child(2), .TycheSchedule_table td:nth-child(2) { width: 92px; }
+.TycheSchedule_table th:nth-child(3), .TycheSchedule_table td:nth-child(3) { width: 80px; }
+.TycheSchedule_table th:nth-child(4), .TycheSchedule_table td:nth-child(4) { width: 100px; }
+.TycheSchedule_table th:nth-child(5), .TycheSchedule_table td:nth-child(5) { width: 100px; }
+.TycheSchedule_table th:nth-child(6), .TycheSchedule_table td:nth-child(6) { width: 108px; }
+
+.TycheSchedule_table th,
+.TycheSchedule_table td {
+  padding: 0;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.TycheSchedule_table thead th {
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--neutral-600);
+}
+.TycheSchedule_table tbody th,
+.TycheSchedule_table tbody td {
+  height: 45px;
+  font-weight: 400;
+  color: var(--neutral-950);
+}
+.TycheSchedule_table th:first-child { text-align: left; }
+
+@container (max-width: 600px) {
+  .TycheSchedule_summary { padding: 16px; gap: 12px 24px; }
+  .TycheSchedule_summary dd { font-size: 18px; }
+  .TycheSchedule_tableWrap { padding: 0 16px 16px; }
+}

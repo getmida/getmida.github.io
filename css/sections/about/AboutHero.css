@@ -1,0 +1,164 @@
+/* Figma: About Us v2 S1 Hero (2646:2944). See AboutHero.tsx.
+   1440 × 840: guides at y 96 and 744 (the band); the intro centred between them (y 271–569). */
+.AboutHero_hero {
+  --guide-out: 0px; /* the guides are the band's own edges */
+  --hero-cross: var(--neutral-950); /* ink crosshairs (Figma, as on the Contact hero) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 840px;
+  background: var(--pink-50);
+}
+
+.AboutHero_band {
+  position: absolute; /* no z-index: the guides (z −2) stay in the hero's stacking context */
+  top: 96px;
+  left: 0;
+  right: 0;
+  height: 648px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.AboutHero_intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+.AboutHero_eyebrow { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); } /* H3, −0.5% */
+.AboutHero_title {
+  margin-top: 16px;
+  font-size: clamp(48px, 4.45vw, 64px); /* Display 64/68, −2.5% */
+  line-height: 1.0625;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+  text-wrap: balance;
+}
+.AboutHero_body { max-width: 600px; margin-top: 24px; font-size: 20px; line-height: 30px; color: var(--neutral-800); } /* Body LG */
+
+/* ── Photo cards: a 1440 × 840 layer centred on the page, cards at their Figma positions ── */
+.AboutHero_cards {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 840px;
+  margin-left: -720px;
+  pointer-events: none;
+}
+.AboutHero_card {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 35, 67, 0.12);
+  will-change: transform;
+}
+.AboutHero_card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+/* Connector dot: 10px pink-500 with a 2px white ring outside, centred on the card edge. */
+.AboutHero_dot {
+  position: absolute;
+  top: calc(var(--dy) - 5px);
+  left: calc(var(--dx) - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink-500);
+  box-shadow: 0 0 0 2px var(--white);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .AboutHero_dot { animation: AboutHero_dotIn 300ms var(--ease-out) 300ms both; }
+}
+@keyframes AboutHero_dotIn {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+/* ── 1024–1279: the cards at 0.7, pinned inside the gutters (two on each side) so none runs off the page; the intro
+   narrows to keep clear of them. Card B would meet the intro's body here, so it is left out. ── */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .AboutHero_intro { width: min(640px, 100% - 2 * var(--gutter)); }
+  .AboutHero_title { font-size: 48px; }
+  .AboutHero_body { max-width: 540px; }
+  .AboutHero_cards { left: 0; width: 100%; margin-left: 0; }
+  .AboutHero_card { width: calc(var(--w) * 0.7); height: calc(var(--h) * 0.7); }
+  .AboutHero_card .AboutHero_dot { top: calc(var(--dy) * 0.7 - 5px); left: calc(var(--dx) * 0.7 - 5px); }
+  .AboutHero_card_a { left: var(--gutter); top: 150px; }
+  .AboutHero_card_c { left: var(--gutter); top: 560px; }
+  .AboutHero_card_d { left: auto; right: var(--gutter); top: 136px; }
+  .AboutHero_card_e { left: auto; right: var(--gutter); top: 580px; }
+  .AboutHero_card_b { display: none; }
+}
+
+/* ── Below 1024 (not designed): the intro in the flow, then the cards as a strip ── */
+@media (max-width: 1023px) {
+  .AboutHero_hero { --guide-out: 24px; height: auto; min-height: 100svh; padding: calc(var(--header-h) + 48px) 0 56px; } /* note 2781:3604 */
+  .AboutHero_band { position: relative; top: auto; height: auto; }
+  .AboutHero_title { font-size: clamp(36px, 6vw, 52px); }
+  .AboutHero_body { margin-top: 20px; font-size: 18px; line-height: 28px; }
+  .AboutHero_cards {
+    --k: 0.72;
+    position: relative;
+    left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* wider than the screen, it overflows both edges evenly */
+    gap: 12px;
+    width: auto;
+    height: auto;
+    margin: 48px 0 0;
+  }
+  .AboutHero_card { position: relative; top: auto; left: auto; flex: none; width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
+  .AboutHero_card_c { order: 1; }
+  .AboutHero_card_a { order: 2; }
+  .AboutHero_card_b { order: 3; }
+  .AboutHero_card_e { order: 4; }
+  .AboutHero_card_d { order: 5; }
+  .AboutHero_dot { display: none; }
+}
+/* ── Phone: Figma About Us — Mobile 390 (2703:3551), MA-S1 (390 × 966) ──
+   24px gutters, 4-column grid; guides at y 76 and 504; the intro y 108–468 (eyebrow 20/28 · 16 · Display/Mobile 38/44 ·
+   16 · Body LG 18/28). Below it a 390 × 400 cluster (from y 532) of four of the photo cards (card B is desktop-only),
+   each with its pink dot: A (24, 0) 196 × 166.3, D (236, 30) 129.5 × 184.3, C (−20, 196) 200.6 × 146.2 (bleeds left),
+   E (198, 238) 178.2 × 155.5. Static (the parallax is desktop-only). */
+@media (max-width: 599px) {
+  .AboutHero_hero { --gutter: 24px; --guide-out: 32px; padding: 108px 0 34px; }
+  .AboutHero_band { padding-bottom: 4px; } /* the lower guide 36 under the body (504), the upper 32 over the eyebrow (76) */
+  .AboutHero_eyebrow { font-size: 20px; line-height: 28px; letter-spacing: -0.1px; }
+  .AboutHero_title { margin-top: 16px; font-size: 38px; line-height: 44px; letter-spacing: -0.02em; }
+  .AboutHero_body { margin-top: 16px; font-size: 18px; line-height: 28px; }
+  .AboutHero_cards {
+    display: block;
+    width: 390px;
+    height: 400px;
+    margin: 60px 0 0 calc(50% - 195px);
+  }
+  .AboutHero_card {
+    position: absolute;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 35, 67, 0.12);
+  }
+  .AboutHero_card img { border-radius: 14px; }
+  .AboutHero_card_a { top: 0; left: 24px; width: 196px; height: 166.3px; }
+  .AboutHero_card_d { top: 30px; left: 236px; width: 129.5px; height: 184.3px; }
+  .AboutHero_card_c { top: 196px; left: -20px; width: 200.6px; height: 146.2px; }
+  .AboutHero_card_e { top: 238px; left: 198px; width: 178.2px; height: 155.5px; }
+  .AboutHero_card_b { display: none; }
+  .AboutHero_dot { display: block; }
+  .AboutHero_card_a .AboutHero_dot { top: 78.1px; left: 191px; }
+  .AboutHero_card_d .AboutHero_dot { top: 87.1px; left: -5px; }
+  .AboutHero_card_c .AboutHero_dot { top: 64.1px; left: 195.6px; }
+  .AboutHero_card_e .AboutHero_dot { top: 72.8px; left: -5px; }
+}

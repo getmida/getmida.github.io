@@ -1,0 +1,357 @@
+/* Figma: Contact Us form panel (2609:2848) and states (2611:2800, 2611:2974, 2611:3130). See ContactForm.tsx.
+   Since 1 Dec 2026 the panel is the right column of the contact card (ContactSection, which draws the card, its
+   border, shadow and the rule on the panel's left): padding 56 (inner width 558 at 1440), children 20 apart. Labels UI/Label 15 above 48px white inputs (1px neutral-300, radius 8,
+   16px text). "(optional)", helper and privacy lines are neutral-800. */
+.ContactForm_panel {
+  container: contact-card / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: 56px;
+}
+@media (max-width: 1279px) {
+  .ContactForm_panel { padding: 48px 40px; }
+}
+
+.ContactForm_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+fieldset.ContactForm_field { display: block; }
+fieldset.ContactForm_field > .ContactForm_label { margin-bottom: 8px; padding: 0; }
+.ContactForm_label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--neutral-950);
+}
+.ContactForm_req { color: var(--pink-700); }
+.ContactForm_optional { font-size: 14px; font-weight: 400; color: var(--neutral-800); }
+.ContactForm_help { font-size: 14px; line-height: 20px; color: var(--neutral-800); }
+
+/* ── Areas of interest (owner, 30 Nov 2026): legend · 8 · helper · 8 · checkbox tiles, two columns 16 apart with 8
+   between rows (one column where the card is narrow). Tile: 48 tall, white, 1px neutral-300, radius 8, padding 0 14;
+   an 18px box (radius 4, 1.5px neutral-300) 12 before the label (16 Regular). Ticked: pink-50 tile, pink-600 border,
+   a pink-700 box with a white tick. The tile, border and box ease over 120ms; the tick isn't drawn on. ── */
+.ContactForm_legendHelp { margin-bottom: 8px; }
+.ContactForm_areas ~ * { margin-top: 8px; } /* the error and the Tyche / Developer notes, 8 below the tiles as in other fields */
+.ContactForm_areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-gap: 8px 16px;
+  gap: 8px 16px;
+}
+@container contact-card (max-width: 439px) {
+  .ContactForm_areas { grid-template-columns: minmax(0, 1fr); }
+}
+.ContactForm_areaTile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-950);
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.ContactForm_areaInput { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ContactForm_areaBox {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--white);
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.ContactForm_areaBox svg { display: block; opacity: 0; }
+.ContactForm_areaTile:has(:checked) { border-color: var(--pink-600); background: var(--pink-50); }
+.ContactForm_areaTile:has(:checked) .ContactForm_areaBox { border-color: var(--pink-700); background: var(--pink-700); }
+.ContactForm_areaTile:has(:checked) .ContactForm_areaBox svg { opacity: 1; }
+.ContactForm_areaTile:has(:focus-visible) { outline: 2px solid var(--pink-600); outline-offset: 2px; }
+
+/* ── Controls. Focus and error both draw 2px (a 1px border plus a 1px ring), so nothing shifts. ── */
+.ContactForm_control {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-950);
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.ContactForm_control::placeholder,
+.ContactForm_bare::placeholder { color: var(--neutral-500); opacity: 1; }
+.ContactForm_controlInvalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.ContactForm_control:focus,
+.ContactForm_control:focus-within {
+  outline: none;
+  border-color: var(--pink-600);
+  box-shadow: 0 0 0 1px var(--pink-600);
+}
+.ContactForm_bare {
+  flex: 1 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--neutral-950);
+  outline: none;
+}
+.ContactForm_textarea { display: block; height: 140px; padding: 12px 16px; resize: vertical; }
+
+/* Paired short fields: two per row, 16 apart; one per row where the panel's content is under 440px wide (Figma says
+   ~500; 440 keeps the pairs on 1280 laptops, where each field is still 228 wide). */
+.ContactForm_row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  grid-gap: 20px 16px;
+  gap: 20px 16px;
+}
+@container contact-card (max-width: 439px) {
+  .ContactForm_row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Country: search icon, input, chevron. */
+.ContactForm_comboWrap { position: relative; }
+.ContactForm_withIcons { display: flex; align-items: center; gap: 8px; cursor: text; }
+.ContactForm_iconLeft,
+.ContactForm_iconRight { display: block; flex: none; }
+.ContactForm_iconRight { transition: transform 150ms var(--ease-out); }
+.ContactForm_iconFlip { transform: rotate(180deg); }
+.ContactForm_listbox {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(13, 18, 38, 0.12);
+  list-style: none;
+}
+.ContactForm_listbox[hidden] { display: none; }
+.ContactForm_option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--neutral-950);
+  cursor: pointer;
+}
+.ContactForm_optionActive { background: var(--pink-50); }
+.ContactForm_option[aria-selected="true"] { font-weight: 500; color: var(--pink-700); }
+.ContactForm_optionHint { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--neutral-600); }
+.ContactForm_optionEmpty { padding: 10px 12px; font-size: 15px; line-height: 20px; color: var(--neutral-600); }
+
+/* Area of interest: a native select under a chevron. */
+.ContactForm_selectWrap { position: relative; padding: 0; }
+.ContactForm_select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 46px 0 16px;
+  border-radius: 8px;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  cursor: pointer;
+}
+.ContactForm_select option { color: var(--neutral-950); }
+.ContactForm_placeholder { color: var(--neutral-500); }
+.ContactForm_selectWrap .ContactForm_iconRight { position: absolute; top: 14px; right: 16px; pointer-events: none; }
+
+/* Phone: the dialling code (a native select under the visible code), a rule, then the number. */
+.ContactForm_phone { display: flex; align-items: center; gap: 8px; }
+.ContactForm_dial {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  padding-right: 12px;
+  border-right: 1px solid var(--neutral-300);
+}
+.ContactForm_dial img { display: block; }
+.ContactForm_dialSelect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Field message: circle-alert and Caption in semantic/error, 8 below the input. */
+.ContactForm_error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--error);
+}
+.ContactForm_error img { flex: none; margin-top: 2px; }
+
+.ContactForm_note { font-size: 14px; line-height: 20px; color: var(--neutral-800); }
+.ContactForm_note a,
+.ContactForm_privacy a { color: var(--pink-700); text-decoration: underline; text-underline-offset: 2px; }
+.ContactForm_privacy { font-size: 14px; line-height: 20px; color: var(--neutral-800); }
+
+/* Honeypot: off-screen. */
+.ContactForm_trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ── Error summary and send error: white, 2px semantic/error, radius 12; the icon and text 18px in ── */
+.ContactForm_alertBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid var(--error);
+  border-radius: 12px;
+  background: var(--white);
+}
+.ContactForm_alertBox img { flex: none; }
+.ContactForm_alertBox:focus { outline: none; }
+.ContactForm_alertBox:focus-visible { outline: 2px solid var(--error); outline-offset: 2px; }
+.ContactForm_alertText { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ContactForm_alertTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.ContactForm_alertLine { font-size: 14px; line-height: 20px; color: var(--neutral-800); }
+.ContactForm_alertLine a { color: var(--pink-700); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.ContactForm_summaryLinks { display: flex; flex-direction: column; gap: 6px; list-style: none; }
+.ContactForm_summaryLinks li { display: flex; } /* the line box hugs the 20px link */
+.ContactForm_summaryLinks a { font-size: 14px; line-height: 20px; color: var(--error); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Submit: 8 extra above, full width, the label centred; the privacy line 14 below. While sending it is disabled
+   with a spinner and "Sending…". ── */
+.ContactForm_submitGroup { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.ContactForm_submit { width: 100%; }
+.ContactForm_submit:disabled { cursor: progress; }
+.ContactForm_spinner {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: ContactForm_spin 700ms linear infinite;
+}
+@keyframes ContactForm_spin { to { transform: rotate(360deg); } }
+
+/* ── Success: the panel's content, 28 apart ── */
+.ContactForm_success { gap: 28px; }
+.ContactForm_successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--white);
+}
+.ContactForm_successText { display: flex; flex-direction: column; gap: 10px; }
+.ContactForm_successTitle { font-size: 24px; line-height: 32px; font-weight: 500; color: var(--neutral-950); }
+.ContactForm_successTitle:focus { outline: none; }
+.ContactForm_successLine { font-size: 17px; line-height: 28px; color: var(--neutral-800); overflow-wrap: anywhere; }
+
+/* What happens next: a pink-50 box on the white card (radius 16, padding 8 × 24), the heading, then three numbered
+   steps divided by neutral-200 (a 26px white number in pink-700). */
+.ContactForm_nextCard { padding: 8px 24px; border-radius: 16px; background: var(--pink-50); }
+.ContactForm_nextTitle { padding: 16px 0 8px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.ContactForm_nextSteps { list-style: none; }
+.ContactForm_nextStep { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; }
+.ContactForm_nextStep + .ContactForm_nextStep { border-top: 1px solid var(--neutral-200); }
+.ContactForm_nextNum {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.ContactForm_nextText { display: flex; flex-direction: column; gap: 2px; }
+.ContactForm_nextStepTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.ContactForm_nextStepLine { font-size: 15px; line-height: 24px; color: var(--neutral-800); }
+
+.ContactForm_paths { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.ContactForm_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.ContactForm_link img { transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .ContactForm_link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ContactForm_link:hover img { transform: translateX(2px); }
+}
+
+/* ── Motion: the success content fades in (200ms), the send error appears (150ms). Reduced motion: instant. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ContactForm_success { animation: ContactForm_appear 200ms var(--ease-out); }
+  .ContactForm_sendError { animation: ContactForm_appear 150ms var(--ease-out); }
+}
+@keyframes ContactForm_appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ContactForm_control,
+  .ContactForm_areaTile,
+  .ContactForm_areaBox,
+  .ContactForm_iconRight,
+  .ContactForm_link img { transition: none; }
+  .ContactForm_spinner { animation-duration: 1400ms; }
+}
+
+/* ── Below 1024 the card pads the panel (ContactSection). Phones: Figma Contact Us — Mobile 390 (2699:3505 and states
+   2699:3709 / 3959 / 4190): one column (the pairs stack via the container query). ── */
+@media (max-width: 1023px) {
+  .ContactForm_panel { padding: 0; }
+}
+@media (max-width: 599px) {
+  .ContactForm_successTitle { font-size: 28px; line-height: 36px; letter-spacing: -0.42px; } /* H2/Mobile (state 2699:4190) */
+}

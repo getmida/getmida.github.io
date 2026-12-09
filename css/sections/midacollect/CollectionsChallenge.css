@@ -1,0 +1,181 @@
+/* Figma: Collections S2 The challenge (2548:2357). See CollectionsChallenge.tsx.
+   The Recovery challenge shell: 1240 content width, text 500 at the left gutter (H2 440), stage 680 × 480 on columns
+   7–12 (x 660), both centred vertically; 112px above and below (704 tall at 1440). */
+.CollectionsChallenge_section {
+  background: var(--white);
+  padding: 112px 0;
+}
+.CollectionsChallenge_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Text ── */
+.CollectionsChallenge_text {
+  flex: 0 1 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* H2/Desktop 36/44, -1.5%, 440 wide (three lines) */
+.CollectionsChallenge_title {
+  max-width: 440px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+/* Body/Desktop 17/28 */
+.CollectionsChallenge_body {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.CollectionsChallenge_nowrap { white-space: nowrap; }
+
+/* ── Stage: Collections tint, radius 24; the card is laid out in Figma px ── */
+.CollectionsChallenge_stage {
+  position: relative;
+  flex: 0 0 680px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--collect-tint);
+}
+.CollectionsChallenge_stageInner {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+/* Instalment timing card (2548:2448): 600 × 346 at (40, 67). Children use Figma's coordinates inside the border. */
+.CollectionsChallenge_card {
+  position: absolute;
+  left: 40px;
+  top: 67px;
+  width: 600px;
+  height: 346px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 2px 3px rgba(1, 28, 57, 0.05), 0 16px 20px rgba(1, 28, 57, 0.12);
+}
+.CollectionsChallenge_card > * { position: absolute; }
+.CollectionsChallenge_dueColumn { left: 251px; top: 83px; width: 108px; height: 250px; border-radius: 12px; background: var(--collect-tint); }
+.CollectionsChallenge_cardTitle { left: 23px; top: 21px; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsChallenge_cardSub { left: 23px; top: 43px; font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CollectionsChallenge_loanId { right: 23px; top: 23px; font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CollectionsChallenge_divider { left: 23px; top: 71px; width: 552px; height: 1px; background: var(--neutral-100); }
+.CollectionsChallenge_colLabel {
+  top: 98px;
+  width: 108px;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-600);
+}
+.CollectionsChallenge_dueChip,
+.CollectionsChallenge_lateChip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.CollectionsChallenge_dueChip { left: 269.5px; top: 95px; background: var(--collect-tint); color: var(--collect); }
+.CollectionsChallenge_lateChip { left: 469.5px; top: 281px; background: var(--warning-tint); color: var(--warning); }
+.CollectionsChallenge_laneName { left: 23px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-800); }
+.CollectionsChallenge_laneNameCollect { color: var(--collect); }
+.CollectionsChallenge_laneSub { left: 23px; font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+
+/* Lane lines: one layer, so both draw on the same clock. */
+.CollectionsChallenge_lines { inset: 0; }
+.CollectionsChallenge_lines > * { position: absolute; display: block; }
+.CollectionsChallenge_solidA { left: 197px; top: 150px; width: 108px; height: 2px; background: var(--collect); }
+.CollectionsChallenge_dashedA { left: 305px; top: 149px; }
+.CollectionsChallenge_dashedB { left: 197px; top: 263px; }
+.CollectionsChallenge_solidB { left: 305px; top: 264px; width: 216px; height: 2px; background: var(--neutral-200); }
+
+/* Nodes: teal 12 (Collections), grey 10 (rigid tools), dashed rings for "only if needed" and "no contact", warning 12. */
+.CollectionsChallenge_node { width: 12px; height: 12px; border-radius: 50%; }
+.CollectionsChallenge_nodeTeal { background: var(--collect); }
+.CollectionsChallenge_nodeDashedTeal { border: 1.5px dashed var(--collect); background: var(--white); }
+.CollectionsChallenge_nodeDashedGrey { border: 1.5px dashed var(--neutral-600); background: var(--white); }
+.CollectionsChallenge_nodeGrey { width: 10px; height: 10px; background: var(--neutral-600); }
+.CollectionsChallenge_nodeWarning { background: var(--warning); }
+.CollectionsChallenge_caption {
+  width: 100px;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: normal;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-800);
+}
+.CollectionsChallenge_captionMuted { color: var(--neutral-600); }
+
+/* ── Motion: plays once when 40% of the stage is in view (InViewPlay sets data-play). The lines draw left to right on
+   one clock (1.2s across the 324px axis, from x 197); each node, caption and the warning chip appears as the line
+   reaches it (3.7ms per px). Reduced motion or no JS: the final state, as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .CollectionsChallenge_lines { transition: -webkit-clip-path 1200ms linear 200ms; transition: clip-path 1200ms linear 200ms; transition: clip-path 1200ms linear 200ms, -webkit-clip-path 1200ms linear 200ms; }
+  .js [data-play="0"] .CollectionsChallenge_lines { -webkit-clip-path: inset(0 403px 0 0); clip-path: inset(0 403px 0 0); }
+  .CollectionsChallenge_node,
+  .CollectionsChallenge_caption,
+  .CollectionsChallenge_lateChip {
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+    transition-delay: calc(200ms + var(--x) * 3.7ms);
+  }
+  .js [data-play="0"] .CollectionsChallenge_node { opacity: 0; transform: scale(0.5); }
+  .js [data-play="0"] .CollectionsChallenge_caption { opacity: 0; transform: translate(-50%, 4px); }
+  .js [data-play="0"] .CollectionsChallenge_lateChip { opacity: 0; transform: scale(0.92); }
+}
+
+/* Narrower desktops: the stage keeps its Figma proportions and scales down (zoom also shrinks its layout box). */
+@media (max-width: 1439px) { .CollectionsChallenge_stage { zoom: 0.9; } }
+@media (max-width: 1279px) {
+  .CollectionsChallenge_stage { zoom: 0.78; }
+  .CollectionsChallenge_title { font-size: 32px; line-height: 40px; letter-spacing: -0.48px; }
+}
+
+/* ── Tablet: text above, the stage below it at full size (scaled to fit below 768) ── */
+@media (max-width: 1023px) {
+  .CollectionsChallenge_section { padding: 72px 0; }
+  .CollectionsChallenge_inner { flex-direction: column; align-items: center; gap: 40px; }
+  .CollectionsChallenge_text { flex: none; width: min(680px, 100%); gap: 16px; }
+  .CollectionsChallenge_title { max-width: 520px; font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .CollectionsChallenge_body { font-size: 16px; line-height: 26px; }
+  .CollectionsChallenge_stage { flex: none; width: 680px; zoom: 1; }
+}
+@media (max-width: 767px) { .CollectionsChallenge_stage { zoom: 0.82; } }
+
+/* ── Phones: Figma Collections — Mobile 390 (2701:3514), MCo-S2 (390 × 838) ──
+   72px above and below; the 24px column: H2/Mobile 28/36 · 20 · Body/Mobile 16/26 · 32 · the 342 × 300 tint stage
+   with the desktop timing card at 72% from (16, 26), cropped by the stage's right edge; the stage scrolls sideways
+   (snap to either end) to show "30 days after". `zoom` so the scroll width follows the scaled card. */
+@media (max-width: 599px) {
+  .CollectionsChallenge_section { padding: 72px 0; }
+  .CollectionsChallenge_inner { padding: 0 24px; gap: 32px; }
+  .CollectionsChallenge_text { width: 100%; gap: 20px; }
+  .CollectionsChallenge_title { max-width: none; font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .CollectionsChallenge_stage {
+    width: 100%;
+    height: 300px;
+    zoom: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .CollectionsChallenge_stage::-webkit-scrollbar { display: none; }
+  .CollectionsChallenge_stageInner { position: static; display: flex; width: max-content; padding: 26px 16px; }
+  .CollectionsChallenge_card { position: relative; left: 0; top: 0; flex: none; zoom: 0.72; scroll-snap-align: start; }
+}

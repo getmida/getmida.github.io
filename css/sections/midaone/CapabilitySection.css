@@ -1,0 +1,183 @@
+/* Figma: MidaOne capability sections (S3 2101:924 …). 1240 content width; text 500 + stage 620 (120 apart), or
+   text 560 + stage 580 (100 apart) for S4. Both columns centred vertically; 112px above and below. */
+.CapabilitySection_section {
+  background: var(--white);
+  padding: 112px 0;
+}
+/* Bands (colour system v3, see CapabilitySection.tsx). Tinted bands switch small fills to white; pink-50 and navy-50
+   bands also lift secondary text to ink. */
+.CapabilitySection_band-pink { background: var(--pink-50); }
+.CapabilitySection_band-navy { background: var(--navy-50); }
+.CapabilitySection_band-neutral { background: var(--neutral-100); }
+.CapabilitySection_band-pink, .CapabilitySection_band-navy { --label-ink: var(--neutral-800); }
+.CapabilitySection_band-pink, .CapabilitySection_band-navy, .CapabilitySection_band-neutral { --fill: var(--white); }
+.CapabilitySection_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.CapabilitySection_flip .CapabilitySection_inner { flex-direction: row-reverse; }
+
+/* ── Text column ── */
+.CapabilitySection_text {
+  flex: 0 1 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.CapabilitySection_wide .CapabilitySection_text { flex-basis: 560px; }
+
+/* UI/Label 13 */
+.CapabilitySection_label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--label-ink, var(--neutral-600));
+}
+.CapabilitySection_labelIcon { display: flex; padding: 10px; border-radius: 999px; background: var(--fill, var(--pink-50)); }
+.CapabilitySection_labelNum { color: var(--pink-700); }
+
+/* H2/Desktop 36/44, -1.5% */
+.CapabilitySection_title {
+  margin-top: 24px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+/* Body/Desktop 17/28 */
+.CapabilitySection_body {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+
+.CapabilitySection_features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: stretch;
+  margin-top: 32px;
+}
+.CapabilitySection_feature {
+  display: flex;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.CapabilitySection_check { flex: 0 0 22px; padding-top: 3px; } /* aligned to the first line */
+.CapabilitySection_check img { display: block; }
+
+/* "Built for" (Body SM 15/24) */
+.CapabilitySection_builtFor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: stretch;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--neutral-200);
+}
+.CapabilitySection_builtLabel { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--label-ink, var(--neutral-600)); }
+.CapabilitySection_builtText { font-size: 15px; line-height: 24px; color: var(--neutral-800); }
+
+/* Ethics statement callout (Digital Collections) — plain text in the page, not part of the image. White on the
+   navy-50 band. (Figma currently sets its title in white, which hides it on the white box; kept visible in pink-700.) */
+.CapabilitySection_callout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--fill, var(--pink-50));
+}
+.CapabilitySection_calloutHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.CapabilitySection_calloutText { font-size: 15px; line-height: 24px; color: var(--neutral-800); }
+
+/* Signpost to a related solution (Figma 2211:1453, PROPOSED copy, plan D20): Body SM line + pink-700 link
+   (pink-600 fails AA on navy-50). 24px under the callout. */
+.CapabilitySection_signpost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--neutral-800);
+}
+.CapabilitySection_signpostLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.CapabilitySection_signpostLink img { transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .CapabilitySection_signpostLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .CapabilitySection_signpostLink:hover img { transform: translateX(3px); }
+}
+
+/* ── Stage: the visual is laid out in Figma px inside a 620 (or 580) × 680 box ── */
+.CapabilitySection_stage {
+  position: relative;
+  flex: 0 0 620px;
+  height: 680px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.CapabilitySection_wide .CapabilitySection_stage { flex-basis: 580px; }
+.CapabilitySection_stageInner { position: absolute; inset: 0; }
+
+.CapabilitySection_stage-white { background: var(--white); --window-border: transparent; }
+.CapabilitySection_stage-pink { background: var(--pink-50); }
+.CapabilitySection_stage-navy { background: var(--navy-50); }
+
+/* Narrower desktops: the stage keeps its Figma proportions and scales down (zoom also shrinks its layout box). */
+@media (max-width: 1439px) { .CapabilitySection_stage { zoom: 0.9; } }
+@media (max-width: 1279px) { .CapabilitySection_stage { zoom: 0.78; } }
+
+/* ── Below 1024: the visual moves under the text at full width; its contents reflow (see CapabilityVisuals) ── */
+@media (max-width: 1023px) {
+  .CapabilitySection_section { padding: 72px 0; }
+  .CapabilitySection_inner, .CapabilitySection_flip .CapabilitySection_inner { flex-direction: column; align-items: stretch; gap: 40px; }
+  .CapabilitySection_text { flex: none; }
+  .CapabilitySection_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .CapabilitySection_body, .CapabilitySection_feature { font-size: 16px; line-height: 26px; }
+  .CapabilitySection_check { padding-top: 2px; }
+  .CapabilitySection_stage, .CapabilitySection_wide .CapabilitySection_stage { flex: none; height: auto; zoom: 1; border-radius: 20px; } /* .wide's 580 basis would become a fixed height in the column */
+  .CapabilitySection_stageInner {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 32px;
+  }
+}
+@media (max-width: 639px) {
+  .CapabilitySection_section { padding: 64px 0; }
+  .CapabilitySection_stageInner { padding: 24px 16px; }
+}

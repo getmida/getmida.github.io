@@ -1,0 +1,144 @@
+/* Figma: MidaOne S9 Option A (2125:941). Pink-50 band (colour system v3: How it works above is white); 112px above
+   and below. Ghost tiles are white at their Figma opacities, no border.
+   Text 440 left (vertically centred), tile field 656 × 544 right: 96px tiles on a 112px pitch (6 × 5). */
+.ConfigIntegrations_section {
+  background: var(--pink-50);
+  padding: 112px 0;
+}
+.ConfigIntegrations_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+.ConfigIntegrations_text { flex: 0 1 440px; display: flex; flex-direction: column; gap: 20px; }
+.ConfigIntegrations_title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+.ConfigIntegrations_body { font-size: 17px; line-height: 28px; color: var(--neutral-800); }
+
+/* ── Tile field ── */
+.ConfigIntegrations_fieldWrap { flex: 0 0 auto; }
+.ConfigIntegrations_field {
+  display: grid;
+  grid-template-columns: repeat(6, 96px);
+  grid-template-rows: repeat(5, 96px);
+  grid-gap: 16px;
+  gap: 16px;
+}
+
+.ConfigIntegrations_ghost {
+  border-radius: 18px;
+  background: var(--white);
+  opacity: var(--o);
+}
+.ConfigIntegrations_mGhost { display: none; }
+
+.ConfigIntegrations_hub {
+  grid-column: 3 / span 2;
+  grid-row: 2 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1.5px solid var(--pink-300);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 16px 40px rgba(209, 12, 118, 0.14);
+}
+.ConfigIntegrations_hub img { width: 116px; height: auto; }
+.ConfigIntegrations_chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--pink-700);
+  white-space: nowrap;
+}
+
+.ConfigIntegrations_system {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(1, 28, 57, 0.08);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--neutral-950);
+  white-space: nowrap;
+}
+.ConfigIntegrations_core { grid-column: 1 / span 2; grid-row: 2; }
+.ConfigIntegrations_crm { grid-column: 5 / span 2; grid-row: 3; }
+.ConfigIntegrations_data { grid-column: 2 / span 2; grid-row: 4; }
+.ConfigIntegrations_sysIcon {
+  display: flex;
+  padding: 6px;
+  border-radius: 9px;
+  background: var(--neutral-100);
+}
+
+/* ── Motion: ghosts fade in from the centre outwards (20ms apart) → hub → system tiles slide 8px into place.
+   Nothing pulses or travels. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ConfigIntegrations_ghost { transition: opacity 360ms var(--ease-out); transition-delay: calc(var(--rank) * 20ms); }
+  .js [data-play="0"] .ConfigIntegrations_ghost { opacity: 0; }
+  .ConfigIntegrations_hub { transition: opacity 400ms var(--ease-out) 420ms, transform 400ms var(--ease-out) 420ms; }
+  .js [data-play="0"] .ConfigIntegrations_hub { opacity: 0; transform: scale(0.97); }
+  .ConfigIntegrations_system { transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out); }
+  .ConfigIntegrations_core { transition-delay: 640ms; }
+  .ConfigIntegrations_crm { transition-delay: 720ms; }
+  .ConfigIntegrations_data { transition-delay: 800ms; }
+  .js [data-play="0"] .ConfigIntegrations_core { opacity: 0; transform: translateX(8px); }
+  .js [data-play="0"] .ConfigIntegrations_crm { opacity: 0; transform: translateX(-8px); }
+  .js [data-play="0"] .ConfigIntegrations_data { opacity: 0; transform: translateY(-8px); }
+}
+
+/* Narrower desktops: the field keeps its proportions and scales down. */
+@media (max-width: 1439px) { .ConfigIntegrations_fieldWrap { zoom: 0.9; } }
+@media (max-width: 1279px) { .ConfigIntegrations_fieldWrap { zoom: 0.68; } }
+
+/* ── Tablet: tiles under the text, 6 × 4 ── */
+@media (max-width: 1023px) {
+  .ConfigIntegrations_section { padding: 72px 0; }
+  .ConfigIntegrations_inner { flex-direction: column; align-items: stretch; gap: 40px; }
+  .ConfigIntegrations_text { flex: none; }
+  .ConfigIntegrations_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .ConfigIntegrations_body { font-size: 16px; line-height: 26px; }
+  .ConfigIntegrations_fieldWrap { zoom: 1; align-self: center; }
+  .ConfigIntegrations_field { grid-template-rows: repeat(4, 96px); }
+  .ConfigIntegrations_ghost[data-row="5"] { display: none; }
+}
+
+/* ── Mobile: 3-column crop centred on the hub, the three system tiles stacked under it ── */
+@media (max-width: 639px) {
+  .ConfigIntegrations_section { padding: 64px 0; }
+  .ConfigIntegrations_fieldWrap { align-self: stretch; }
+  .ConfigIntegrations_field { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; grid-auto-rows: auto; gap: 12px; }
+  .ConfigIntegrations_ghost { display: none; }
+  .ConfigIntegrations_mGhost { display: block; grid-row: 1; aspect-ratio: 1 / 0.6; }
+  .ConfigIntegrations_mGhost[data-pos="below"] { grid-row: 3; }
+  .ConfigIntegrations_hub { grid-column: 1 / -1; grid-row: 2; padding: 24px 16px; }
+  .ConfigIntegrations_system,
+  .ConfigIntegrations_core,
+  .ConfigIntegrations_crm,
+  .ConfigIntegrations_data { grid-column: 1 / -1; grid-row: auto; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; height: 64px; padding: 0 14px; }
+}

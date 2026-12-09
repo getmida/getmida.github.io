@@ -1,0 +1,132 @@
+/* Figma: Call card, Size=Full (2375:1836), 640 wide. Size=Compact (2375:1916) is the same card at 0.6. */
+.CallCard_card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  margin: 0;
+  border: 1px solid var(--neutral-200);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-fragment);
+  overflow: hidden;
+  text-align: left;
+  white-space: normal;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+.CallCard_card > span { display: flex; }
+.CallCard_compact {
+  width: 640px;
+  max-width: none;
+  zoom: 0.6;
+}
+
+/* UI/Label 13: the "Recovery call", "Captions" and "Outcome" labels */
+.CallCard_label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+
+/* ── Top bar: identity (audio-lines in an ai-tint circle, "Voice by Mida", "Recovery call"); no Sample chip (owner, 28 Nov 2026) ── */
+.CallCard_top {
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--neutral-50);
+}
+.CallCard_identity { display: flex; align-items: center; gap: 12px; }
+.CallCard_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--ai-tint);
+}
+.CallCard_icon img { display: block; }
+.CallCard_name { display: flex; flex-direction: column; align-items: flex-start; }
+/* The name is UI/Label 15 on the full card and 13 on the compact one (Figma 2375:1836 / 2375:1916). */
+.CallCard_product { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); white-space: nowrap; }
+.CallCard_compact .CallCard_product { font-size: 13px; line-height: 18px; }
+
+/* ── Call status: borrower and masked loan; waveform (pink-500) and timer ── */
+.CallCard_status {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.CallCard_borrower { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.CallCard_who { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.CallCard_loan { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CallCard_live { display: flex; align-items: center; gap: 12px; }
+.CallCard_wave { display: flex; align-items: center; gap: 2px; height: 24px; }
+.CallCard_wave > span {
+  display: block;
+  width: 3px;
+  border-radius: 1.5px;
+  background: var(--pink-500);
+}
+.CallCard_timer { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); white-space: nowrap; }
+
+/* ── Captions: speaker column 112, 16 to the text, lines 14 apart ── */
+.CallCard_captions {
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px 24px;
+}
+.CallCard_line { display: flex; align-items: baseline; gap: 16px; }
+.CallCard_speaker {
+  flex: 0 0 112px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.CallCard_agent { color: var(--ai); }
+.CallCard_text {
+  flex: 1 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--neutral-800);
+}
+
+/* ── Outcome: the recorded result in an ai-tint chip ── */
+.CallCard_outcome {
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--neutral-50);
+}
+.CallCard_outChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ai-tint);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ai);
+  white-space: nowrap;
+}
+.CallCard_outChip img { display: block; }
+
+/* ── Motion: the waveform moves for ~4s once its InViewPlay wrapper is in view, then rests on the drawn shape ── */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play="1"] .CallCard_card:not(.CallCard_compact) .CallCard_wave > span {
+    animation: CallCard_wave 640ms cubic-bezier(0.45, 0, 0.55, 1) var(--d) 6;
+  }
+}
+@keyframes CallCard_wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(var(--k)); }
+}

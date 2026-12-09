@@ -1,0 +1,10 @@
+/* The wordmark stays 106 × 30 (desktop) and 84.8 × 24 (mobile), as before; the box adds the file's margin on every
+   side, offset on the left so the wordmark still starts on the grid. */
+.Logo_logo {
+  display: block;
+  flex-shrink: 0;
+  max-width: none;
+  height: auto;
+}
+.Logo_desktop { width: 110px; margin-left: -2px; }
+.Logo_mobile { width: 88px; margin-left: -1.6px; }

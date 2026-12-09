@@ -1,0 +1,64 @@
+/* Figma: MidaOne sub-nav (2098:925). 60px, white, 1px neutral-200 bottom border; links centred, 4px apart.
+   The page-level anchor offset (header + bar) lives in globals.css: html:has([data-subnav]). */
+.SubNav_subnav {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40; /* under the header (fixed, 50) and its menus */
+  height: 60px;
+  border-bottom: 1px solid var(--neutral-200);
+  background: var(--white);
+  transition: top 280ms var(--ease-out); /* matches the header's slide */
+}
+html[data-header-hidden] .SubNav_subnav { top: 0; }
+
+
+/* Eight links since 17 Nov 2026 (~1035px): on narrow desktops the row scrolls sideways instead of overflowing the
+   page; "safe" keeps the first link reachable when it doesn't fit. */
+.SubNav_links {
+  display: flex;
+  justify-content: safe center;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.SubNav_links::-webkit-scrollbar { display: none; }
+
+/* UI/Text 14 */
+.SubNav_link {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .SubNav_link:not(.SubNav_current):hover { background: var(--neutral-50); color: var(--neutral-950); }
+}
+.SubNav_current {
+  background: var(--pink-50);
+  color: var(--pink-700);
+  font-weight: 500;
+}
+.SubNav_link:focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .SubNav_subnav, .SubNav_link { transition: none; }
+}
+
+/* Mobile + tablet: horizontally scrollable chip row (only when the links don't fit). */
+@media (max-width: 1023px) {
+  .SubNav_subnav { height: 56px; }
+  .SubNav_links {
+    justify-content: flex-start;
+    scroll-padding-inline: var(--gutter);
+  }
+}

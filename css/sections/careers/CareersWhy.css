@@ -1,0 +1,65 @@
+/* Figma: Careers S4 Why Mida (2667:3025). See CareersWhy.tsx.
+   1440 × 660: the text at (100, 120), 520 wide; the reasons from (620, 120), 340 + 40 + 340. */
+.CareersWhy_section {
+  min-height: 660px;
+  box-sizing: border-box;
+  padding: 120px 0;
+  background: var(--navy-50);
+}
+.CareersWhy_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 720px); /* 520 + 720 at 1440; the reasons keep 340 columns */
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.CareersWhy_label { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--pink-700); } /* H4 */
+.CareersWhy_title { margin-top: 16px; font-size: 36px; line-height: 44px; font-weight: 500; letter-spacing: -0.54px; color: var(--neutral-950); } /* H2 */
+
+.CareersWhy_reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-column-gap: 40px;
+  column-gap: 40px;
+  grid-row-gap: 40px;
+  row-gap: 40px;
+  align-items: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.CareersWhy_reason {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--neutral-200);
+}
+.CareersWhy_num { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-700); } /* L13 */
+.CareersWhy_reasonTitle { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); } /* H3 */
+.CareersWhy_line { font-size: 17px; line-height: 28px; color: var(--neutral-800); } /* Body */
+
+@media (max-width: 1279px) {
+  .CareersWhy_inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); column-gap: 40px; }
+}
+
+/* ── Below 1024 (not designed) ── */
+@media (max-width: 1023px) {
+  .CareersWhy_section { min-height: 0; padding: 72px 0; }
+  .CareersWhy_inner { grid-template-columns: minmax(0, 1fr); row-gap: 40px; max-width: 720px; }
+  .CareersWhy_title { font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .CareersWhy_reasonTitle { font-size: 22px; line-height: 30px; }
+}
+/* ── Phone: Figma Careers — Mobile 390 (2708:3649), MCa-S3 (390 × 910) ──
+   72 top and bottom, 24px gutters: label · 16 · h2 28/36 · 28 · four reasons in one column, 28 apart; each a rule,
+   16, number, 10, title H3/Mobile 20/28, 10, Body 16/26. */
+@media (max-width: 599px) {
+  .CareersWhy_section { --gutter: 24px; padding: 72px 0; }
+  .CareersWhy_inner { row-gap: 28px; }
+  .CareersWhy_title { letter-spacing: -0.336px; }
+  .CareersWhy_reasons { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .CareersWhy_reason { padding-top: 16px; }
+  .CareersWhy_reasonTitle { font-size: 20px; line-height: 28px; letter-spacing: -0.1px; }
+  .CareersWhy_line { font-size: 16px; line-height: 26px; }
+}

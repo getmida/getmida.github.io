@@ -1,0 +1,164 @@
+/* Figma 44:227 — pink-50 ground, 96px vertical padding. Columns: intro card 480 | 24 gap | bento 732 (= 1236). */
+.WhoWeWorkWith_section {
+  background: var(--pink-50);
+  padding: 96px var(--gutter);
+}
+.WhoWeWorkWith_columns {
+  display: grid;
+  grid-template-columns: minmax(0, 480fr) minmax(0, 732fr);
+  grid-gap: 24px;
+  gap: 24px;
+  align-items: stretch;
+  max-width: 1236px;
+  margin: 0 auto;
+}
+
+/* Intro card: white, radius 24, padding 32. Copy at the top, photo pinned to the bottom (Figma gap 35 at 626 tall since the 8 Dec copy;
+   space-between sets it). */
+.WhoWeWorkWith_intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px; /* a floor only: space-between makes it 35 at 1440 (8 Dec copy), so the card stays the bento's 626 */
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--white);
+}
+.WhoWeWorkWith_copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.WhoWeWorkWith_title {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.48px;
+}
+.WhoWeWorkWith_body {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.WhoWeWorkWith_photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 416 / 227; /* the photo's own 1408×768 ratio, uncropped */
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* ── Audience bento (97:456): 2 columns × 3 rows of 198, gap 16. The featured tile spans rows 1–2 of column 1;
+   the rest auto-place: col 2 row 1, col 2 row 2, then row 3 left and right. ── */
+.WhoWeWorkWith_bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(198px, auto);
+  grid-gap: 16px;
+  gap: 16px;
+}
+
+/* Featured tile: pink-600, radius 24, padding 28; icon chip top, text bottom; three rings off the top-right corner. */
+.WhoWeWorkWith_featured {
+  position: relative;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--pink-600);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* Concentric rings centred 24px in from the right edge, 64px down (Figma: 180/300/420 at left 244/184/124). */
+.WhoWeWorkWith_ring {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  pointer-events: none;
+}
+.WhoWeWorkWith_ring180 { right: -66px; top: -26px; }
+.WhoWeWorkWith_ring300 { right: -126px; top: -86px; }
+.WhoWeWorkWith_ring420 { right: -186px; top: -146px; }
+
+.WhoWeWorkWith_featuredChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--white); /* white chip, pink landmark (owner, 8 Dec 2026; was white 16% with a white phone) */
+}
+.WhoWeWorkWith_featuredText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.WhoWeWorkWith_featuredTitle {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.4px;
+  color: var(--white);
+}
+.WhoWeWorkWith_featuredDesc {
+  font-size: 17px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Compact tiles: white, radius 24, padding 24, gap 12; title row = 40px pink-50 chip + H4. */
+.WhoWeWorkWith_tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--white);
+}
+.WhoWeWorkWith_titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.WhoWeWorkWith_chip {
+  display: flex;
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--pink-50);
+}
+/* H4: 18/26 */
+.WhoWeWorkWith_tileTitle {
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.WhoWeWorkWith_tileDesc {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+
+@media (max-width: 1279px) {
+  .WhoWeWorkWith_columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .WhoWeWorkWith_intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 32px; gap: 32px; align-items: center; }
+}
+
+@media (max-width: 1023px) {
+  .WhoWeWorkWith_section { padding: 64px var(--gutter); }
+  .WhoWeWorkWith_intro { display: flex; padding: 24px; gap: 24px; }
+  .WhoWeWorkWith_title { font-size: 28px; letter-spacing: -0.42px; }
+}
+
+@media (max-width: 639px) {
+  .WhoWeWorkWith_bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .WhoWeWorkWith_featured { grid-row: auto; min-height: 320px; }
+  .WhoWeWorkWith_featuredTitle { font-size: 24px; line-height: 32px; }
+  .WhoWeWorkWith_tile { padding: 20px; }
+}

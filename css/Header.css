@@ -1,0 +1,615 @@
+/* ── Bar ─────────────────────────────────────────── */
+.Header_header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: transform 280ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+}
+.Header_scrolled {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(12, 16, 23, 0.06);
+}
+.Header_hidden { transform: translateY(-100%); }
+/* Over a dark hero (Header tone="dark"): reversed logo and menu icon while the bar is clear. */
+.Header_onDark .Header_bar .Header_logoLink img,
+.Header_onDark .Header_bar .Header_menuButton img { filter: brightness(0) invert(1); }
+.Header_onDark .Header_bar .Header_logoLink:focus-visible,
+.Header_onDark .Header_bar .Header_menuButton:focus-visible { outline-color: var(--white); }
+
+.Header_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-max);
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.Header_left { display: flex; align-items: center; width: 200px; }
+.Header_right { display: flex; align-items: center; justify-content: flex-end; width: 200px; }
+.Header_logoLink { display: block; border-radius: 4px; }
+.Header_logoMobile { display: none; }
+
+/* ── Glass nav pill (the <ul>): 5 items incl. Contact Us (Figma 80:342) ── */
+/* Unpositioned, so the absolutely-positioned menus place themselves against the fixed header, not the pill.
+   (Not display: contents — that can drop the nav landmark in some browsers.) */
+.Header_nav { display: flex; align-items: center; }
+.Header_pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 4px;
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  background: var(--white);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-nav);
+}
+
+.Header_item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--neutral-950);
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+@media (hover: hover) {
+  .Header_item:not(.Header_current):hover { background: var(--neutral-50); }
+}
+.Header_current {
+  background: var(--pink-50);
+  color: var(--pink-700);
+  font-weight: 500;
+}
+.Header_open { font-weight: 500; }
+
+/* Chevron asset recoloured via mask so the open state can turn pink. */
+.Header_chevron {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  /* icons/chevron-down.svg, embedded: a browser will not load a mask image from a file when the page is opened from disk */
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJDaGV2cm9uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTQgNkw4IDEwTDEyIDYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwQzEwMTciLz4KPC9nPgo8L3N2Zz4K") center / contain no-repeat;
+  mask: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJDaGV2cm9uIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTQgNkw4IDEwTDEyIDYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMwQzEwMTciLz4KPC9nPgo8L3N2Zz4K") center / contain no-repeat;
+  transition: transform 200ms var(--ease-out);
+}
+.Header_open .Header_chevron {
+  background-color: var(--pink-600);
+  transform: rotate(180deg);
+}
+
+/* ── Menus (Figma 80:365 mega-menu, 82:412 About) ── */
+.Header_menu {
+  position: absolute;
+  top: 84px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 24px 48px -8px rgba(13, 15, 23, 0.12);
+  overflow: hidden;
+  transform-origin: 50% 0;
+  animation: Header_menuPanelIn 200ms var(--ease-out);
+}
+.Header_menu[hidden] { display: none; }
+@keyframes Header_menuPanelIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+}
+
+/* ── Our Solutions: hover-preview menu (Figma 2199:1192). One panel, 1234 × 468 at 1440 (103px from the edges).
+   Left column 320 (neutral-50, 16px padding): the solution rows. Right: the active preview (28px padding).
+   Each <li> is display: contents, so its row sits in column 2 and its preview in column 4 of one grid — the DOM keeps
+   each preview right after its row (tab order), while the layout stays two columns. ── */
+.Header_mega {
+  left: max(16px, (100% - 1234px) / 2);
+  right: max(16px, (100% - 1234px) / 2);
+}
+.Header_solGrid {
+  display: grid;
+  grid-template-columns: 16px 288px 16px minmax(0, 1fr);
+  grid-template-rows: 16px repeat(4, auto) 16px auto 1fr 16px;
+  min-height: 466px;
+  background: linear-gradient(to right, var(--neutral-50) 320px, var(--white) 320px);
+}
+.Header_solItem { display: contents; }
+.Header_solItem > .Header_solRow { grid-column: 2; }
+.Header_solItem:nth-child(1) > .Header_solRow { grid-row: 2; }
+.Header_solItem:nth-child(2) > .Header_solRow { grid-row: 3; margin-top: 4px; }
+.Header_solItem:nth-child(3) > .Header_solRow { grid-row: 4; margin-top: 4px; }
+.Header_solItem:nth-child(4) > .Header_solRow { grid-row: 5; margin-top: 4px; }
+.Header_solExternal > .Header_solRow { grid-row: 7; } /* 16px above it: Tyche is the external product */
+
+/* Menu/Solution row (2198:1130). Active = white card + chevron; the chevron's space is always reserved. */
+.Header_solRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.Header_solActive {
+  background: var(--white);
+  box-shadow: 0 1px 1px rgba(0, 35, 67, 0.06), 0 4px 6px rgba(0, 35, 67, 0.08);
+}
+.Header_solText { flex: 1 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.Header_solNameRow { display: flex; align-items: center; gap: 8px; }
+.Header_solName { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); } /* UI/Label 15 */
+.Header_solLogo { display: block; flex-shrink: 0; }
+.Header_solDesc { font-size: 14px; line-height: 20px; color: var(--neutral-600); } /* Caption */
+.Header_solChevron { flex-shrink: 0; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.Header_solActive .Header_solChevron { opacity: 1; }
+
+.Header_preview {
+  grid-column: 4;
+  grid-row: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+}
+.Header_preview[hidden] { display: none; }
+
+/* Preview header: logo or name + page headline, Explore link right. */
+.Header_pHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.Header_pTitle { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.Header_pLogo { display: block; }
+.Header_pName { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); } /* H3 */
+.Header_pHeadline { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--neutral-950); } /* H4 */
+.Header_exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pink-700);
+  white-space: nowrap;
+}
+.Header_exploreLink img { transition: transform 160ms var(--ease-out); }
+
+.Header_capCards { flex: 1 1; display: flex; gap: 12px; }
+.Header_capCards > li { flex: 1 1; min-width: 0; display: flex; }
+.Header_capCards > li > a { flex: 1 1; } /* equal-height cards when content wraps differently */
+.Header_capCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 328px;
+  padding: 20px 18px 0;
+  border: 1px solid var(--neutral-100);
+  border-radius: 16px;
+  background: var(--neutral-50);
+  overflow: hidden;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.Header_capTitle { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--neutral-950); }
+.Header_capDesc { font-size: 13px; line-height: 1.4; color: var(--neutral-600); }
+.Header_capIllo { position: relative; flex-shrink: 0; height: 176px; margin-top: auto; }
+.Header_capIllo .Header_mk { zoom: 0.752; } /* five cards: the 167px mockups draw at 125.6px (Figma 80:378) */
+
+/* Voice by Mida / Collections / Recovery cards (2200:1255, 2202:1310, 2203:1371): same card as MidaOne's. */
+.Header_pCards { flex: 1 1; display: flex; gap: 12px; }
+.Header_pCards > li { flex: 1 1; min-width: 0; display: flex; }
+.Header_pCards > li > a { flex: 1 1; }
+.Header_pSteps { position: relative; flex: 1 1; display: flex; gap: 12px; border-radius: 16px; }
+.Header_pCard {
+  flex: 1 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 18px 0;
+  border: 1px solid var(--neutral-100);
+  border-radius: 16px;
+  background: var(--neutral-50);
+  overflow: hidden;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.Header_pStep { padding-top: 18px; }
+.Header_pIllo { position: relative; flex: 1 0 auto; min-height: 150px; }
+.Header_stepNum {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--collect-tint);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--collect);
+}
+/* Connectors between the Collections steps: centred in each 12px gap, 18px from the top. */
+.Header_connector {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: calc(var(--n) * ((100% - 36px) / 4 + 12px) - 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 3px 10px rgba(0, 35, 67, 0.09);
+}
+
+/* Preview mini cards (illustrative, sample data). */
+.Header_mini {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 3px 10px rgba(0, 35, 67, 0.09);
+  white-space: nowrap;
+  transition: transform 220ms var(--ease-out);
+}
+.Header_miniHead, .Header_miniRow { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.Header_miniTitle { font-size: 8.5px; line-height: 12px; font-weight: 500; color: var(--neutral-950); }
+.Header_miniRow { font-size: 7.5px; line-height: 11px; }
+.Header_miniKey { color: var(--neutral-600); }
+.Header_miniVal { font-weight: 500; color: var(--neutral-950); }
+.Header_miniChip { flex-shrink: 0; padding: 2.5px 6px; border-radius: 999px; font-size: 7.5px; line-height: 11px; font-weight: 500; }
+.Header_miniMsg {
+  padding: 6px 8px;
+  border-radius: 8px 8px 8px 2px;
+  background: var(--neutral-100);
+  font-size: 7.5px;
+  line-height: 10.5px;
+  color: var(--neutral-800);
+  white-space: normal;
+}
+.Header_chipGrey { background: var(--neutral-100); color: var(--neutral-600); }
+.Header_chipGreen { background: var(--success-tint); color: var(--success); }
+.Header_chipAi { background: var(--ai-tint); color: var(--ai); }
+.Header_chipCollect { background: var(--collect-tint); color: var(--collect); }
+.Header_chipRecovery { background: var(--recovery-tint); color: var(--recovery); }
+/* Voice by Mida preview (2200:1255, 20 Nov 2026): the compact Call card (CallCard, zoom 0.6) 10px down, and the loan
+   buckets view: four buckets by days past due, each a call queue (called, calling now, queued), then the legend. */
+.Header_pCall { position: absolute; top: 10px; left: 0; transition: transform 220ms var(--ease-out); }
+.Header_queues { top: 10px; gap: 6px; padding: 12px; border-radius: 10px; }
+.Header_queues .Header_miniTitle { font-size: 9.5px; line-height: 1.3; }
+.Header_queues .Header_miniChip { padding: 3px 7px; font-size: 8.5px; line-height: 1.3; }
+.Header_bucket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--neutral-50);
+}
+.Header_bucketQueue { display: flex; align-items: center; gap: 10px; }
+.Header_bucketName { flex: 0 0 104px; font-size: 9px; line-height: 1.3; font-weight: 500; color: var(--neutral-800); }
+.Header_bucketQueue img { display: block; }
+.Header_queueLive { margin: -3px 0; } /* the "calling now" dot's 3px ring overhangs the 9px queue */
+.Header_callingNow { font-size: 8.5px; line-height: 1.3; font-weight: 500; color: var(--pink-700); }
+.Header_queueLegend { display: flex; align-items: center; gap: 12px; padding-top: 2px; }
+.Header_queueLegend > span { display: flex; align-items: center; gap: 4px; font-size: 8.5px; line-height: 1.3; color: var(--neutral-600); }
+.Header_queueLegend img { display: block; }
+.Header_dotLive { margin: -2px; }
+
+/* Mini mockups (167px cards) */
+.Header_mk {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 167px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 4px 14px rgba(13, 15, 23, 0.08);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--neutral-800);
+  white-space: nowrap;
+  transition: transform 220ms var(--ease-out);
+}
+.Header_mkHead, .Header_mkFoot { display: flex; align-items: center; justify-content: space-between; }
+.Header_mkFoot { padding-top: 4px; }
+.Header_mkTitle { font-size: 12px; font-weight: 500; color: var(--neutral-950); }
+.Header_mkChip { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 500; }
+.Header_mkPink { background: var(--pink-50); color: var(--pink-700); }
+.Header_mkGreen { background: var(--success-tint); color: var(--success); }
+.Header_mkGrey { background: var(--neutral-100); color: var(--neutral-800); }
+.Header_mkSoft { background: var(--neutral-50); color: var(--neutral-600); }
+.Header_mkRow { display: flex; align-items: center; gap: 8px; }
+.Header_mkCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--success-tint);
+}
+.Header_mkMuted { color: #7a818c; }
+.Header_mkMuted10 { font-size: 10px; color: #7a818c; }
+.Header_mkMuted11 { color: var(--neutral-600); }
+.Header_mkApprove { padding: 4px 10px; border-radius: 999px; background: var(--neutral-950); color: var(--white); font-weight: 500; }
+.Header_mkValue { display: flex; align-items: baseline; gap: 6px; font-size: 22px; font-weight: 500; color: var(--neutral-950); }
+.Header_mkDelta { font-size: 11px; color: var(--success); }
+.Header_mkTrend { display: block; width: 100%; height: 56px; } /* fills the card's content box (139px); the SVG stretches (preserveAspectRatio none) */
+.Header_mkSegments { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; color: var(--neutral-950); }
+.Header_mkSeg { display: flex; flex-direction: column; }
+.Header_mkSeg .Header_mkMuted10 { font-weight: 400; }
+.Header_mkStep { display: flex; align-items: center; gap: 8px; }
+.Header_mkStepText { flex: 1 1; white-space: normal; } /* "Repayment received" wraps in the narrow five-card layout, as in Figma */
+.Header_mkSuccess { font-weight: 500; color: var(--success); }
+.Header_mkStack { display: flex; flex-direction: column; gap: 2px; }
+.Header_mkStruck { font-size: 12px; color: #acacac; text-decoration: line-through; }
+.Header_mkFound { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--pink-50); }
+.Header_mkFoundLabel { font-size: 10px; color: var(--pink-700); }
+.Header_mkFoundValue { font-size: 12px; font-weight: 500; color: var(--neutral-950); }
+.Header_mkNext { font-weight: 500; color: var(--neutral-950); }
+/* People (owner, 18 Nov 2026): small round photos, never names. Unscaled sizes; the five-card menu draws them at
+   0.752 (16 → 12px, 21.3 → 16px, as in Figma 2237:1514 and 2199:1393). */
+.Header_mkWho { display: flex; align-items: center; gap: 4px; }
+.Header_mkFace { flex-shrink: 0; width: 16px; height: 16px; border-radius: 50%; }
+.Header_mkFoundWho { flex-direction: row; align-items: center; gap: 5.3px; min-height: 50px; }
+.Header_mkFoundFace { flex-shrink: 0; width: 21.3px; height: 21.3px; border-radius: 50%; }
+
+/* About Us: 772 wide, starts 177px left of centre at 1440 */
+.Header_aboutMenu {
+  left: min(50% - 177px, 100% - 772px - 16px);
+  width: 772px;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+.Header_thesis {
+  position: relative;
+  flex-shrink: 0;
+  width: 440px;
+  height: 316px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--navy-900);
+  overflow: hidden;
+}
+.Header_thesisRings {
+  position: absolute;
+  left: 230px;
+  top: -80px;
+  width: 600px;
+  height: 600px;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: transform 600ms var(--ease-out);
+}
+.Header_thesisRings img { position: absolute; inset: 0; width: 600px; height: 600px; max-width: none; }
+.Header_thesisRings i { position: absolute; left: 170px; top: 250px; width: 6px; height: 6px; background: var(--pink-300); }
+.Header_thesisTop, .Header_thesisFoot { position: relative; }
+.Header_thesisTop { display: flex; flex-direction: column; gap: 14px; }
+.Header_thesisLabel { font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--pink-300); }
+.Header_thesisQuote { width: 330px; font-size: 30px; font-weight: 300; line-height: 1.18; letter-spacing: -0.45px; color: var(--white); }
+.Header_thesisFoot { display: flex; align-items: center; justify-content: space-between; }
+.Header_thesisText { display: flex; flex-direction: column; gap: 2px; line-height: 1.4; }
+.Header_thesisName { font-size: 17px; font-weight: 500; color: var(--white); }
+.Header_thesisDesc { font-size: 13px; color: #c8d1dc; }
+.Header_thesisArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--pink-600);
+  transition: transform 200ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.Header_careers {
+  flex: 1 1;
+  height: 316px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--neutral-50);
+  transition: background-color 160ms var(--ease-out);
+}
+.Header_careersText { display: flex; flex-direction: column; gap: 10px; }
+.Header_careersLabel { font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--pink-700); }
+.Header_careersTitle { font-size: 20px; font-weight: 500; line-height: 1.25; color: var(--neutral-950); }
+.Header_careersDesc { font-size: 13px; line-height: 1.4; color: var(--neutral-600); }
+.Header_chips { display: flex; }
+.Header_chip {
+  margin-right: -6px;
+  padding: 6px 12px;
+  border: 2px solid var(--neutral-50);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.Header_chipPink { background: var(--pink-50); color: var(--pink-700); }
+.Header_chipAi { background: var(--ai-tint); color: var(--ai); }
+.Header_chipRecovery { background: var(--recovery-tint); color: var(--recovery); margin-right: 0; }
+.Header_careersLink { display: flex; flex-direction: column; gap: 2px; }
+.Header_careersCta { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--neutral-950); }
+.Header_careersCta img { transition: transform 160ms var(--ease-out); }
+
+/* Hover feedback, pointer devices only. Figma shows the Other Solutions item hover as a white card. */
+@media (hover: hover) and (pointer: fine) {
+  .Header_capCard:hover { background: var(--white); border-color: var(--neutral-200); }
+  .Header_capCard:hover .Header_mk { transform: translateY(-4px); }
+  .Header_pCard:hover { background: var(--white); border-color: var(--neutral-200); }
+  .Header_pCard:hover .Header_mini { transform: translateY(-4px); }
+  .Header_pCard:hover .Header_pCall { transform: translateY(-4px); }
+  .Header_solExternal > .Header_solRow:hover { background: var(--white); }
+  .Header_exploreLink:hover img { transform: translateX(3px); }
+  .Header_thesis:hover .Header_thesisArrow { transform: translateX(3px); background: var(--pink-700); }
+  .Header_thesis:hover .Header_thesisRings { transform: rotate(8deg); }
+  .Header_careers:hover { background: var(--neutral-100); }
+  .Header_careers:hover .Header_careersCta img { transform: translateX(3px); }
+}
+.Header_thesis:focus-visible { outline-color: var(--pink-300); }
+
+/* Narrower desktops: preview cards drop their mockups so titles keep room. */
+@media (max-width: 1279px) {
+  .Header_capCard, .Header_pCard { height: auto; min-height: 0; padding-bottom: 18px; }
+  .Header_capIllo, .Header_pIllo { display: none; }
+  .Header_capCards, .Header_pCards, .Header_pSteps { flex: 0 0 auto; } /* rows size to the text instead of filling the panel */
+}
+
+
+/* ── Mobile ──────────────────────────────────────── */
+.Header_menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1023px) {
+  .Header_bar { padding: 0 10px 0 20px; }
+  .Header_pill, .Header_menu, .Header_logoDesktop { display: none; }
+  .Header_logoMobile { display: block; }
+  .Header_menuButton { display: inline-flex; }
+  .Header_left, .Header_right { width: auto; }
+}
+
+.Header_mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  overflow-y: auto;
+  overscroll-behavior: contain; /* the page behind doesn't scroll (iOS) */
+  animation: Header_menuIn 220ms var(--ease-out);
+}
+@keyframes Header_menuIn {
+  from { opacity: 0; }
+}
+.Header_mobileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: 64px;
+  padding: 0 10px 0 20px;
+}
+.Header_mobileNav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px 0;
+}
+.Header_mRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.12px;
+  text-align: left;
+}
+/* Current page (Figma 10:232): the word in pink-700 with a 6px pink-600 dot hanging in the gutter, 13px left of the
+   text, so the word stays on the column. */
+.Header_mRow[aria-current="page"] { color: var(--pink-700); }
+.Header_mRow[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--pink-600);
+}
+
+/* A group opens with a 180ms height + opacity transition (grid rows 0fr → 1fr); while closed it is hidden from
+   focus and screen readers (visibility switches after the close). Reduced motion: instant. */
+.Header_mGroup {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+}
+.Header_mGroup[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s;
+}
+.Header_mGroup > .Header_mSub { min-height: 0; overflow: hidden; }
+.Header_mSub {
+  display: flex;
+  flex-direction: column;
+}
+.Header_mGroup[data-open] > .Header_mSub { padding-bottom: 12px; }
+/* Sub rows: 48px, no gaps; only the current page gets a background (pink-50) and pink-700 text. */
+.Header_mSubLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0 12px 0 16px;
+  border-radius: 8px;
+}
+/* Tyche: the ↗ sits at the row end, like Developer (Figma padding-right 0). */
+.Header_mSubExternal { padding-right: 0; }
+.Header_mSubLink[aria-current="page"] { background: var(--pink-50); }
+.Header_mSubLink[aria-current="page"] .Header_mSubName { color: var(--pink-700); }
+.Header_mSubLogo { display: block; flex-shrink: 0; }
+/* Names in text (Collections, Recovery, Voice by Mida beside its symbol, the About Us items): Nav 16/24. */
+.Header_mSubName { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--neutral-950); white-space: nowrap; }
+.Header_mSubTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.Header_mPinned {
+  position: -webkit-sticky;
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 16px 20px calc(28px + env(safe-area-inset-bottom));
+  background: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Header_header, .Header_chevron, .Header_item, .Header_mk, .Header_capCard, .Header_solRow, .Header_solChevron, .Header_pCard, .Header_mini, .Header_pCall, .Header_careers, .Header_thesisRings, .Header_thesisArrow,
+  .Header_exploreLink img, .Header_careersCta img { transition: none; }
+  .Header_menu, .Header_mobileMenu { animation: none; }
+  .Header_mGroup, .Header_mGroup[data-open] { transition: none; }
+}

@@ -1,0 +1,111 @@
+/* Figma 67:312 + build note 67:342 — S7 Customer proof (logo marquee). */
+.CustomerProof_section {
+  --tile-w: 184px;
+  --tile-h: 120px;
+  --gap: 10px;
+  /* One set = --count tiles + as many gaps (trailing gap included so two sets loop seamlessly). --count is the number
+     of logos, set inline by CustomerProof.tsx, so adding a logo keeps the loop seamless. */
+  --set-w: calc(var(--count, 13) * (var(--tile-w) + var(--gap)));
+  /* ~40px/s drift: each 194px tile + gap takes 4.85s (13 logos → 63.05s). */
+  --drift-time: calc(var(--count, 13) * 4.85s);
+  background: var(--white); /* colour system v3 (17 Nov 2026): white band after the pink-50 Why Mida, navy-50 card */
+  padding: 80px max(16px, calc(var(--gutter) - 36px));
+}
+
+/* Card: 1312 wide, radius 32, navy-50; header 88px from the top, track 248px. */
+.CustomerProof_card {
+  position: relative;
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 88px 0 80px;
+  border-radius: 32px;
+  background: var(--navy-50);
+  overflow: hidden;
+}
+.CustomerProof_header {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 0 36px;
+}
+.CustomerProof_title {
+  flex: 1 0;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.CustomerProof_intro {
+  flex: 0 1 480px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+
+/* ── Marquee ── */
+.CustomerProof_viewport {
+  margin-top: 72px; /* header bottom (176) → track top (248) */
+  overflow: hidden;
+  outline-offset: -4px;
+}
+.CustomerProof_track {
+  display: flex;
+  width: max-content;
+  animation: CustomerProof_drift var(--drift-time) linear infinite;
+}
+@keyframes CustomerProof_drift {
+  to { transform: translateX(calc(-1 * var(--set-w))); }
+}
+/* Pause: hover, keyboard focus, off-screen. */
+.CustomerProof_viewport[data-paused="true"] .CustomerProof_track, 
+.CustomerProof_viewport:hover .CustomerProof_track,
+.CustomerProof_viewport:focus-within .CustomerProof_track { animation-play-state: paused; }
+
+.CustomerProof_set {
+  display: flex;
+  gap: var(--gap);
+  padding-right: var(--gap);
+}
+.CustomerProof_tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  border: 1px solid var(--neutral-200);
+  border-radius: 14px;
+  background: var(--white);
+}
+.CustomerProof_tile img {
+  max-width: none;
+  object-fit: contain;
+}
+
+/* Reduced motion: no auto-scroll; a static row you can scroll sideways, snapping to tiles. */
+@media (prefers-reduced-motion: reduce) {
+  .CustomerProof_track { animation: none; }
+  .CustomerProof_viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 36px;
+    padding-inline: 36px;
+  }
+  .CustomerProof_tile { scroll-snap-align: start; }
+  .CustomerProof_set[aria-hidden] { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .CustomerProof_section { padding: 56px 16px; }
+  .CustomerProof_card { padding: 48px 0; border-radius: 24px; }
+  .CustomerProof_header { flex-direction: column; align-items: stretch; gap: 16px; padding: 0 24px; }
+  .CustomerProof_title { flex: none; font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .CustomerProof_desktopBreak { display: none; } /* Figma's 2-line break only suits the desktop width */
+  .CustomerProof_intro { flex: none; font-size: 18px; line-height: 28px; }
+  .CustomerProof_viewport { margin-top: 40px; }
+}
+@media (max-width: 599px) {
+  /* Mobile tiles ~152×100 (build note), logos scaled to match. */
+  .CustomerProof_section { --tile-w: 152px; --tile-h: 100px; --drift-time: calc(var(--count, 13) * 4.05s); /* 162px ÷ 40 per tile */ }
+  .CustomerProof_tile img { transform: scale(0.83); }
+}

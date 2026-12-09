@@ -1,0 +1,169 @@
+/* Figma 2206:1641 — the MidaOne hero app window (880 × 600, ProductComposition) shown at 640px.
+   Drawn at 880 and zoomed by 640/880, so border, radius, shadow and type scale exactly as in the Figma frame. */
+.MidaOneWindow_frame {
+  width: 640px;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.MidaOneWindow_window {
+  position: relative;
+  width: 880px;
+  height: 600px;
+  zoom: 0.727273; /* 640 / 880 */
+  overflow: hidden;
+  border: 1px solid var(--neutral-200);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 24px 64px rgba(1, 28, 57, 0.1);
+}
+
+.MidaOneWindow_bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 60px;
+  padding: 0 23px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+.MidaOneWindow_logo { width: 83.5px; height: auto; flex-shrink: 0; }
+.MidaOneWindow_tabs { display: flex; gap: 4px; }
+.MidaOneWindow_tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+.MidaOneWindow_tabNum { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--neutral-400); }
+.MidaOneWindow_tabActive { background: var(--pink-50); color: var(--pink-700); font-weight: 500; }
+.MidaOneWindow_tabActive .MidaOneWindow_tabNum { color: var(--pink-600); }
+
+.MidaOneWindow_content {
+  display: flex;
+  flex-direction: column;
+  padding: 23px 27px 0;
+}
+.MidaOneWindow_head { display: flex; flex-direction: column; gap: 2px; }
+.MidaOneWindow_titleRow { display: flex; align-items: flex-start; gap: 15px; }
+.MidaOneWindow_title { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--neutral-950); }
+.MidaOneWindow_sub { font-size: 13px; line-height: 18px; color: var(--neutral-500); }
+
+.MidaOneWindow_kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 16px;
+  gap: 16px;
+  margin-top: 20px;
+}
+.MidaOneWindow_kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 96px;
+  padding: 13px 15px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--neutral-50);
+  white-space: nowrap;
+}
+.MidaOneWindow_kpiLabel { font-size: 12px; line-height: 16px; color: var(--neutral-600); }
+.MidaOneWindow_kpiValue { font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--neutral-950); }
+.MidaOneWindow_kpiNote { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.MidaOneWindow_kpiGood { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--success); }
+
+/* ── Chart (300 tall; plot 720 × 180 at x 63 y 63). Title x 75, legend x 302 (Figma 2206:1677 / 2206:1678). ── */
+.MidaOneWindow_chart {
+  position: relative;
+  height: 300px;
+  margin-top: 16px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--white);
+  overflow: hidden;
+}
+.MidaOneWindow_chartTitle {
+  position: absolute;
+  left: 75px;
+  top: 17px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-950);
+  white-space: nowrap;
+}
+.MidaOneWindow_legend {
+  position: absolute;
+  left: 302px;
+  top: 18px;
+  display: flex;
+  gap: 16px;
+}
+.MidaOneWindow_legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--neutral-600);
+}
+.MidaOneWindow_plot {
+  position: absolute;
+  left: 63px;
+  right: 39px;
+  top: 63px;
+  bottom: 55px;
+}
+.MidaOneWindow_gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--neutral-100);
+}
+.MidaOneWindow_area {
+  position: absolute;
+  left: 0;
+  top: 42%;
+  width: 100%;
+  height: 58%;
+}
+.MidaOneWindow_smeBox, .MidaOneWindow_retailBox, .MidaOneWindow_marker { position: absolute; }
+.MidaOneWindow_smeBox { left: 0; width: 100%; top: 8%; height: 16%; }
+.MidaOneWindow_smeBox img { position: absolute; left: -0.1%; top: -2.6%; width: 100.2%; height: 105.2%; max-width: none; }
+.MidaOneWindow_retailBox { left: 0; width: 100%; top: 42%; height: 36%; }
+.MidaOneWindow_retailBox img { position: absolute; left: -0.17%; top: -1.93%; width: 100.34%; height: 103.86%; max-width: none; }
+.MidaOneWindow_marker { left: 50%; top: -3.333%; width: 0; height: 103.333%; }
+.MidaOneWindow_marker img { position: absolute; left: -0.5px; top: 0; width: 1px; height: 100%; max-width: none; }
+.MidaOneWindow_strategy {
+  position: absolute;
+  left: 51.111%;
+  top: -5.556%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--pink-700);
+  white-space: nowrap;
+}
+.MidaOneWindow_latest { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); }
+.MidaOneWindow_latestSme { left: 100%; top: 24%; }
+.MidaOneWindow_latestRetail { left: 100%; top: 78%; }
+.MidaOneWindow_yLabel, .MidaOneWindow_xLabel {
+  position: absolute;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--neutral-400);
+  white-space: nowrap;
+}
+.MidaOneWindow_yLabel { left: -44px; }
+.MidaOneWindow_y7 { top: -4.444%; }
+.MidaOneWindow_y45 { top: 45.556%; }
+.MidaOneWindow_y2 { top: 95.556%; }
+.MidaOneWindow_xLabel { top: 106.667%; transform: translateX(-50%); }

@@ -1,0 +1,222 @@
+/* Figma: Recovery S1 Hero (2263:1727), mobile 2268:2073. See RecoveryHero.tsx.
+   Copy block (logo + H1 + body + CTA) starts at y 120, 48px under the header; guides 24px outside it; the photo
+   starts 24px below the lower guide (y 580). Product heroes at 840 (owner, 2 Dec 2026; note 2791:3996): see the 1024 rule; the photo is 960 × 436
+   and the Recovery log sits at 212 in the composition. Below 1024 at least one screen tall. */
+.RecoveryHero_hero {
+  --guide-out: 24px;
+  --hero-cross: var(--neutral-950); /* ink crosshairs on the recovery tint (Figma 2263:1745) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 48px) 0 64px;
+  background: var(--recovery-tint);
+}
+
+.RecoveryHero_band {
+  position: relative; /* no z-index: the guides (z -2) stay in the hero's stacking context */
+  display: flex;
+  justify-content: center;
+}
+
+.RecoveryHero_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+
+/* Product name, H3 24 Medium in Figma's 36px slot (where the logo was), so the spacing below is unchanged. */
+.RecoveryHero_name { font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); }
+
+/* Display/Desktop: 64/68, -2.5%; two balanced lines in a 904 box. */
+.RecoveryHero_title {
+  max-width: 904px;
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+  text-wrap: balance;
+}
+
+/* Body LG/Desktop: 20/30 in an 800 box (four lines). */
+.RecoveryHero_body {
+  max-width: 800px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--neutral-800);
+  text-wrap: pretty;
+}
+
+.RecoveryHero_nowrap { white-space: nowrap; }
+
+.RecoveryHero_ctas { display: flex; }
+
+/* ── Service composition (desktop): 1440 × 480 stage in Figma coordinates, 24px below the lower guide ── */
+.RecoveryHero_wrap {
+  --s: 1;
+  position: relative;
+  flex: none;
+  height: calc(480px * var(--s));
+  margin-top: calc(var(--guide-out) + 24px);
+}
+/* Product heroes at 840 (owner, 2 Dec 2026; build note 2791:3996; replaces the 1040 heroes of note 2781:3604). From 1024
+   (the desktop composition) the band (ground, grid) ends at y 840 and the visual keeps its place, running past it in
+   full over white: the hero box runs on 80px past the visual (room for its shadow) and a white floor (::after, above the
+   ground, grid but under the visual) covers everything from 840 down. The
+   stage is 480 tall but its art ends 436 down, so the wrap gives back 44 (scaled); the Challenge section follows, its content 112
+   under the art (Figma +176). */
+@media (min-width: 1024px) {
+  .RecoveryHero_hero { z-index: 1; height: auto; min-height: 840px; padding-bottom: 80px; margin-bottom: -80px; }
+  .RecoveryHero_hero::after { content: ""; position: absolute; z-index: -1; inset: 840px 0 0; background: var(--white); pointer-events: none; }
+  .RecoveryHero_wrap { margin-bottom: calc(-44px * var(--s)); }
+}
+@media (max-width: 1439px) { .RecoveryHero_wrap { --s: 0.94; } }
+@media (max-width: 1365px) { .RecoveryHero_wrap { --s: 0.88; } }
+@media (max-width: 1279px) { .RecoveryHero_wrap { --s: 0.78; } }
+
+.RecoveryHero_stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 480px;
+  margin-left: -720px;
+  transform: scale(var(--s));
+  transform-origin: 50% 0;
+}
+
+/* Photo — recovery contact centre: 960 × 436 (was 480; cover), radius 24 (the 3:2 image is cropped as in Figma: 16% from the top). */
+.RecoveryHero_photo {
+  position: absolute;
+  left: 240px;
+  top: 0;
+  width: 960px;
+  height: 436px;
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+/* Service cards: the MidaOne hero card style — white, 1px neutral-200, radius 16, two-layer navy shadow. */
+.RecoveryHero_card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 264px;
+  padding: 16px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 16px 40px rgba(1, 28, 57, 0.12);
+  text-align: left;
+  white-space: nowrap;
+}
+.RecoveryHero_cardLog { position: absolute; left: 100px; top: 212px; } /* the Recovery log (RecoveryLog.tsx) */
+.RecoveryHero_cardField { left: 1076px; top: 40px; }
+
+.RecoveryHero_cardHead { display: flex; align-items: center; justify-content: space-between; }
+.RecoveryHero_tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--neutral-800);
+}
+.RecoveryHero_tagIcon {
+  display: flex;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--recovery-tint);
+}
+.RecoveryHero_divider { height: 1px; background: var(--neutral-100); }
+
+.RecoveryHero_row { display: flex; align-items: center; justify-content: space-between; }
+.RecoveryHero_rowWho { display: flex; align-items: center; gap: 10px; }
+.RecoveryHero_face { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; }
+.RecoveryHero_rowText { display: flex; flex-direction: column; gap: 1px; }
+.RecoveryHero_rowTitle { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.RecoveryHero_rowSub { font-size: 11px; line-height: 15px; color: var(--neutral-600); }
+
+.RecoveryHero_chip { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; line-height: 16px; font-weight: 500; }
+.RecoveryHero_chipGrey { background: var(--neutral-50); color: var(--neutral-600); }
+.RecoveryHero_chipRecovery { background: var(--recovery-tint); color: var(--recovery); }
+
+/* Photo — field team briefing: 230 × 104, radius 10 (3:2 image, 16% from the top). */
+.RecoveryHero_briefing {
+  display: block;
+  width: 100%;
+  height: 104px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: 50% 16%;
+}
+
+/* ── Load: the photo rises 16px and fades in (500ms, ease-out), then the cards follow 80ms apart. CSS only, so it
+   starts at first paint. Reduced motion: shown as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .RecoveryHero_photo { animation: RecoveryHero_rise 500ms var(--ease-out) 150ms both; }
+  .RecoveryHero_cardLog { animation: RecoveryHero_rise 500ms var(--ease-out) 400ms both; }
+  .RecoveryHero_cardField { animation: RecoveryHero_rise 500ms var(--ease-out) 480ms both; }
+}
+@keyframes RecoveryHero_rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* ── Tablet & mobile: the photo (3:2) in the flow, the Recovery log overlapping its lower left by 64px and
+   sitting 8px outside its left edge; the field card is left out (mobile 2268:2224). ── */
+@media (max-width: 1023px) {
+  .RecoveryHero_hero { min-height: 100svh; }
+  .RecoveryHero_title { font-size: clamp(40px, 6vw, 56px); }
+  .RecoveryHero_body { font-size: 18px; line-height: 28px; }
+  .RecoveryHero_wrap { height: auto; margin-top: calc(var(--guide-out) + 16px); padding: 0 var(--gutter); } /* photo 40px under the CTA */
+  .RecoveryHero_stage {
+    position: static;
+    width: auto;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+  }
+  .RecoveryHero_photo {
+    position: relative;
+    left: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    border-radius: 20px;
+  }
+  .RecoveryHero_cardLog {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: -64px 0 0 -8px;
+  }
+  .RecoveryHero_cardField { display: none; }
+  .RecoveryHero_hero { padding-bottom: 40px; }
+}
+
+/* Mobile (390): content 24px in from the edges (Figma's 342 column), Display/Mobile 38/44 (-2%), Body/Mobile 16/26,
+   18px gaps, full-width CTA; the Recovery log at 78%. */
+@media (max-width: 599px) {
+  .RecoveryHero_hero { padding-top: calc(var(--header-h) + 36px); }
+  .RecoveryHero_intro { width: calc(100% - 48px); }
+  .RecoveryHero_wrap { padding: 0 24px; }
+  .RecoveryHero_intro { gap: 18px; }
+  .RecoveryHero_name { font-size: 20px; line-height: 32px; letter-spacing: -0.1px; } /* H3/Mobile in a 32px slot */
+  /* plain wrapping, so the lines break as in Figma: "…recovery / for complex and / late-stage / delinquency." */
+  .RecoveryHero_title { font-size: clamp(32px, 9.75vw, 40px); line-height: 1.16; letter-spacing: -0.02em; text-wrap: wrap; }
+  .RecoveryHero_body { font-size: 16px; line-height: 26px; }
+  .RecoveryHero_ctas { align-self: stretch; padding-top: 6px; }
+  .RecoveryHero_ctas > * { width: 100%; }
+  /* zoom scales layout too, so the margins are divided by it to keep the 64px overlap and 8px overhang */
+  .RecoveryHero_cardLog { zoom: 0.78; margin: calc(-64px / 0.78) 0 0 calc(-8px / 0.78); }
+}

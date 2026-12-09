@@ -1,0 +1,366 @@
+/* Figma: Product composition (2090:931). See ProductComposition.tsx.
+   Desktop: a 1440 × 623 stage in Figma coordinates (window x 280 y 48; cards 01 x 100 y 302, 03 x 1060 y 24,
+   04 x 384 y 350, 05 x 1100 y 278), centred and scaled down in steps below 1440 so the side cards stay on screen. The window hangs
+   past the stage's bottom edge (48 + 600 > 623); shown in full since 2 Dec 2026 (note 2791:3996). */
+.ProductComposition_wrap {
+  --s: 1;
+  position: relative;
+  height: calc(623px * var(--s));
+}
+@media (max-width: 1439px) { .ProductComposition_wrap { --s: 0.94; } }
+@media (max-width: 1365px) { .ProductComposition_wrap { --s: 0.88; } }
+@media (max-width: 1279px) { .ProductComposition_wrap { --s: 0.78; } }
+/* The window hangs 25px (scaled) past the stage; from 1024 the hero no longer clips it (2 Dec 2026, note 2791:3996), so
+   the box takes that in and the hero can measure from the window's bottom edge. */
+@media (min-width: 1024px) { .ProductComposition_wrap { margin-bottom: calc(25px * var(--s)); } }
+
+.ProductComposition_stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 623px;
+  margin-left: -720px;
+  transform: scale(var(--s));
+  transform-origin: 50% 0;
+}
+
+/* Shared surface shadows (navy-tinted, two layers). */
+.ProductComposition_window,
+.ProductComposition_card {
+  border: 1px solid var(--neutral-200);
+  background: var(--white);
+}
+
+/* ── App window ── */
+.ProductComposition_window {
+  position: absolute;
+  left: 280px;
+  top: 48px;
+  width: 880px;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 24px 64px rgba(1, 28, 57, 0.1);
+}
+.ProductComposition_bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 60px;
+  padding: 0 23px;
+  border-bottom: 1px solid var(--neutral-100);
+}
+.ProductComposition_logo { width: 83.5px; height: auto; flex-shrink: 0; }
+.ProductComposition_tabs { display: flex; gap: 4px; }
+.ProductComposition_tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+.ProductComposition_tabNum { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--neutral-400); }
+.ProductComposition_tabActive { background: var(--pink-50); color: var(--pink-700); font-weight: 500; }
+.ProductComposition_tabActive .ProductComposition_tabNum { color: var(--pink-600); }
+
+.ProductComposition_content {
+  display: flex;
+  flex-direction: column;
+  padding: 23px 27px 0;
+}
+.ProductComposition_head { display: flex; flex-direction: column; gap: 2px; }
+.ProductComposition_titleRow { display: flex; align-items: flex-start; gap: 15px; }
+.ProductComposition_title { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--neutral-950); }
+.ProductComposition_sub { font-size: 13px; line-height: 18px; color: var(--neutral-500); }
+
+.ProductComposition_kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 16px;
+  gap: 16px;
+  margin-top: 20px;
+}
+.ProductComposition_kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 96px;
+  padding: 13px 15px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--neutral-50);
+  white-space: nowrap;
+}
+.ProductComposition_kpiLabel { font-size: 12px; line-height: 16px; color: var(--neutral-600); }
+.ProductComposition_kpiValue { font-size: 26px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; color: var(--neutral-950); }
+.ProductComposition_kpiNote { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.ProductComposition_kpiGood { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--success); }
+
+/* ── Chart (inner box 822 × 298; plot 720 × 180 at x 63 y 63). Plot children use % so the chart can reflow. ── */
+.ProductComposition_chart {
+  position: relative;
+  height: 300px;
+  margin-top: 16px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--white);
+  overflow: hidden;
+}
+.ProductComposition_chartTitle {
+  position: absolute;
+  left: 19px;
+  top: 17px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-950);
+  white-space: nowrap;
+}
+.ProductComposition_legend {
+  position: absolute;
+  left: 246px;
+  top: 18px;
+  display: flex;
+  gap: 16px;
+}
+.ProductComposition_legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--neutral-600);
+}
+.ProductComposition_plot {
+  position: absolute;
+  left: 63px;
+  right: 39px;
+  top: 63px;
+  bottom: 55px;
+}
+.ProductComposition_gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--neutral-100);
+}
+.ProductComposition_area {
+  position: absolute;
+  left: 0;
+  top: 42%;
+  width: 100%;
+  height: 58%;
+}
+.ProductComposition_smeBox, .ProductComposition_retailBox, .ProductComposition_marker { position: absolute; }
+.ProductComposition_smeBox { left: 0; width: 100%; top: 8%; height: 16%; }
+.ProductComposition_smeBox img { position: absolute; left: -0.1%; top: -2.6%; width: 100.2%; height: 105.2%; max-width: none; }
+.ProductComposition_retailBox { left: 0; width: 100%; top: 42%; height: 36%; }
+.ProductComposition_retailBox img { position: absolute; left: -0.17%; top: -1.93%; width: 100.34%; height: 103.86%; max-width: none; }
+.ProductComposition_marker { left: 50%; top: -3.333%; width: 0; height: 103.333%; }
+.ProductComposition_marker img { position: absolute; left: -0.5px; top: 0; width: 1px; height: 100%; max-width: none; }
+.ProductComposition_strategy {
+  position: absolute;
+  left: 51.111%;
+  top: -5.556%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--pink-700);
+  white-space: nowrap;
+}
+.ProductComposition_latest { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); }
+.ProductComposition_latestSme { left: 100%; top: 24%; }
+.ProductComposition_latestRetail { left: 100%; top: 78%; }
+.ProductComposition_yLabel, .ProductComposition_xLabel {
+  position: absolute;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--neutral-400);
+  white-space: nowrap;
+}
+.ProductComposition_yLabel { left: -44px; }
+.ProductComposition_y7 { top: -4.444%; }
+.ProductComposition_y45 { top: 45.556%; }
+.ProductComposition_y2 { top: 95.556%; }
+.ProductComposition_xLabel { top: 106.667%; transform: translateX(-50%); }
+
+/* ── Capability cards ── */
+.ProductComposition_card {
+  position: absolute;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 16px 40px rgba(1, 28, 57, 0.12);
+  white-space: nowrap;
+}
+.ProductComposition_card01 { left: 100px; top: 302px; }
+.ProductComposition_card03 { left: 1060px; top: 24px; }
+.ProductComposition_card04 { left: 384px; top: 350px; }
+.ProductComposition_card05 { left: 1100px; top: 278px; }
+
+/* Card 04 (Agent Management) is the compact variant: 252 wide, 16 padding, 12 gap. */
+.ProductComposition_cardCompact { width: 252px; gap: 12px; padding: 16px; }
+.ProductComposition_compactWho { display: flex; align-items: center; gap: 10px; }
+.ProductComposition_compactPhoto { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; }
+.ProductComposition_compactText { display: flex; flex-direction: column; gap: 1px; }
+.ProductComposition_compactName { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.ProductComposition_compactMeta { font-size: 11px; line-height: 15px; color: var(--neutral-500); }
+
+.ProductComposition_tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--neutral-800);
+}
+.ProductComposition_tagNum {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--pink-50);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--pink-700);
+}
+.ProductComposition_divider { height: 1px; background: var(--neutral-100); }
+.ProductComposition_cardHead { display: flex; align-items: center; justify-content: space-between; }
+.ProductComposition_cardTitle { display: flex; flex-direction: column; gap: 2px; }
+.ProductComposition_cardName { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.ProductComposition_cardMeta { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.ProductComposition_chip { padding: 3px 9px; border-radius: 999px; font-size: 11px; line-height: 16px; font-weight: 500; }
+.ProductComposition_chipPink { background: var(--pink-50); color: var(--pink-700); }
+.ProductComposition_chipGreen { background: var(--success-tint); color: var(--success); }
+.ProductComposition_chipGrey { background: var(--neutral-50); color: var(--neutral-600); }
+
+.ProductComposition_list { display: flex; flex-direction: column; gap: 10px; }
+.ProductComposition_check { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--neutral-800); }
+.ProductComposition_ck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--success-tint);
+}
+.ProductComposition_foot { display: flex; align-items: center; justify-content: space-between; }
+.ProductComposition_approve {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--neutral-950);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.ProductComposition_steps { display: flex; flex-direction: column; gap: 10px; }
+.ProductComposition_step { display: flex; align-items: center; justify-content: space-between; }
+.ProductComposition_stepLabel { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 18px; color: var(--neutral-800); }
+.ProductComposition_stepDone { font-weight: 500; color: var(--success); }
+
+.ProductComposition_prev { display: flex; flex-direction: column; gap: 2px; }
+.ProductComposition_prevLabel { font-size: 11px; line-height: 16px; color: var(--neutral-500); }
+.ProductComposition_prevValue { font-size: 13px; line-height: 18px; color: var(--neutral-400); text-decoration: line-through; }
+.ProductComposition_found {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--pink-50);
+  font-weight: 500;
+}
+.ProductComposition_foundPhoto { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; }
+.ProductComposition_foundText { display: flex; flex-direction: column; gap: 2px; }
+.ProductComposition_foundLabel { font-size: 11px; line-height: 16px; color: var(--pink-700); }
+.ProductComposition_foundValue { font-size: 14px; line-height: 20px; color: var(--neutral-950); }
+.ProductComposition_nextWho { display: flex; align-items: center; gap: 6px; }
+/* 18px slot; the ringed export draws at 20.57 over -1.29px margins (Figma inset −7.14%). */
+.ProductComposition_nextPhoto { flex-shrink: 0; width: 20.571px; height: 20.571px; margin: -1.286px; border-radius: 50%; }
+.ProductComposition_next { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--neutral-950); }
+
+/* ── Load: the window rises 16px and fades in (500ms, ease-out), then cards 01 → 03 → 04 → 05 follow 80ms apart.
+   CSS only, so it starts at first paint. Reduced motion: shown as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ProductComposition_window { animation: ProductComposition_rise 500ms var(--ease-out) 150ms both; }
+  .ProductComposition_card01 { animation: ProductComposition_rise 500ms var(--ease-out) 400ms both; }
+  .ProductComposition_card03 { animation: ProductComposition_rise 500ms var(--ease-out) 480ms both; }
+  .ProductComposition_card04 { animation: ProductComposition_rise 500ms var(--ease-out) 560ms both; }
+  .ProductComposition_card05 { animation: ProductComposition_rise 500ms var(--ease-out) 640ms both; }
+}
+@keyframes ProductComposition_rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* ── Tablet + mobile: window in the flow below the CTAs, cards as a swipeable row beneath it ── */
+@media (max-width: 1023px) {
+  .ProductComposition_wrap { height: auto; }
+  .ProductComposition_stage {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    transform: none;
+  }
+  .ProductComposition_window {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    max-width: 880px;
+    margin: 0 var(--gutter);
+    padding-bottom: 20px;
+  }
+  .ProductComposition_content { padding: 20px 20px 0; }
+  .ProductComposition_chart { height: 260px; }
+  .ProductComposition_cards {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 4px var(--gutter) 40px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .ProductComposition_cards::-webkit-scrollbar { display: none; }
+  .ProductComposition_card {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 0 0 264px;
+    scroll-snap-align: start;
+    box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 8px 24px rgba(1, 28, 57, 0.08);
+  }
+}
+
+/* Mobile: simplified window — logo + the active tab, the PAR figure and the chart. */
+@media (max-width: 639px) {
+  .ProductComposition_bar { gap: 16px; padding: 0 16px; height: 52px; }
+  .ProductComposition_tab:not(.ProductComposition_tabActive) { display: none; }
+  .ProductComposition_content { padding: 16px 16px 0; }
+  .ProductComposition_titleRow { flex-wrap: wrap; gap: 6px 10px; }
+  .ProductComposition_kpis { grid-template-columns: 1fr; margin-top: 16px; }
+  .ProductComposition_kpi:not(:first-child) { display: none; }
+  .ProductComposition_chart { height: 236px; }
+  .ProductComposition_legend { left: 19px; top: 40px; }
+  .ProductComposition_plot { left: 52px; right: 20px; top: 84px; bottom: 44px; }
+  .ProductComposition_yLabel { left: -36px; }
+  .ProductComposition_strategy { left: auto; right: 0; top: -14%; }
+  .ProductComposition_xMinor { visibility: hidden; }
+}

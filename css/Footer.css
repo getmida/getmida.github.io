@@ -1,0 +1,208 @@
+/* Figma 2384:2232 — Footer (global). navy-950, 88 top / 32 bottom, 100px gutters at 1440. */
+.Footer_footer {
+  background: #011c39; /* brand-navy-950 */
+  color: #c8d1dc;
+  padding: 88px var(--gutter) 32px;
+}
+.Footer_inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+/* Five groups in one row (brand · Solutions · Company · Developers · badges) with even gaps between them (82 at
+   1440, as in Figma). The link columns sit in the nav (a subgrid), so they share the row's tracks and gaps. */
+.Footer_top {
+  display: grid;
+  grid-template-columns: minmax(232px, 278px) auto auto auto auto;
+  justify-content: space-between;
+  align-items: start;
+  grid-column-gap: 32px;
+  column-gap: 32px;
+  padding-bottom: 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Brand column: 278 (Figma), so the tagline breaks after "stronger". */
+.Footer_brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+/* White logo PNG cropped to the wordmark (Figma 76:321). */
+.Footer_logo {
+  position: relative;
+  display: block;
+  width: 84.89px;
+  height: 26.75px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.Footer_logo img {
+  position: absolute;
+  max-width: none;
+  width: 144.29%;
+  height: 227.9%;
+  left: -21.91%;
+  top: -63.54%;
+}
+.Footer_tagline {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.Footer_contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.Footer_contact div { display: flex; gap: 8px; }
+.Footer_contact dd { margin: 0; color: var(--white); }
+.Footer_contact a { transition: color 140ms var(--ease-out); }
+.Footer_social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.Footer_social a {
+  display: block;
+  border-radius: 4px;
+  transition: opacity 140ms var(--ease-out);
+}
+/* NDP Act audit 167×130 and ISO 27001 125, 27 apart (Figma 2384:2266). */
+.Footer_badges {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+.Footer_badges img { display: block; flex-shrink: 0; object-fit: contain; } /* the grid keeps their full width */
+.Footer_badges img:first-child { width: 167px; height: 130px; }
+.Footer_badges img:last-child { width: 125px; height: 125px; }
+
+/* Link columns */
+.Footer_columns {
+  display: grid;
+  grid-column: 2 / span 3;
+  grid-template-columns: subgrid;
+  align-items: start;
+}
+.Footer_column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.Footer_colTitle {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--white);
+}
+.Footer_colLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.Footer_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 2px;
+  transition: color 140ms var(--ease-out);
+}
+.Footer_linkTight { gap: 4px; }
+@media (hover: hover) {
+  .Footer_link:hover,
+  .Footer_contact a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .Footer_social a:hover { opacity: 0.75; }
+}
+.Footer_footer :focus-visible { outline-color: var(--pink-300); }
+
+/* Bottom bar */
+.Footer_bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.Footer_legal {
+  display: flex;
+  gap: 28px;
+}
+.Footer_legal .Footer_link { font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .Footer_link, .Footer_contact a, .Footer_social a { transition: none; }
+}
+
+/* Below 1280 the full-size badges no longer fit the row, so they take the phone size (Figma 2351:2264). */
+@media (max-width: 1279px) {
+  .Footer_badges { gap: 21px; }
+  .Footer_badges img:first-child { width: 129px; height: 100px; }
+  .Footer_badges img:last-child { width: 96px; height: 96px; }
+}
+/* Just above the tablet layout the five groups only fit with tighter minimum gaps (API Documentation now carries ↗). */
+@media (max-width: 1100px) {
+  .Footer_top { column-gap: 24px; }
+}
+
+/* Tablet: link columns drop below the brand column, the badges below them. */
+@media (max-width: 1023px) {
+  .Footer_footer { padding: 64px var(--gutter) 28px; }
+  .Footer_top { display: flex; flex-direction: column; gap: 48px; padding-bottom: 48px; }
+  .Footer_brand { max-width: 380px; }
+  .Footer_columns { display: flex; flex-wrap: wrap; gap: 40px 56px; }
+}
+/* Mobile: stacked groups (Plan §4.6), legal links wrap under the copyright. Brand, link groups, badges and the
+   legal bar sit 32px apart (Figma build note 2254:1725: the legal bar lost its extra top padding). */
+@media (max-width: 599px) {
+  .Footer_footer { padding: 56px 24px 40px; }
+  .Footer_top { gap: 32px; padding-bottom: 0; border-bottom: 0; }
+  .Footer_bottom { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 32px; }
+  .Footer_legal { flex-wrap: wrap; gap: 10px 24px; }
+
+  /* Link groups as accordions (Figma M-Footer): 61px rows (18 + 24 + 18 + a 1px rule), white 12% rules, Medium 16
+     titles and a 20px chevron at the row end; open groups list their links below the title. */
+  .Footer_columns { display: block; align-self: stretch; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .Footer_column { gap: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .Footer_colTitle { font-size: 16px; }
+  .Footer_column:not([data-phone]) .Footer_colTitle { padding: 18px 0; } /* without JS: plain open groups */
+  .Footer_column:not([data-phone]) .Footer_colLinks { padding-bottom: 18px; }
+  .Footer_colToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+  .Footer_colChevron { flex-shrink: 0; transition: transform 180ms var(--ease-out); }
+  .Footer_column[data-open] .Footer_colChevron { transform: rotate(180deg); }
+  .Footer_column[data-phone] .Footer_colBody {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s linear 180ms;
+  }
+  .Footer_column[data-phone][data-open] .Footer_colBody {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 0s;
+  }
+  .Footer_column[data-phone] .Footer_colBody > .Footer_colLinks { min-height: 0; overflow: hidden; }
+  .Footer_column[data-phone][data-open] .Footer_colLinks { padding-bottom: 18px; }
+}
+@media (max-width: 599px) and (prefers-reduced-motion: reduce) {
+  .Footer_colChevron, .Footer_column[data-phone] .Footer_colBody, .Footer_column[data-phone][data-open] .Footer_colBody { transition: none; }
+}

@@ -1,0 +1,9 @@
+/* The Collections sections set H2/Mobile 28/36 on phones (as Voice by Mida and Recovery do), so the shared FAQs
+   follow them. */
+@media (max-width: 599px) {
+  .MidacollectPage_main {
+    --h2-mobile-size: 28px;
+    --h2-mobile-lh: 36px;
+    --h2-mobile-ls: -0.336px;
+  }
+}

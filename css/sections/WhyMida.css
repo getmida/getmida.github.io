@@ -1,0 +1,384 @@
+/* Figma 62:227 + build note 62:350 — S6 Why Mida (sticky scroll). */
+.WhyMida_section {
+  background: var(--pink-50);
+  padding: 112px var(--gutter);
+}
+.WhyMida_inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Section header (63:227): H2 36/44, intro 20/30 at 620, 72px below. */
+.WhyMida_header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 620px;
+  padding-bottom: 72px;
+}
+.WhyMida_title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.WhyMida_intro {
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+
+/* ═══ Desktop with motion: text column (440) scrolls, illustration column (700) sticks ═══ */
+.WhyMida_grid {
+  --panel-h: 560px;
+  /* Gap above/below the panel inside each viewport-tall block; used to align the sticky panel and pill. */
+  --block-h: clamp(640px, 85vh, 760px); /* capped at the 1440×900 value: tall / 4K screens keep laptop spacing */
+  --pad: calc((var(--block-h) - var(--panel-h)) / 2);
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 700px);
+  justify-content: space-between;
+  grid-column-gap: clamp(48px, 7vw, 100px);
+  column-gap: clamp(48px, 7vw, 100px);
+}
+
+/* Each block ≈ one viewport tall. Its text rests top-aligned with the panel: the pinned pill sits level with the
+   panel's top edge and the title 72px below it (pill 24 + 48 gap, Figma 62:229). */
+.WhyMida_reason {
+  display: flex;
+  align-items: flex-start;
+  min-height: var(--block-h);
+  padding-top: calc(var(--pad) + 72px);
+}
+.WhyMida_text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* ── Progress pill (Figma 62:230): 60×24 white, three 8px dots 6px apart; filled = ink, empty = grey ring ── */
+.WhyMida_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 60px;
+  height: 24px;
+  padding-left: 12px;
+  border-radius: 12px;
+  background: var(--white);
+}
+.WhyMida_pill i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #7a818c;
+  border-radius: 50%;
+  transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+.WhyMida_pill[data-step="1"] i:nth-child(-n + 1),
+.WhyMida_pill[data-step="2"] i:nth-child(-n + 2),
+.WhyMida_pill[data-step="3"] i:nth-child(-n + 3) {
+  border-color: var(--neutral-950);
+  background: var(--neutral-950);
+}
+
+/* Desktop motion: one pill pinned level with the sticky panel's top edge, for the whole section.
+   The track mirrors the panel column's padding so pill and panel pin and release together. */
+.WhyMida_textCol { position: relative; }
+.WhyMida_pillTrack {
+  position: absolute;
+  z-index: 1; /* above outgoing text as it scrolls up under the pill */
+  inset: 0;
+  padding-top: var(--pad);
+  padding-bottom: calc(var(--pad) + var(--panel-h) - 24px);
+  pointer-events: none;
+}
+.WhyMida_stickyPill {
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(50vh - var(--panel-h) / 2);
+}
+.WhyMida_blockPill { display: none; margin-bottom: 48px; }
+
+/* H2/Desktop style on an h3 (inside the section) */
+.WhyMida_reasonTitle {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.WhyMida_reasonBody {
+  margin-top: 20px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+/* Approved figures embedded in the copy: pink-700, Medium. */
+.WhyMida_figure {
+  font-weight: 500;
+  color: var(--pink-700);
+}
+
+/* Padding so the panel's natural position is centred on block 1, and it releases centred on block 3. */
+.WhyMida_stickyCol {
+  padding-block: var(--pad);
+}
+.WhyMida_panel {
+  position: -webkit-sticky;
+  position: sticky;
+  top: calc(50vh - var(--panel-h) / 2);
+  height: var(--panel-h);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.WhyMida_layer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.WhyMida_layer:not(:first-child) { opacity: 0; visibility: hidden; }
+.WhyMida_inlinePanel { display: none; }
+
+/* Illustration canvas: fixed 700×560 (Figma), cropped by the panel; scaled on small screens. */
+.WhyMida_canvas {
+  position: relative;
+  width: 700px;
+  height: 560px;
+  transform-origin: 0 0;
+}
+
+/* ═══ Mobile, or reduced motion: each illustration with its own block, static ═══ */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .WhyMida_stickyCol, .WhyMida_pillTrack { display: none; }
+  .WhyMida_blockPill { display: inline-flex; }
+  .WhyMida_reason { padding-top: 0; }
+  .WhyMida_grid { display: block; }
+  .WhyMida_reasons { display: flex; flex-direction: column; }
+  .WhyMida_inlinePanel {
+    display: block;
+    position: relative;
+    height: var(--panel-h);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  /* Figma's stacked layout: text left, its illustration right. */
+  .WhyMida_reasons { gap: 56px; }
+  .WhyMida_reason {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 700px);
+    justify-content: space-between;
+    grid-column-gap: clamp(48px, 7vw, 100px);
+    column-gap: clamp(48px, 7vw, 100px);
+    min-height: 0;
+  }
+}
+/* ═══ 1024–1279: the 700 canvas scaled to fit its column whole (it was cropped mid-word at 1024) ═══ */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .WhyMida_grid { --panel-h: 414px; grid-template-columns: minmax(0, 360px) minmax(0, 700px); column-gap: 48px; }
+  .WhyMida_reason { grid-template-columns: minmax(0, 360px) minmax(0, 700px); column-gap: 48px; }
+  .WhyMida_canvas { transform: scale(0.74); }
+  .WhyMida_reasonTitle { font-size: 32px; line-height: 40px; letter-spacing: -0.48px; }
+  .WhyMida_reasonBody { font-size: 18px; line-height: 28px; }
+}
+@media (min-width: 1152px) and (max-width: 1279px) {
+  .WhyMida_grid { --panel-h: 504px; }
+  .WhyMida_canvas { transform: scale(0.9); }
+}
+@media (max-width: 1023px) {
+  .WhyMida_section { padding: 80px var(--gutter); }
+  .WhyMida_header { padding-bottom: 40px; }
+  .WhyMida_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .WhyMida_intro { font-size: 18px; line-height: 28px; }
+  .WhyMida_reasons { gap: 56px; }
+  /* Stacked: pill, title, body, then its illustration. */
+  .WhyMida_reason { display: flex; flex-direction: column; align-items: stretch; gap: 28px; min-height: 0; }
+  .WhyMida_blockPill { margin-bottom: 0; }
+  .WhyMida_reasonTitle { margin-top: 24px; font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .WhyMida_reasonBody { margin-top: 12px; font-size: 18px; line-height: 28px; }
+  .WhyMida_grid { --panel-h: 448px; }
+  .WhyMida_canvas { transform: scale(0.8); }
+}
+@media (max-width: 599px) {
+  .WhyMida_grid { --panel-h: 280px; }
+  .WhyMida_inlinePanel { border-radius: 16px; }
+  .WhyMida_canvas { transform: scale(0.5); }
+}
+
+/* ═══ Illustration internals (fixed px, Figma) ═══════════════════════════ */
+.WhyMida_abs { position: absolute; left: 0; max-width: none; }
+.WhyMida_window {
+  position: absolute;
+  left: 40px;
+  width: 720px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--white);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+.WhyMida_product { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--neutral-950); }
+.WhyMida_productMark { width: 18px; height: 18px; border-radius: 5px; background: var(--pink-600); }
+
+/* 1 — Strategy builder */
+.WhyMida_builder { top: 38px; height: 560px; }
+.WhyMida_builderBar {
+  position: absolute;
+  top: 39px;
+  left: 0;
+  width: 720px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--neutral-100);
+  white-space: nowrap;
+}
+.WhyMida_crumbSep { font-size: 14px; line-height: 1.4; color: var(--neutral-300); }
+.WhyMida_crumb { font-size: 14px; line-height: 1.4; color: var(--neutral-800); }
+.WhyMida_live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--success-tint);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.WhyMida_node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(13, 15, 23, 0.06);
+}
+.WhyMida_nodeChip { display: flex; flex-shrink: 0; padding: 8px; border-radius: 8px; }
+.WhyMida_pink { background: var(--pink-50); }
+.WhyMida_ai { background: var(--ai-tint); }
+.WhyMida_green { background: var(--success-tint); }
+.WhyMida_nodeText { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.4; white-space: nowrap; }
+.WhyMida_kicker { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; }
+.WhyMida_kPink { color: var(--pink-700); }
+.WhyMida_kNavy { color: var(--navy-900); }
+.WhyMida_kGreen { color: var(--success); }
+.WhyMida_nodeTitle { font-size: 14px; font-weight: 500; color: var(--neutral-950); }
+.WhyMida_nodeSub { font-size: 12px; color: var(--neutral-600); }
+.WhyMida_branch {
+  position: absolute;
+  padding: 3px 8px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--neutral-800);
+  white-space: nowrap;
+}
+.WhyMida_consistency {
+  position: absolute;
+  left: 20px;
+  top: 133px;
+  padding: 6px 10px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 8px;
+  background: var(--neutral-50);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--neutral-800);
+  white-space: nowrap;
+}
+
+/* 2 — Lending dashboard */
+.WhyMida_dashboard { top: 48px; display: flex; flex-direction: column; }
+.WhyMida_winBar { display: flex; align-items: center; gap: 9.385px; padding: 18.934px 25.443px; background: #fcfcfc; }
+.WhyMida_winBar img { width: 12.513px; height: 12.513px; }
+.WhyMida_dashBody { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.WhyMida_dashTabs { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.WhyMida_tab { padding: 6px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4; color: var(--neutral-600); }
+.WhyMida_tabOn { background: var(--neutral-100); font-weight: 500; color: var(--neutral-950); }
+.WhyMida_titleRow { display: flex; align-items: center; gap: 16px; }
+.WhyMida_dashTitle { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.WhyMida_range { padding: 5px 10px; border: 1px solid var(--neutral-200); border-radius: 8px; font-size: 12px; line-height: 1.4; color: var(--neutral-800); }
+.WhyMida_kpis { display: flex; gap: 12px; line-height: 1.4; white-space: nowrap; }
+.WhyMida_kpi { flex: 1 0; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; background: var(--neutral-50); }
+.WhyMida_kpiLabel { font-size: 12px; color: var(--neutral-600); }
+.WhyMida_kpiValue { display: flex; align-items: baseline; gap: 8px; font-size: 22px; font-weight: 500; color: var(--neutral-950); }
+.WhyMida_kpiDelta { font-size: 12px; color: var(--success); }
+.WhyMida_chart { display: flex; flex-direction: column; gap: 14px; padding: 16px; border: 1px solid var(--neutral-100); border-radius: 12px; }
+.WhyMida_chartHead { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.WhyMida_chartTitle { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.WhyMida_legend { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; line-height: 1.4; color: var(--neutral-600); }
+.WhyMida_swDue, .WhyMida_swCollected { width: 8px; height: 8px; border-radius: 2px; }
+.WhyMida_swDue { background: #82c9ff; } /* Figma 63:267: light blue (raw hex in Figma, no token) */
+.WhyMida_swCollected { background: var(--pink-600); }
+.WhyMida_bars { display: flex; align-items: flex-end; justify-content: space-between; height: 96px; }
+.WhyMida_week { display: flex; align-items: flex-end; gap: 4px; }
+.WhyMida_barDue, .WhyMida_barCollected { width: 18px; border-radius: 4px 4px 0 0; }
+.WhyMida_barDue { background: #82c9ff; }
+.WhyMida_barCollected { background: var(--pink-600); }
+.WhyMida_apps { display: flex; flex-direction: column; border: 1px solid var(--neutral-100); border-radius: 12px; overflow: hidden; }
+.WhyMida_appsHead { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--neutral-50); line-height: 1.4; white-space: nowrap; }
+.WhyMida_appsTitle { font-size: 13px; font-weight: 500; }
+.WhyMida_appsNote { font-size: 12px; color: var(--pink-700); }
+.WhyMida_appRow { display: flex; align-items: center; gap: 16px; padding: 11px 16px; border-top: 1px solid var(--neutral-100); font-size: 13px; line-height: 1.4; }
+.WhyMida_appId { width: 110px; color: var(--neutral-800); }
+.WhyMida_appScore { width: 90px; color: var(--neutral-800); }
+.WhyMida_band { width: 110px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.WhyMida_bandLow { background: var(--success-tint); color: var(--success); }
+.WhyMida_bandMid { background: var(--neutral-100); color: var(--neutral-800); }
+.WhyMida_bandHigh { background: var(--pink-50); color: var(--pink-700); }
+.WhyMida_appAction { width: 70px; text-align: right; font-weight: 500; color: var(--neutral-950); }
+
+/* 3 — Coverage map */
+.WhyMida_map { position: absolute; inset: 0; }
+.WhyMida_mapDots { position: absolute; left: 0; top: 16px; width: 700px; height: 544px; max-width: none; }
+.WhyMida_mapPins { position: absolute; left: -18.397px; top: 16px; width: 736.795px; height: 544px; }
+.WhyMida_pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 3.364px;
+  padding: 3.364px 6.729px;
+  border: 0.421px solid #f3f4f6;
+  border-radius: 999px;
+  background: var(--white);
+  filter: drop-shadow(0 5.047px 6.308px rgba(16, 24, 40, 0.08)) drop-shadow(0 5.047px 6.308px rgba(16, 24, 40, 0.08));
+  font-size: 10.093px;
+  font-weight: 500;
+  line-height: 16.822px;
+  color: #000;
+  white-space: nowrap;
+}
+.WhyMida_flag {
+  position: relative;
+  flex-shrink: 0;
+  width: 13.457px;
+  height: 13.457px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.WhyMida_flagArt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 17.943px;
+  height: 13.457px;
+  border-radius: 74px;
+  overflow: hidden;
+  background: var(--white);
+  transform: translate(-50%, -50%);
+}
+.WhyMida_flagArt img { position: absolute; display: block; max-width: none; }
+.WhyMida_flagFill { inset: 0; width: 100%; height: 100%; }
+.WhyMida_flagKe { left: -5.21%; top: 0; width: 110.42%; height: 100%; }
+.WhyMida_flagKeShieldBg { left: 37.5%; top: 16.67%; width: 25%; height: 66.66%; }
+.WhyMida_flagKeShield { left: 32.33%; top: 11.13%; width: 35.31%; height: 78.25%; }
+.WhyMida_flagZa { position: absolute; left: 0; top: -300%; right: -450%; bottom: -8.33%; }
+.WhyMida_flagZa img { left: -0.95%; top: -1.7%; width: 101.9%; height: 105.18%; }

@@ -1,767 +1,1774 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="geist-sans" data-scroll-behavior="smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MidaCollect - Digital Due Date Collection</title>
-    <meta name="description" content="Optimize your debt collections process with MidaCollect. Leverage digital tools, repayment instruments, and customer engagement strategies to enhance collection success rates.">
-    <meta name="keywords" content="Debt collections, digital debt recovery, MidaCollect, repayment management, customer engagement, collections intelligence.">
-    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon" />
-    <link
-      rel="preload"
-      href="Aeonik/webfont/Aeonik-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-
-    <title>MidaCollect</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="general.css" />
-    <link rel="stylesheet" href="products.css" />
-    <link rel="stylesheet" href="header-footer.css" />
-    <link rel="stylesheet" href="nav-pill.css" />
-    <!-- Google Tag Manager -->
-    <script>
-      ;(function (w, d, s, l, i) {
-        w[l] = w[l] || []
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : ''
-        j.async = true
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
-      })(window, document, 'script', 'dataLayer', 'GTM-K45GHL4V')
-    </script>
-    <!-- End Google Tag Manager -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" crossorigin="" type="font/woff2">
+    <link rel="preload" as="image" href="img/logo-mida-trimmed.png">
+    <link rel="preload" as="image" href="icons/arrow-up-right-ink.svg">
+    <link rel="preload" as="image" href="img/menu/logo-midaone.svg">
+    <link rel="preload" as="image" href="icons/chevron-right-ink.svg">
+    <link rel="preload" as="image" href="icons/arrow-right-pink.svg">
+    <link rel="preload" as="image" href="icons/check-green.svg">
+    <link rel="preload" as="image" href="img/menu/trend.svg">
+    <link rel="preload" as="image" href="icons/dot.svg">
+    <link rel="preload" as="image" href="img/menu/dot-green.svg">
+    <link rel="preload" as="image" href="img/people/agent-ko-12.png">
+    <link rel="stylesheet" href="css/globals.css">
+    <link rel="stylesheet" href="css/Button.css">
+    <link rel="stylesheet" href="css/CookieBanner.css">
+    <link rel="stylesheet" href="css/Footer.css">
+    <link rel="stylesheet" href="css/pages/midacollect.css">
+    <link rel="stylesheet" href="css/Logo.css">
+    <link rel="stylesheet" href="css/Header.css">
+    <link rel="stylesheet" href="css/fragments/CallCard.css">
+    <link rel="stylesheet" href="css/HeroGrid.css">
+    <link rel="stylesheet" href="css/sections/Faqs.css">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/sections/midacollect/CollectionsHero.css">
+    <link rel="stylesheet" href="css/sections/midacollect/CollectionsChallenge.css">
+    <link rel="stylesheet" href="css/sections/midacollect/CollectionsCapabilities.css">
+    <link rel="stylesheet" href="css/sections/midacollect/CollectionsHowItWorks.css">
+    <link rel="stylesheet" href="css/sections/FinalCta.css">
+    <link rel="preload" as="image" href="img/people/borrower-16.png">
+    <link rel="preload" as="image" href="img/logo-voice-by-mida.svg">
+    <link rel="preload" as="image" href="icons/audio-lines-ai-18.svg">
+    <link rel="preload" as="image" href="icons/check-ai-14.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/queue-1.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/queue-2.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/queue-3.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/queue-4.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/dot-called.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/dot-calling.svg">
+    <link rel="preload" as="image" href="img/voice-by-mida/dot-queued.svg">
+    <link rel="preload" as="image" href="icons/arrow-right-ink-12.svg">
+    <link rel="preload" as="image" href="img/logo-tyche.png">
+    <link rel="preload" as="image" href="img/menu/ring-1.svg">
+    <link rel="preload" as="image" href="img/menu/ring-2.svg">
+    <link rel="preload" as="image" href="img/menu/ring-3.svg">
+    <link rel="preload" as="image" href="img/menu/ring-4.svg">
+    <link rel="preload" as="image" href="icons/arrow-right-white.svg">
+    <link rel="preload" as="image" href="icons/arrow-right-ink.svg">
+    <link rel="preload" as="image" href="icons/menu.svg">
+    <link rel="preload" as="image" href="icons/collections/calendar-check-20.svg">
+    <link rel="preload" as="image" href="icons/collections/check-white-12.svg">
+    <link rel="preload" as="image" href="icons/collections/file-check-20.svg">
+    <link rel="preload" as="image" href="icons/collections/credit-card-20.svg">
+    <link rel="preload" as="image" href="icons/collections/plus-pink-16.svg">
+    <link rel="preload" as="image" href="img/mida-m.png">
+    <link rel="preload" as="image" href="img/s8/ring-1.svg">
+    <link rel="preload" as="image" href="img/s8/ring-2.svg">
+    <link rel="preload" as="image" href="img/s8/ring-3.svg">
+    <link rel="preload" as="image" href="img/s8/ring-4.svg">
+    <link rel="preload" as="image" href="img/footer/logo-mida-white.png">
+    <link rel="preload" as="image" href="icons/social-linkedin.svg">
+    <link rel="preload" as="image" href="icons/social-facebook.svg">
+    <link rel="preload" as="image" href="icons/social-instagram.svg">
+    <link rel="preload" as="image" href="icons/arrow-up-right-light.svg">
+    <link rel="preload" as="image" href="icons/collections/bell-16.svg">
+    <link rel="preload" as="image" href="icons/collections/calendar-16.svg">
+    <link rel="preload" as="image" href="icons/collections/link-pink-18.svg">
+    <link rel="preload" as="image" href="icons/collections/copy-16.svg">
+    <link rel="preload" as="image" href="icons/collections/cursor-hand-26.svg">
+    <link rel="preload" as="image" href="icons/collections/circle-x-20.svg">
+    <link rel="preload" as="image" href="icons/collections/check-green-32.svg">
+    <meta name="theme-color" content="#fce8f2">
+    <title>Collections | Structured digital collections that help borrowers repay on time</title>
+    <meta
+      name="description"
+      content="Collections is a digital collections service that lenders integrate into their own systems. It sets up repayment instruments such as direct debit, adds Mida’s collections logic on top and supports respectful borrower engagement around the due date."
+    >
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16">
+    <link rel="icon" href="icon.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="apple-icon.png" type="image/png" sizes="180x180">
+    <script>document.documentElement.classList.add('js')</script>
+    <script defer src="js/site.js"></script>
+    <script defer src="js/HeaderMenus.js"></script>
+    <script defer src="js/Header.js"></script>
+    <script defer src="js/InViewPlay.js"></script>
+    <script defer src="js/sections/Faqs.js"></script>
+    <script defer src="js/FooterGroup.js"></script>
+    <script defer src="js/RevealObserver.js"></script>
+    <script defer src="js/CookieBanner.js"></script>
   </head>
-  <body class="nav-pill-style">
-    <script type="text/javascript">
-      _linkedin_partner_id = "8183569";
-      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-      window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-      </script><script type="text/javascript">
-      (function(l) {
-      if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-      window.lintrk.q=[]}
-      var s = document.getElementsByTagName("script")[0];
-      var b = document.createElement("script");
-      b.type = "text/javascript";b.async = true;
-      b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-      s.parentNode.insertBefore(b, s);})(window.lintrk);
-      </script>
-      <noscript>
-      <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=8183569&fmt=gif" />
-      </noscript>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-K45GHL4V"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <section class="hero-section our-collection midacollect-hero-section">
-      <!--=============== HEADER ===============-->
-      <div class="inner-hero-section">
-        <section class="header-container">
-          <header class="header">
-            <nav class="nav container">
-              <div class="nav__data">
-                <a href="index.html" class="nav__logo">
-                  <img src="assets/images/logo main.png" alt="Mida" />
-                </a>
-
-                <div class="nav__toggle" id="nav-toggle">
-                  <img
-                    src="assets/images/open-hamburger.png"
-                    class="nav__toggle-menu"
-                  />
-                  <img
-                    src="assets/images/close-hamburger.png"
-                    class="nav__toggle-close"
-                  />
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="Header_header">
+      <div class="Header_bar">
+        <div class="Header_left">
+          <a aria-label="Mida home" class="Header_logoLink" href="index.html">
+            <span class="Header_logoDesktop"><img class="Logo_logo Logo_desktop" src="img/logo-mida-trimmed.png" alt="Mida" width="344" height="107"></span><span class="Header_logoMobile">
+              <img class="Logo_logo Logo_mobile" src="img/logo-mida-trimmed.png" alt="Mida" width="344" height="107">
+            </span>
+          </a>
+        </div>
+        <nav class="Header_nav" aria-label="Main">
+          <ul class="Header_pill">
+            <li><a class="Header_item" href="index.html">Home</a></li>
+            <li>
+              <button
+                type="button"
+                class="Header_item Header_current"
+                aria-current="true"
+                aria-expanded="false"
+                aria-controls="nav-solutions"
+              >
+                Our Solutions
+                <span class="Header_chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="Header_item" aria-expanded="false" aria-controls="nav-about">
+                About Us
+                <span class="Header_chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <a
+                href="https://midatechnologies.gitbook.io/mida-developer-portal"
+                class="Header_item"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Developer
+                <img src="icons/arrow-up-right-ink.svg" alt="" width="16" height="16">
+                <span class="visually-hidden"> (opens the developer portal in a new tab)</span>
+              </a>
+            </li>
+            <li><a class="Header_item" href="contact.html">Contact Us</a></li>
+          </ul>
+          <div id="nav-solutions" class="Header_menu Header_mega" hidden>
+            <ul class="Header_solGrid">
+              <li class="Header_solItem"><a class="Header_solRow Header_solActive" href="midaone.html">
+                  <span class="Header_solText">
+                    <img class="Header_solLogo" src="img/menu/logo-midaone.svg" alt="MidaOne" width="72" height="20">
+                    <span class="Header_solDesc">Connected technology across the lending lifecycle.</span>
+                  </span>
+                  <img class="Header_solChevron" src="icons/chevron-right-ink.svg" alt="" width="16" height="16">
+                </a><div class="Header_preview">
+                  <div class="Header_pHead">
+                    <div class="Header_pTitle">
+                      <img src="img/menu/logo-midaone.svg" alt="MidaOne" width="94" height="26" class="Header_pLogo">
+                      <p class="Header_pHeadline">One platform for the lending lifecycle.</p>
+                    </div>
+                    <a class="Header_exploreLink" href="midaone.html">
+                      Explore MidaOne
+                      <img src="icons/arrow-right-pink.svg" alt="" width="16" height="16">
+                    </a>
+                  </div>
+                  <ul class="Header_capCards">
+                    <li>
+                      <a class="Header_capCard" href="midaone.html#onboarding-decisioning">
+                        <span class="Header_capTitle">Onboarding &amp; Credit Decisioning</span>
+                        <span class="Header_capDesc">Build better decisions into the start of lending.</span>
+                        <span class="Header_capIllo" aria-hidden="true">
+                          <span class="Header_mk">
+                            <span class="Header_mkHead">
+                              <span class="Header_mkTitle">Application</span>
+                              <span class="Header_mkChip Header_mkPink">Scored</span>
+                            </span>
+                            <span class="Header_mkRow">
+                              <span class="Header_mkCheck">
+                                <img src="icons/check-green.svg" alt="" width="10" height="10">
+                              </span>
+                              Identity verified
+                            </span>
+                            <span class="Header_mkRow">
+                              <span class="Header_mkCheck">
+                                <img src="icons/check-green.svg" alt="" width="10" height="10">
+                              </span>
+                              Income captured
+                            </span>
+                            <span class="Header_mkRow">
+                              <span class="Header_mkCheck">
+                                <img src="icons/check-green.svg" alt="" width="10" height="10">
+                              </span>
+                              Rules applied
+                            </span>
+                            <span class="Header_mkFoot">
+                              <span class="Header_mkMuted">Decision</span>
+                              <span class="Header_mkApprove">Approve</span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="Header_capCard" href="midaone.html#portfolio-intelligence">
+                        <span class="Header_capTitle">Portfolio Intelligence &amp; Strategy</span>
+                        <span class="Header_capDesc">Understand portfolio performance and coordinate action.</span>
+                        <span class="Header_capIllo" aria-hidden="true">
+                          <span class="Header_mk">
+                            <span class="Header_mkMuted11">Portfolio at risk (30+)</span>
+                            <span class="Header_mkValue">4.2%<span class="Header_mkDelta">−0.6 pts</span></span>
+                            <img class="Header_mkTrend" src="img/menu/trend.svg" alt="" width="192" height="56">
+                            <span class="Header_mkSegments">
+                              <span class="Header_mkSeg"><span class="Header_mkMuted10">Retail</span>3.1%</span>
+                              <span class="Header_mkSeg"><span class="Header_mkMuted10">SME</span>5.8%</span>
+                              <span class="Header_mkChip Header_mkGrey">Strategy: v3</span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="Header_capCard" href="midaone.html#digital-collections">
+                        <span class="Header_capTitle">Digital Collections</span>
+                        <span class="Header_capDesc">Make digital collection workflows more structured.</span>
+                        <span class="Header_capIllo" aria-hidden="true">
+                          <span class="Header_mk">
+                            <span class="Header_mkHead">
+                              <span class="Header_mkTitle">Loan #20481</span>
+                              <span class="Header_mkChip Header_mkPink">2 days late</span>
+                            </span>
+                            <span class="Header_mkStep">
+                              <img src="icons/dot.svg" alt="" width="8" height="8">
+                              <span class="Header_mkStepText">SMS reminder</span>
+                              <span class="Header_mkMuted10">Day 1</span>
+                            </span>
+                            <span class="Header_mkStep">
+                              <img src="icons/dot.svg" alt="" width="8" height="8">
+                              <span class="Header_mkStepText">App notification</span>
+                              <span class="Header_mkMuted10">Day 2</span>
+                            </span>
+                            <span class="Header_mkStep">
+                              <img src="icons/dot.svg" alt="" width="8" height="8">
+                              <span class="Header_mkStepText">Card retry</span>
+                              <span class="Header_mkMuted10">Day 3</span>
+                            </span>
+                            <span class="Header_mkStep">
+                              <img src="img/menu/dot-green.svg" alt="" width="8" height="8">
+                              <span class="Header_mkStepText Header_mkSuccess">Repayment received</span>
+                              <span class="Header_mkMuted10">Day 3</span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="Header_capCard" href="midaone.html#agent-management">
+                        <span class="Header_capTitle">Agent Management</span>
+                        <span class="Header_capDesc">Know who is working each account and what happens next.</span>
+                        <span class="Header_capIllo" aria-hidden="true">
+                          <span class="Header_mk">
+                            <span class="Header_mkHead">
+                              <span class="Header_mkTitle">Assigned loans</span>
+                              <span class="Header_mkChip Header_mkSoft">Today</span>
+                            </span>
+                            <span class="Header_mkHead">
+                              #20517 · Callback
+                              <span class="Header_mkChip Header_mkPink">14:30</span>
+                            </span>
+                            <span class="Header_mkHead">
+                              #19962 · Promise to pay
+                              <span class="Header_mkChip Header_mkGreen">Fri</span>
+                            </span>
+                            <span class="Header_mkHead">
+                              #18870 · Field visit
+                              <span class="Header_mkChip Header_mkSoft">Planned</span>
+                            </span>
+                            <span class="Header_mkFoot">
+                              <span class="Header_mkMuted10">Collection agent</span>
+                              <span class="Header_mkNext Header_mkWho">
+                                <img class="Header_mkFace" src="img/people/agent-ko-12.png" alt="" width="16" height="16">
+                                K. O.
+                              </span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="Header_capCard" href="midaone.html#skip-tracing">
+                        <span class="Header_capTitle">Digital Skip Tracing</span>
+                        <span class="Header_capDesc">Help recovery teams reconnect with hard-to-find borrowers.</span>
+                        <span class="Header_capIllo" aria-hidden="true">
+                          <span class="Header_mk">
+                            <span class="Header_mkHead">
+                              <span class="Header_mkTitle">Contact</span>
+                              <span class="Header_mkChip Header_mkGreen">Updated</span>
+                            </span>
+                            <span class="Header_mkStack">
+                              <span class="Header_mkMuted10">Previous number</span>
+                              <span class="Header_mkStruck">+234 80• ••• 1192</span>
+                            </span>
+                            <span class="Header_mkFound Header_mkFoundWho">
+                              <img class="Header_mkFoundFace" src="img/people/borrower-16.png" alt="" width="21" height="21">
+                              <span class="Header_mkStack">
+                                <span class="Header_mkFoundLabel">New number found</span>
+                                <span class="Header_mkFoundValue">+234 81• ••• 4407</span>
+                              </span>
+                            </span>
+                            <span class="Header_mkFoot">
+                              <span class="Header_mkMuted10">Next step</span>
+                              <span class="Header_mkNext">Recovery team</span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </div></li>
+              <li class="Header_solItem"><a class="Header_solRow" href="voice-by-mida.html">
+                  <span class="Header_solText">
+                    <img class="Header_solLogo" src="img/logo-voice-by-mida.svg" alt="Voice by Mida" width="54" height="30">
+                    <span class="Header_solDesc">Voice AI agents for loan recovery.</span>
+                  </span>
+                  <img class="Header_solChevron" src="icons/chevron-right-ink.svg" alt="" width="16" height="16">
+                </a><div class="Header_preview" hidden>
+                  <div class="Header_pHead">
+                    <div class="Header_pTitle">
+                      <img src="img/logo-voice-by-mida.svg" alt="Voice by Mida" width="86" height="48" class="Header_pLogo">
+                      <p class="Header_pHeadline">Loan recovery calls, made by voice AI agents.</p>
+                    </div>
+                    <a class="Header_exploreLink" href="voice-by-mida.html">
+                      Explore Voice by Mida
+                      <img src="icons/arrow-right-pink.svg" alt="" width="16" height="16">
+                    </a>
+                  </div>
+                  <ul class="Header_pCards">
+                    <li>
+                      <a class="Header_pCard" href="voice-by-mida.html#in-action">
+                        <span class="Header_capTitle">What happens on a call</span>
+                        <span class="Header_capDesc">Remind, ask for payment, record the outcome.</span>
+                        <span class="Header_pIllo" aria-hidden="true">
+                          <span class="Header_pCall">
+                            <span class="CallCard_card CallCard_compact">
+                              <span class="CallCard_top">
+                                <span class="CallCard_identity">
+                                  <span class="CallCard_icon">
+                                    <img src="icons/audio-lines-ai-18.svg" alt="" width="18" height="18">
+                                  </span>
+                                  <span class="CallCard_name">
+                                    <span class="CallCard_product">Voice by Mida</span>
+                                    <span class="CallCard_label">Recovery call</span>
+                                  </span>
+                                </span>
+                              </span>
+                              <span class="CallCard_status">
+                                <span class="CallCard_borrower">
+                                  <span class="CallCard_who">Chinedu O.</span>
+                                  <span class="CallCard_loan">Loan ••4417 · 31–60 days past due</span>
+                                </span>
+                                <span class="CallCard_live">
+                                  <span class="CallCard_wave" aria-hidden="true">
+                                    <span style="height:6px;--k:3.00;--d:0ms"></span>
+                                    <span style="height:10px;--k:1.60;--d:37ms"></span>
+                                    <span style="height:16px;--k:0.50;--d:74ms"></span>
+                                    <span style="height:22px;--k:1.05;--d:111ms"></span>
+                                    <span style="height:14px;--k:1.60;--d:148ms"></span>
+                                    <span style="height:8px;--k:2.50;--d:185ms"></span>
+                                    <span style="height:18px;--k:0.60;--d:222ms"></span>
+                                    <span style="height:24px;--k:0.55;--d:259ms"></span>
+                                    <span style="height:12px;--k:1.90;--d:296ms"></span>
+                                    <span style="height:6px;--k:3.40;--d:333ms"></span>
+                                    <span style="height:10px;--k:2.00;--d:10ms"></span>
+                                    <span style="height:20px;--k:0.60;--d:47ms"></span>
+                                    <span style="height:16px;--k:1.40;--d:84ms"></span>
+                                    <span style="height:8px;--k:2.60;--d:121ms"></span>
+                                    <span style="height:4px;--k:4.50;--d:158ms"></span>
+                                    <span style="height:12px;--k:1.70;--d:195ms"></span>
+                                    <span style="height:18px;--k:0.70;--d:232ms"></span>
+                                    <span style="height:10px;--k:2.20;--d:269ms"></span>
+                                    <span style="height:6px;--k:3.00;--d:306ms"></span>
+                                    <span style="height:4px;--k:4.00;--d:343ms"></span>
+                                  </span>
+                                  <span class="CallCard_timer">
+                                    <span class="visually-hidden">Call time </span>
+                                    01:15
+                                  </span>
+                                </span>
+                              </span>
+                              <span class="CallCard_captions">
+                                <span class="CallCard_label">Captions</span>
+                                <span class="CallCard_line">
+                                  <span class="CallCard_speaker CallCard_agent">Voice AI agent</span>
+                                  <span class="CallCard_text">
+                                    I’m calling about your loan repayment of ₦81,250, which was due on the 25th of October. Can you make the payment this week?
+                                  </span>
+                                </span>
+                                <span class="CallCard_line">
+                                  <span class="CallCard_speaker">Borrower</span>
+                                  <span class="CallCard_text">Okay… Yes, I think I can do the 30th.</span>
+                                </span>
+                              </span>
+                              <span class="CallCard_outcome">
+                                <span class="CallCard_label">Outcome</span>
+                                <span class="CallCard_outChip">
+                                  <img src="icons/check-ai-14.svg" alt="" width="14" height="14">
+                                  Promise to pay recorded · 30 Oct
+                                </span>
+                              </span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="Header_pCard" href="voice-by-mida.html#loan-buckets">
+                        <span class="Header_capTitle">Calls across loan buckets</span>
+                        <span class="Header_capDesc">Recovery calls across the loan buckets you choose.</span>
+                        <span class="Header_pIllo" aria-hidden="true">
+                          <span class="Header_queues Header_mini">
+                            <span class="Header_miniHead">
+                              <span class="Header_miniTitle">Calls by loan bucket</span>
+                            </span>
+                            <span class="Header_bucket">
+                              <span class="Header_bucketQueue">
+                                <span class="Header_bucketName">1–30 days past due</span>
+                                <img src="img/voice-by-mida/queue-1.svg" alt="" width="107" height="9">
+                              </span>
+                              <span class="Header_miniChip Header_chipAi">Promise to pay · 30 Nov</span>
+                            </span>
+                            <span class="Header_bucket">
+                              <span class="Header_bucketQueue">
+                                <span class="Header_bucketName">31–60 days past due</span>
+                                <img src="img/voice-by-mida/queue-2.svg" alt="" width="107" height="15" class="Header_queueLive">
+                              </span>
+                              <span class="Header_callingNow">Calling now</span>
+                            </span>
+                            <span class="Header_bucket">
+                              <span class="Header_bucketQueue">
+                                <span class="Header_bucketName">61–90 days past due</span>
+                                <img src="img/voice-by-mida/queue-3.svg" alt="" width="107" height="9">
+                              </span>
+                              <span class="Header_miniChip Header_chipAi">Callback requested · 2 Dec</span>
+                            </span>
+                            <span class="Header_bucket">
+                              <span class="Header_bucketQueue">
+                                <span class="Header_bucketName">Over 90 days past due</span>
+                                <img src="img/voice-by-mida/queue-4.svg" alt="" width="107" height="9">
+                              </span>
+                            </span>
+                            <span class="Header_queueLegend">
+                              <span>
+                                <img src="img/voice-by-mida/dot-called.svg" alt="" width="7" height="7">
+                                Called
+                              </span>
+                              <span>
+                                <img src="img/voice-by-mida/dot-calling.svg" alt="" width="11" height="11" class="Header_dotLive">
+                                Calling now
+                              </span>
+                              <span>
+                                <img src="img/voice-by-mida/dot-queued.svg" alt="" width="7" height="7">
+                                Queued
+                              </span>
+                            </span>
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </div></li>
+              <li class="Header_solItem"><a class="Header_solRow" href="midacollect.html">
+                  <span class="Header_solText">
+                    <span class="Header_solName">Collections</span>
+                    <span class="Header_solDesc">Digital due-date collection services for lenders.</span>
+                  </span>
+                  <img class="Header_solChevron" src="icons/chevron-right-ink.svg" alt="" width="16" height="16">
+                </a><div class="Header_preview" hidden>
+                  <div class="Header_pHead">
+                    <div class="Header_pTitle">
+                      <p class="Header_pName">Collections</p>
+                      <p class="Header_pHeadline">Structured digital collections that help borrowers repay on time.</p>
+                    </div>
+                    <a class="Header_exploreLink" href="midacollect.html">
+                      Explore Collections
+                      <img src="icons/arrow-right-pink.svg" alt="" width="16" height="16">
+                    </a>
+                  </div>
+                  <a
+                    class="Header_pSteps"
+                    aria-label="How the Collections service works: set up repayment instruments, apply collections logic, engage borrowers, track performance"
+                    href="midacollect.html#how-it-works"
+                  >
+                    <span class="Header_pCard Header_pStep">
+                      <span class="Header_stepNum">Step <!-- -->1</span>
+                      <span class="Header_capTitle">Set up repayment instruments</span>
+                      <span class="Header_capDesc">Direct debit set up with the lender’s credentials or Mida’s.</span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead">
+                            <span class="Header_miniTitle">Direct debit mandate</span>
+                            <span class="Header_miniChip Header_chipGreen">Active</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Account</span>
+                            <span class="Header_miniVal">•••• 4821</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Collection day</span>
+                            <span class="Header_miniVal">28th monthly</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Set up with</span>
+                            <span class="Header_miniVal">Lender credentials</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard Header_pStep">
+                      <span class="Header_stepNum">Step <!-- -->2</span>
+                      <span class="Header_capTitle">Apply collections logic</span>
+                      <span class="Header_capDesc">Mida applies its collections logic to each repayment.</span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead"><span class="Header_miniTitle">Collections logic</span></span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">3 days before</span>
+                            <span class="Header_miniVal">Reminder</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Due date</span>
+                            <span class="Header_miniVal">Debit attempt</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">2 days after</span>
+                            <span class="Header_miniVal">Retry</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">If unpaid</span>
+                            <span class="Header_miniVal">Follow-up</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard Header_pStep">
+                      <span class="Header_stepNum">Step <!-- -->3</span>
+                      <span class="Header_capTitle">Engage borrowers</span>
+                      <span class="Header_capDesc">Through their preferred channels.</span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead">
+                            <span class="Header_miniTitle">Reminder</span>
+                            <span class="Header_miniChip Header_chipCollect">Preferred channel</span>
+                          </span>
+                          <span class="Header_miniMsg">
+                            Hi Tunde, your repayment is due on 28 Nov. Reply here if you’d like to talk about it.
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Sent</span>
+                            <span class="Header_miniVal">10:00 · within contact hours</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard Header_pStep">
+                      <span class="Header_stepNum">Step <!-- -->4</span>
+                      <span class="Header_capTitle">Track performance</span>
+                      <span class="Header_capDesc">Repayment performance and channel effectiveness.</span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead"><span class="Header_miniTitle">This week</span></span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Repayments due</span>
+                            <span class="Header_miniVal">312</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Collected on the due date</span>
+                            <span class="Header_miniVal">268</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">In follow-up</span>
+                            <span class="Header_miniVal">44</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_connector" style="--n:1" aria-hidden="true">
+                      <img src="icons/arrow-right-ink-12.svg" alt="" width="12" height="12">
+                    </span>
+                    <span class="Header_connector" style="--n:2" aria-hidden="true">
+                      <img src="icons/arrow-right-ink-12.svg" alt="" width="12" height="12">
+                    </span>
+                    <span class="Header_connector" style="--n:3" aria-hidden="true">
+                      <img src="icons/arrow-right-ink-12.svg" alt="" width="12" height="12">
+                    </span>
+                  </a>
+                </div></li>
+              <li class="Header_solItem"><a class="Header_solRow" href="midarecovery.html">
+                  <span class="Header_solText">
+                    <span class="Header_solName">Recovery</span>
+                    <span class="Header_solDesc">Specialist recovery services for lenders.</span>
+                  </span>
+                  <img class="Header_solChevron" src="icons/chevron-right-ink.svg" alt="" width="16" height="16">
+                </a><div class="Header_preview" hidden>
+                  <div class="Header_pHead">
+                    <div class="Header_pTitle">
+                      <p class="Header_pName">Recovery</p>
+                      <p class="Header_pHeadline">Specialist recovery for complex and late-stage delinquency.</p>
+                    </div>
+                    <a class="Header_exploreLink" href="midarecovery.html">
+                      Explore Recovery
+                      <img src="icons/arrow-right-pink.svg" alt="" width="16" height="16">
+                    </a>
+                  </div>
+                  <a
+                    class="Header_pSteps"
+                    aria-label="Recovery service capabilities: recovery strategy management, telecollections, field recovery operations, NPL tracking and reporting"
+                    href="midarecovery.html#service-capabilities"
+                  >
+                    <span class="Header_pCard">
+                      <span class="Header_capTitle">Recovery strategy management</span>
+                      <span class="Header_capDesc">
+                        Align recovery activity with portfolio characteristics and the stage of delinquency.
+                      </span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead"><span class="Header_miniTitle">Account review</span></span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Days overdue</span>
+                            <span class="Header_miniVal">184</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Product</span>
+                            <span class="Header_miniVal">Personal loan</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Telecollections</span>
+                            <span class="Header_miniChip Header_chipRecovery">Active</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Field recovery</span>
+                            <span class="Header_miniChip Header_chipGrey">If appropriate</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard">
+                      <span class="Header_capTitle">Telecollections</span>
+                      <span class="Header_capDesc">
+                        Use a contact-centre operation to engage borrowers and manage recovery conversations.
+                      </span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead">
+                            <span class="Header_miniTitle">Call · Recovery team</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Borrower reached</span>
+                            <span class="Header_miniVal">Yes</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Outcome</span>
+                            <span class="Header_miniChip Header_chipRecovery">Plan agreed</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Next call</span>
+                            <span class="Header_miniVal">2 Dec</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard">
+                      <span class="Header_capTitle">Field recovery operations</span>
+                      <span class="Header_capDesc">
+                        Coordinate field recovery activity where in-person follow-up is appropriate and available.
+                      </span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead">
+                            <span class="Header_miniTitle">Field visit</span>
+                            <span class="Header_miniChip Header_chipRecovery">Scheduled</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Recovery agent</span>
+                            <span class="Header_miniVal">Ngozi A.</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Date</span>
+                            <span class="Header_miniVal">3 Dec, 10:00</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Purpose</span>
+                            <span class="Header_miniVal">Agree a plan</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <span class="Header_pCard">
+                      <span class="Header_capTitle">NPL tracking and reporting</span>
+                      <span class="Header_capDesc">
+                        Track recovery activity and loan performance information to support operational oversight.
+                      </span>
+                      <span class="Header_pIllo" aria-hidden="true">
+                        <span class="Header_mini undefined">
+                          <span class="Header_miniHead">
+                            <span class="Header_miniTitle">NPL report · November</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Accounts in recovery</span>
+                            <span class="Header_miniVal">412</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Plans agreed</span>
+                            <span class="Header_miniVal">96</span>
+                          </span>
+                          <span class="Header_miniRow">
+                            <span class="Header_miniKey">Field visits completed</span>
+                            <span class="Header_miniVal">58</span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </a>
+                </div></li>
+              <li class="Header_solItem Header_solExternal"><a href="https://tychebanking.com/" target="_blank" rel="noopener noreferrer" class="Header_solRow">
+                  <span class="Header_solText">
+                    <span class="Header_solNameRow">
+                      <img class="Header_solLogo" src="img/logo-tyche.png" alt="Tyche" width="68" height="21">
+                      <img src="icons/arrow-up-right-ink.svg" alt="" width="16" height="16">
+                    </span>
+                    <span class="Header_solDesc">Core lending technology.</span>
+                  </span>
+                  <span class="visually-hidden"> (opens the Tyche website in a new tab)</span>
+                </a></li>
+            </ul>
+          </div>
+          <div id="nav-about" class="Header_menu Header_aboutMenu" hidden>
+            <a class="Header_thesis" href="company.html">
+              <span class="Header_thesisRings" aria-hidden="true">
+                <img src="img/menu/ring-1.svg" alt="" width="600" height="600">
+                <img src="img/menu/ring-2.svg" alt="" width="600" height="600">
+                <img src="img/menu/ring-3.svg" alt="" width="600" height="600">
+                <img src="img/menu/ring-4.svg" alt="" width="600" height="600">
+                <i></i>
+              </span>
+              <span class="Header_thesisTop">
+                <span class="Header_thesisLabel">The Mida thesis</span>
+                <span class="Header_thesisQuote">Sustainable lending is not a feature. It’s a system.</span>
+              </span>
+              <span class="Header_thesisFoot">
+                <span class="Header_thesisText">
+                  <span class="Header_thesisName">Mida Technologies</span>
+                  <span class="Header_thesisDesc">Our story, mission, vision and team</span>
+                </span>
+                <span class="Header_thesisArrow">
+                  <img src="icons/arrow-right-white.svg" alt="" width="18" height="18">
+                </span>
+              </span>
+            </a>
+            <a class="Header_careers" href="careers.html">
+              <span class="Header_careersText">
+                <span class="Header_careersLabel">Careers</span>
+                <span class="Header_careersTitle">Help build the future of sustainable lending.</span>
+                <span class="Header_careersDesc">
+                  Join a team working across financial services, software and data.
+                </span>
+              </span>
+              <span class="Header_chips" aria-hidden="true">
+                <span class="Header_chip Header_chipPink">Financial services</span>
+                <span class="Header_chip Header_chipAi">Software</span>
+                <span class="Header_chip Header_chipRecovery">Data</span>
+              </span>
+              <span class="Header_careersLink">
+                <span class="Header_careersCta">
+                  Explore Careers
+                  <img src="icons/arrow-right-ink.svg" alt="" width="16" height="16">
+                </span>
+              </span>
+            </a>
+          </div>
+        </nav>
+        <div class="Header_right">
+          <button type="button" class="Header_menuButton" aria-expanded="false" aria-controls="mobile-menu">
+            <img src="icons/menu.svg" alt="" width="24" height="24">
+            <span class="visually-hidden">Open menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="MidacollectPage_main">
+      <section class="CollectionsHero_hero" aria-labelledby="collections-hero-title">
+        <div class="HeroGrid_grid" aria-hidden="true">
+          <div class="HeroGrid_cols">
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+            <span class="HeroGrid_col"></span>
+          </div>
+        </div>
+        <div class="CollectionsHero_band">
+          <span class="HeroGrid_guide HeroGrid_guideTop" aria-hidden="true"></span>
+          <span class="HeroGrid_guide HeroGrid_guideBottom" aria-hidden="true"></span>
+          <span class="HeroGrid_cross HeroGrid_crossTL" aria-hidden="true"></span>
+          <span class="HeroGrid_cross HeroGrid_crossTR" aria-hidden="true"></span>
+          <span class="HeroGrid_cross HeroGrid_crossBL" aria-hidden="true"></span>
+          <span class="HeroGrid_cross HeroGrid_crossBR" aria-hidden="true"></span>
+          <div class="CollectionsHero_intro">
+            <p class="CollectionsHero_name">Collections</p>
+            <h1 id="collections-hero-title" class="CollectionsHero_title">
+              Structured digital collections that help borrowers repay on time.
+            </h1>
+            <p class="CollectionsHero_body">
+              Collections is a digital collections service that lenders integrate into their own systems. It sets up repayment instruments such as direct debit, adds Mida’s collections logic on top and supports respectful borrower engagement around the due date.
+            </p>
+            <div class="CollectionsHero_ctas">
+              <a class="Button_button Button_primary" href="contact.html?interest=midacollect">
+                Discuss Your Collections Needs
+              </a>
+              <a class="Button_button Button_secondary" href="contact.html?interest=midacollect">Request a Demo</a>
+            </div>
+          </div>
+        </div>
+        <div class="CollectionsHero_wrap">
+          <div
+            class="CollectionsHero_stage"
+            role="img"
+            aria-label="A sample Collections repayment schedule: two monthly instalments of ₦45,000 collected, today's instalment due, with its reminder, direct debit attempt, retry and follow-up; beside it the direct debit mandate and the reminder sent."
+          >
+            <div class="CollectionsHero_windowSlot" aria-hidden="true">
+              <div class="CollectionsHero_window">
+                <div class="CollectionsHero_windowHead">
+                  <span class="CollectionsHero_iconCircle">
+                    <img src="icons/collections/calendar-check-20.svg" alt="" width="20" height="20">
+                  </span>
+                  <span class="CollectionsHero_headText">
+                    <span class="CollectionsHero_windowTitle">Repayment schedule</span>
+                    <span class="CollectionsHero_muted">Loan ••2087 · Personal loan · ₦45,000 monthly</span>
+                  </span>
+                </div>
+                <div class="CollectionsHero_timeline">
+                  <span class="CollectionsHero_track"></span>
+                  <span class="CollectionsHero_progress"></span>
+                  <span class="CollectionsHero_instalment" data-state="collected" style="--i:0">
+                    <span class="CollectionsHero_nodeSlot">
+                      <span class="CollectionsHero_node">
+                        <img src="icons/collections/check-white-12.svg" alt="" width="12" height="12">
+                      </span>
+                    </span>
+                    <span class="CollectionsHero_date">28 Sep</span>
+                    <span class="CollectionsHero_muted">₦45,000</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipSuccess">Collected</span>
+                  </span>
+                  <span class="CollectionsHero_instalment" data-state="collected" style="--i:1">
+                    <span class="CollectionsHero_nodeSlot">
+                      <span class="CollectionsHero_node">
+                        <img src="icons/collections/check-white-12.svg" alt="" width="12" height="12">
+                      </span>
+                    </span>
+                    <span class="CollectionsHero_date">28 Oct</span>
+                    <span class="CollectionsHero_muted">₦45,000</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipSuccess">Collected</span>
+                  </span>
+                  <span class="CollectionsHero_instalment" data-state="today" style="--i:2">
+                    <span class="CollectionsHero_nodeSlot"><span class="CollectionsHero_node"></span></span>
+                    <span class="CollectionsHero_date">28 Nov</span>
+                    <span class="CollectionsHero_muted">₦45,000</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipPink">Due today</span>
+                  </span>
+                  <span class="CollectionsHero_instalment" data-state="upcoming" style="--i:3">
+                    <span class="CollectionsHero_nodeSlot"><span class="CollectionsHero_node"></span></span>
+                    <span class="CollectionsHero_date">28 Dec</span>
+                    <span class="CollectionsHero_muted">₦45,000</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipNeutral">Upcoming</span>
+                  </span>
+                </div>
+                <div class="CollectionsHero_sequence">
+                  <p class="CollectionsHero_sequenceLabel">This instalment · 28 Nov</p>
+                  <div class="CollectionsHero_step" style="--i:0">
+                    <span class="CollectionsHero_when">25 Nov</span>
+                    <span class="CollectionsHero_stepText">Reminder by SMS · sent 10:00, within contact hours</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipNeutral">Sent</span>
+                  </div>
+                  <div class="CollectionsHero_step" data-now="true" style="--i:1">
+                    <span class="CollectionsHero_when">28 Nov</span>
+                    <span class="CollectionsHero_stepText">Direct debit attempt · 09:00</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipPink CollectionsHero_pulse">In progress</span>
+                  </div>
+                  <div class="CollectionsHero_step" style="--i:2">
+                    <span class="CollectionsHero_when">30 Nov</span>
+                    <span class="CollectionsHero_stepText">Retry, if unpaid</span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipNeutral">Scheduled</span>
+                  </div>
+                  <div class="CollectionsHero_step" style="--i:3">
+                    <span class="CollectionsHero_when">After 30 Nov</span>
+                    <span class="CollectionsHero_stepText">
+                      Follow-up on the borrower’s preferred channel, if unpaid
+                    </span>
+                    <span class="CollectionsHero_chip CollectionsHero_chipNeutral">Scheduled</span>
+                  </div>
                 </div>
               </div>
-
-              <!--=============== NAV MENU ===============-->
-              <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
+            </div>
+            <div class="CollectionsHero_cards" aria-hidden="true">
+              <div class="CollectionsHero_card CollectionsHero_mandate">
+                <div class="CollectionsHero_cardHead">
+                  <span class="CollectionsHero_cardTitle">Direct debit mandate</span>
+                  <span class="CollectionsHero_chip CollectionsHero_chipSuccess">Active</span>
+                </div>
+                <div class="CollectionsHero_mandateRow">
+                  <span class="CollectionsHero_muted">Account</span>
+                  <span class="CollectionsHero_value">•••• 4821</span>
+                </div>
+                <div class="CollectionsHero_mandateRow">
+                  <span class="CollectionsHero_muted">Collection day</span>
+                  <span class="CollectionsHero_value">28th monthly</span>
+                </div>
+                <div class="CollectionsHero_mandateRow">
+                  <span class="CollectionsHero_muted">Set up with</span>
+                  <span class="CollectionsHero_value">Lender’s credentials</span>
+                </div>
+              </div>
+              <div class="CollectionsHero_card CollectionsHero_reminder">
+                <div class="CollectionsHero_cardHead">
+                  <span class="CollectionsHero_cardTitle">Reminder</span>
+                  <span class="CollectionsHero_chip CollectionsHero_chipCollect">Preferred channel</span>
+                </div>
+                <p class="CollectionsHero_message">
+                  Hi Tunde, your repayment is due on 28 Nov. Reply here if you’d like to talk about it.
+                </p>
+                <p class="CollectionsHero_muted">Sent 25 Nov · 10:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="CollectionsChallenge_section" aria-labelledby="collections-challenge-title">
+        <div class="CollectionsChallenge_inner">
+          <div class="CollectionsChallenge_text" data-reveal-group="true">
+            <h2 id="collections-challenge-title" class="CollectionsChallenge_title" data-reveal-item="true">
+              Repayments slip when collections are rigid or badly timed.
+            </h2>
+            <p class="CollectionsChallenge_body" data-reveal-item="true">
+              Many lenders rely on rigid repayment instruments, poorly timed reminders and disconnected engagement channels. Generic tools often lack borrower context and escalate too late, which can lead to missed repayments and lower recovery rates. Collections replaces <span class="CollectionsChallenge_nowrap">ad-hoc</span> <!-- -->collections with structured execution, so lenders can act earlier and more consistently.
+            </p>
+          </div>
+          <div
+            data-play="0"
+            class="CollectionsChallenge_stage"
+            role="img"
+            aria-label="One instalment, due 28 November, on a timeline from three days before to thirty days after the due date. With Collections: a reminder before the due date, a repayment attempt on the day and a follow-up only if missed. With rigid tools: no contact, one fixed debit attempt, a generic reminder a week later and a late escalation after 30 days."
+          >
+            <div class="CollectionsChallenge_stageInner" aria-hidden="true">
+              <div class="CollectionsChallenge_card">
+                <span class="CollectionsChallenge_dueColumn"></span>
+                <span class="CollectionsChallenge_cardTitle">Instalment 3 of 6</span>
+                <span class="CollectionsChallenge_cardSub">₦45,000 · due 28 Nov 2026</span>
+                <span class="CollectionsChallenge_loanId">LOAN-1452087</span>
+                <span class="CollectionsChallenge_divider"></span>
+                <span class="CollectionsChallenge_colLabel" style="left:197px">3 days before</span>
+                <span class="CollectionsChallenge_dueChip">Due date</span>
+                <span class="CollectionsChallenge_colLabel" style="left:413px">7 days after</span>
+                <span class="CollectionsChallenge_colLabel" style="left:521px">30 days after</span>
+                <span class="CollectionsChallenge_laneName CollectionsChallenge_laneNameCollect" style="top:141px">
+                  Collections
+                </span>
+                <span class="CollectionsChallenge_laneSub" style="top:159px">Earlier, structured</span>
+                <span class="CollectionsChallenge_laneName" style="top:255px">Rigid tools</span>
+                <span class="CollectionsChallenge_laneSub" style="top:273px">Late, ad hoc</span>
+                <span class="CollectionsChallenge_lines">
+                  <span class="CollectionsChallenge_solidA"></span>
+                  <svg class="CollectionsChallenge_dashedA" width="108" height="2" viewBox="0 0 108 2" aria-hidden="true">
+                    <line
+                      x1="1"
+                      y1="1"
+                      x2="107"
+                      y2="1"
+                      stroke="#0A6B5E"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-dasharray="4.08 4.08"
+                      stroke-dashoffset="-2"
+                    ></line>
+                  </svg>
+                  <svg class="CollectionsChallenge_dashedB" width="108" height="2" viewBox="0 0 108 2" aria-hidden="true">
+                    <line
+                      x1="1"
+                      y1="1"
+                      x2="107"
+                      y2="1"
+                      stroke="#E1E6ED"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-dasharray="4.08 4.08"
+                      stroke-dashoffset="-2"
+                    ></line>
+                  </svg>
+                  <span class="CollectionsChallenge_solidB"></span>
+                </span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeTeal" style="left:191px;top:145px;--x:0"></span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeTeal" style="left:299px;top:145px;--x:108"></span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeDashedTeal" style="left:407px;top:145px;--x:216"></span>
+                <span class="CollectionsChallenge_caption" style="left:197px;top:167px;--x:0">
+                  Reminder before the due date
+                </span>
+                <span class="CollectionsChallenge_caption" style="left:305px;top:167px;--x:108">Repayment attempt</span>
+                <span class="CollectionsChallenge_caption" style="left:413px;top:167px;--x:216">
+                  Follow-up if missed
+                </span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeDashedGrey" style="left:191px;top:259px;--x:0"></span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeGrey" style="left:300px;top:260px;--x:108"></span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeGrey" style="left:408px;top:260px;--x:216"></span>
+                <span class="CollectionsChallenge_node CollectionsChallenge_nodeWarning" style="left:515px;top:259px;--x:324"></span>
+                <span class="CollectionsChallenge_caption CollectionsChallenge_captionMuted" style="left:197px;top:281px;--x:0">
+                  No contact
+                </span>
+                <span class="CollectionsChallenge_caption" style="left:305px;top:281px;--x:108">
+                  One fixed debit attempt
+                </span>
+                <span class="CollectionsChallenge_caption" style="left:413px;top:281px;--x:216">Generic reminder</span>
+                <span class="CollectionsChallenge_lateChip" style="--x:324">Escalated late</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="CollectionsCapabilities_section" aria-labelledby="collections-capabilities-title">
+        <div class="CollectionsCapabilities_inner">
+          <div class="CollectionsCapabilities_header" data-reveal-group="true">
+            <h2 id="collections-capabilities-title" class="CollectionsCapabilities_title" data-reveal-item="true">
+              What Collections adds to your systems.
+            </h2>
+            <p class="CollectionsCapabilities_intro" data-reveal-item="true">
+              Five capabilities that work inside the systems you already use. The same as MidaOne’s Digital Collections, offered on their own.
+            </p>
+          </div>
+          <ul class="CollectionsCapabilities_bento" role="list">
+            <li class="CollectionsCapabilities_cell" data-cell="a">
+              <div data-play="0" data-play-threshold="0.3" class="CollectionsCapabilities_cellInner">
+                <span class="CollectionsCapabilities_gridLayer" style="left:-615.83px;top:210px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso"><span class="CollectionsCapabilities_isoGrid"></span></span>
+                </span>
+                <span class="CollectionsCapabilities_illus" style="left:95.75px;top:170px;width:706.677px;height:408px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso">
+                    <span class="CollectionsCapabilities_plane" style="width:488px;height:328px">
+                      <span class="CollectionsCapabilities_plate" style="left:0;top:28px;width:460px;height:300px"></span>
+                      <span class="CollectionsCapabilities_plate" style="left:14px;top:14px;width:460px;height:300px"></span>
+                      <span class="CollectionsCapabilities_card" style="left:28px;top:0;width:460px;height:300px">
+                        <span class="CollectionsCapabilities_cTitle" style="left:23px;top:21px">
+                          Repayment instruments
+                        </span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:23px;top:67px">Credentials</span>
+                        <span class="CollectionsCapabilities_segmented" style="left:115px;top:61px">
+                          <span class="CollectionsCapabilities_segOn">Lender’s</span>
+                          <span class="CollectionsCapabilities_segOff">Mida’s</span>
+                        </span>
+                        <span class="CollectionsCapabilities_rule" style="left:23px;top:107px;width:412px"></span>
+                        <span class="CollectionsCapabilities_iconTile" style="left:23px;top:123px">
+                          <img src="icons/collections/file-check-20.svg" alt="" width="20" height="20">
+                        </span>
+                        <span class="CollectionsCapabilities_cLabel" style="left:71px;top:123px">
+                          Direct debit mandate
+                        </span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:71px;top:142px">
+                          Sample Bank · ••••4821
+                        </span>
+                        <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipSuccess" style="right:23px;top:130px">
+                          Approved
+                        </span>
+                        <span class="CollectionsCapabilities_rule" style="left:23px;top:175px;width:412px"></span>
+                        <span class="CollectionsCapabilities_iconTile" style="left:23px;top:191px">
+                          <img src="icons/collections/credit-card-20.svg" alt="" width="20" height="20">
+                        </span>
+                        <span class="CollectionsCapabilities_cLabel" style="left:71px;top:191px">Debit card</span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:71px;top:210px">
+                          •••• 3390 · expires 08/28
+                        </span>
+                        <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipCollect" style="right:23px;top:198px">
+                          Tokenised
+                        </span>
+                        <span class="CollectionsCapabilities_rule" style="left:23px;top:243px;width:412px"></span>
+                        <img src="icons/collections/plus-pink-16.svg" alt="" width="16" height="16" style="left:23px;top:261px">
+                        <span class="CollectionsCapabilities_cLabel CollectionsCapabilities_cPink" style="left:45px;top:259px">
+                          Add repayment instrument
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div class="CollectionsCapabilities_text">
+                  <h3 class="CollectionsCapabilities_cellTitle">Repayment-instrument setup and tokenisation</h3>
+                  <p class="CollectionsCapabilities_cellLine">
+                    Set up and manage instruments such as direct debit and due-date collections, using the lender’s credentials or Mida’s, with collections logic on top.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="CollectionsCapabilities_cell" data-cell="b">
+              <div data-play="0" data-play-threshold="0.3" class="CollectionsCapabilities_cellInner">
+                <span class="CollectionsCapabilities_gridLayer" style="left:-755.03px;top:154px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso"><span class="CollectionsCapabilities_isoGrid"></span></span>
+                </span>
+                <span class="CollectionsCapabilities_illus" style="left:35.75px;top:200px;width:637.395px;height:368px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso">
+                    <span class="CollectionsCapabilities_plane" style="width:408px;height:328px">
+                      <span class="CollectionsCapabilities_plate" style="left:0;top:28px;width:380px;height:300px"></span>
+                      <span class="CollectionsCapabilities_plate" style="left:14px;top:14px;width:380px;height:300px"></span>
+                      <span class="CollectionsCapabilities_card" style="left:28px;top:0;width:380px;height:300px">
+                        <span class="CollectionsCapabilities_cTitle" style="left:23px;top:21px">Due-date journey</span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:23px;top:43px">Personal loans</span>
+                        <span class="CollectionsCapabilities_jNode" style="left:23px;top:75px">
+                          <img src="icons/collections/bell-16.svg" alt="" width="16" height="16">
+                          <span class="CollectionsCapabilities_cLabel">Reminder</span>
+                          <span class="CollectionsCapabilities_cMuted">3 days before due date</span>
+                        </span>
+                        <span class="CollectionsCapabilities_jNode" style="left:23px;top:139px">
+                          <img src="icons/collections/calendar-16.svg" alt="" width="16" height="16">
+                          <span class="CollectionsCapabilities_cLabel">Repayment attempt</span>
+                          <span class="CollectionsCapabilities_cMuted">On the due date</span>
+                        </span>
+                        <span class="CollectionsCapabilities_branch" style="left:205px;top:213px;width:150px">
+                          <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipSuccess">Paid</span>
+                          <span class="CollectionsCapabilities_cBody">Send receipt</span>
+                        </span>
+                        <span
+                          class="CollectionsCapabilities_branch CollectionsCapabilities_branchActive"
+                          style="left:23px;top:213px;width:170px"
+                        >
+                          <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipWarning">Missed</span>
+                          <span class="CollectionsCapabilities_cBody">Follow-up in 2 days</span>
+                        </span>
+                        <svg class="CollectionsCapabilities_connectors" width="380" height="300" viewBox="0 0 380 300" aria-hidden="true">
+                          <path d="M49 123V139" stroke="#E1E6ED"></path>
+                          <path class="CollectionsCapabilities_missedPath" d="M49 187V213" stroke="#ED0F84" pathLength="1"></path>
+                          <path d="M49 199H269V213" stroke="#E1E6ED"></path>
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div class="CollectionsCapabilities_text">
+                  <h3 class="CollectionsCapabilities_cellTitle">Digital collection workflows</h3>
+                  <p class="CollectionsCapabilities_cellLine">
+                    Collection journeys that adapt to borrower behaviour and repayment status.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="CollectionsCapabilities_cell" data-cell="c">
+              <div data-play="0" data-play-threshold="0.3" class="CollectionsCapabilities_cellInner">
+                <span class="CollectionsCapabilities_gridLayer" style="left:-807.23px;top:210px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso"><span class="CollectionsCapabilities_isoGrid"></span></span>
+                </span>
+                <span class="CollectionsCapabilities_illus" style="left:-12.25px;top:214px;width:568.113px;height:328px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso">
+                    <span class="CollectionsCapabilities_plane" style="width:368px;height:288px">
+                      <span class="CollectionsCapabilities_plate" style="left:0;top:28px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_plate" style="left:14px;top:14px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_card" style="left:28px;top:0;width:340px;height:260px">
+                        <span class="CollectionsCapabilities_cTitle" style="left:19px;top:19px">
+                          Repayment attempts
+                        </span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:19px;top:41px">
+                          Instalment 3 · ₦45,000
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:65px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">30 Nov · Attempt 2</span>
+                            <span class="CollectionsCapabilities_cMuted">Matched to salary date</span>
+                          </span>
+                          <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipCollect">
+                            Scheduled
+                          </span>
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:121px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">29 Nov · Reminder</span>
+                            <span class="CollectionsCapabilities_cMuted">Within contact hours</span>
+                          </span>
+                          <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipNeutral">Sent</span>
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:177px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">28 Nov · Attempt 1</span>
+                            <span class="CollectionsCapabilities_cMuted">Insufficient balance</span>
+                          </span>
+                          <span class="CollectionsCapabilities_chip CollectionsCapabilities_chipWarning">
+                            Unsuccessful
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div class="CollectionsCapabilities_text">
+                  <h3 class="CollectionsCapabilities_cellTitle">Smart, continuous collections</h3>
+                  <p class="CollectionsCapabilities_cellLine">
+                    Automated repayment attempts and engagement sequences guided by borrower profiles and repayment signals.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="CollectionsCapabilities_cell" data-cell="d">
+              <div data-play="0" data-play-threshold="0.3" class="CollectionsCapabilities_cellInner">
+                <span class="CollectionsCapabilities_gridLayer" style="left:-807.23px;top:210px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso"><span class="CollectionsCapabilities_isoGrid"></span></span>
+                </span>
+                <span class="CollectionsCapabilities_illus" style="left:-12.25px;top:214px;width:568.113px;height:328px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso">
+                    <span class="CollectionsCapabilities_plane" style="width:368px;height:288px">
+                      <span class="CollectionsCapabilities_plate" style="left:0;top:28px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_plate" style="left:14px;top:14px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_card" style="left:28px;top:0;width:340px;height:260px">
+                        <span class="CollectionsCapabilities_cTitle" style="left:19px;top:19px">Local rules</span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:19px;top:41px">
+                          Nigeria · all loan products
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:65px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">Contact hours</span>
+                            <span class="CollectionsCapabilities_cMuted">08:00–19:00</span>
+                          </span>
+                          <span class="CollectionsCapabilities_toggle"></span>
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:121px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">Public holidays</span>
+                            <span class="CollectionsCapabilities_cMuted">No contact</span>
+                          </span>
+                          <span class="CollectionsCapabilities_toggle"></span>
+                        </span>
+                        <span class="CollectionsCapabilities_listRow" style="top:177px">
+                          <span class="CollectionsCapabilities_listText">
+                            <span class="CollectionsCapabilities_cLabel">Message templates</span>
+                            <span class="CollectionsCapabilities_cMuted">Respectful tone, reviewed</span>
+                          </span>
+                          <span class="CollectionsCapabilities_toggle"></span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div class="CollectionsCapabilities_text">
+                  <h3 class="CollectionsCapabilities_cellTitle">Localised and ethical collections logic</h3>
+                  <p class="CollectionsCapabilities_cellLine">
+                    Region-specific rules, messaging and engagement patterns that stay within ethical standards.
+                  </p>
+                </div>
+              </div>
+            </li>
+            <li class="CollectionsCapabilities_cell" data-cell="e">
+              <div data-play="0" data-play-threshold="0.3" class="CollectionsCapabilities_cellInner">
+                <span class="CollectionsCapabilities_gridLayer" style="left:-807.23px;top:154px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso"><span class="CollectionsCapabilities_isoGrid"></span></span>
+                </span>
+                <span class="CollectionsCapabilities_illus" style="left:15.75px;top:186px;width:568.113px;height:328px" aria-hidden="true">
+                  <span class="CollectionsCapabilities_iso">
+                    <span class="CollectionsCapabilities_plane" style="width:368px;height:288px">
+                      <span class="CollectionsCapabilities_plate" style="left:0;top:28px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_plate" style="left:14px;top:14px;width:340px;height:260px"></span>
+                      <span class="CollectionsCapabilities_card" style="left:28px;top:0;width:340px;height:260px">
+                        <span class="CollectionsCapabilities_cTitle" style="left:19px;top:19px">
+                          Repayment performance
+                        </span>
+                        <span class="CollectionsCapabilities_cFigure" style="left:19px;top:47px">₦4,320,000</span>
+                        <span class="CollectionsCapabilities_cMuted" style="left:19px;top:79px">
+                          collected in November
+                        </span>
+                        <span class="CollectionsCapabilities_rule" style="left:19px;top:117px;width:300px"></span>
+                        <span class="CollectionsCapabilities_rule" style="left:19px;top:157px;width:300px"></span>
+                        <span class="CollectionsCapabilities_rule" style="left:19px;top:197px;width:300px"></span>
+                        <svg
+                          class="CollectionsCapabilities_chart"
+                          width="282"
+                          height="66"
+                          viewBox="0 0 282 66"
+                          style="left:26px;top:124px"
+                          aria-hidden="true"
+                        >
+                          <path
+                            class="CollectionsCapabilities_spline"
+                            d="M1 65C29 65 29 51 57 51C85 51 85 57 113 57C141 57 141 31 169 31C197 31 197 21 225 21C253 21 253 1 281 1"
+                            pathLength="1"
+                          ></path>
+                        </svg>
+                        <span class="CollectionsCapabilities_dot" style="left:302px;top:120px"></span>
+                        <span class="CollectionsCapabilities_month" style="left:27px;top:209px">Jun</span>
+                        <span class="CollectionsCapabilities_month" style="left:83px;top:209px">Jul</span>
+                        <span class="CollectionsCapabilities_month" style="left:139px;top:209px">Aug</span>
+                        <span class="CollectionsCapabilities_month" style="left:195px;top:209px">Sep</span>
+                        <span class="CollectionsCapabilities_month" style="left:251px;top:209px">Oct</span>
+                        <span class="CollectionsCapabilities_month" style="left:307px;top:209px">Nov</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <div class="CollectionsCapabilities_text">
+                  <h3 class="CollectionsCapabilities_cellTitle">Collections analytics</h3>
+                  <p class="CollectionsCapabilities_cellLine">
+                    Track repayment performance, channel effectiveness and collection outcomes.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <div class="CollectionsCapabilities_builtFor" data-reveal-group="true">
+            <p class="CollectionsCapabilities_builtForLabel" data-reveal-item="true">Built for</p>
+            <ul class="CollectionsCapabilities_audience" role="list"><li class="CollectionsCapabilities_audienceChip" data-reveal-item="true">Collections teams</li><li class="CollectionsCapabilities_audienceChip" data-reveal-item="true">Operations teams</li><li class="CollectionsCapabilities_audienceChip" data-reveal-item="true">Credit teams</li><li class="CollectionsCapabilities_audienceChip" data-reveal-item="true">
+                Technical teams who integrate it
+              </li></ul>
+            <p class="CollectionsCapabilities_where" data-reveal-item="true">
+              at lenders, fintechs and microfinance institutions.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="CollectionsHowItWorks_section" aria-labelledby="collections-how-title">
+        <div class="CollectionsHowItWorks_inner">
+          <div class="CollectionsHowItWorks_text" data-reveal-group="true">
+            <h2 id="collections-how-title" class="CollectionsHowItWorks_title" data-reveal-item="true">
+              Due-date collections inside your existing systems.
+            </h2>
+            <p class="CollectionsHowItWorks_body" data-reveal-item="true">
+              Collections is built to be integrated into a lender’s own systems. It sets up repayment instruments such as direct debit, with the lender’s credentials or Mida’s, and applies Mida’s collections logic around the due date, from repayment attempts to borrower reminders on supported channels. Collections analytics track repayment performance and channel effectiveness. Lenders can use Collections on its own or as part of MidaOne.
+            </p>
+            <ol class="CollectionsHowItWorks_steps" data-reveal-item="true">
+              <li class="CollectionsHowItWorks_step">
+                <span class="CollectionsHowItWorks_num" aria-hidden="true">01</span>
+                <span class="CollectionsHowItWorks_stepText">
+                  <span class="CollectionsHowItWorks_stepTitle">Set up repayment instruments</span>
+                  <span class="CollectionsHowItWorks_stepLine">
+                    The borrower sets up direct debit from a link in your loan record.
+                  </span>
+                </span>
+              </li>
+              <li class="CollectionsHowItWorks_step">
+                <span class="CollectionsHowItWorks_num" aria-hidden="true">02</span>
+                <span class="CollectionsHowItWorks_stepText">
+                  <span class="CollectionsHowItWorks_stepTitle">Apply collections logic</span>
+                  <span class="CollectionsHowItWorks_stepLine">
+                    Repayment attempts follow Mida’s collections logic around the due date.
+                  </span>
+                </span>
+              </li>
+              <li class="CollectionsHowItWorks_step">
+                <span class="CollectionsHowItWorks_num" aria-hidden="true">03</span>
+                <span class="CollectionsHowItWorks_stepText">
+                  <span class="CollectionsHowItWorks_stepTitle">Engage borrowers</span>
+                  <span class="CollectionsHowItWorks_stepLine">Reminders reach borrowers on supported channels.</span>
+                </span>
+              </li>
+              <li class="CollectionsHowItWorks_step">
+                <span class="CollectionsHowItWorks_num" aria-hidden="true">04</span>
+                <span class="CollectionsHowItWorks_stepText">
+                  <span class="CollectionsHowItWorks_stepTitle">Track performance</span>
+                  <span class="CollectionsHowItWorks_stepLine">
+                    Collections analytics show repayments and channel effectiveness.
+                  </span>
+                </span>
+              </li>
+            </ol>
+          </div>
+          <div
+            data-play="0"
+            data-play-threshold="0.35"
+            class="CollectionsHowItWorks_stage"
+            role="img"
+            aria-label="How the setup works: the lender copies a repayment setup link from the loan record; the borrower opens it and sees “Your direct debit has been set up”; the approved direct debit mandate appears in the lender's records; and the next instalment is collected on its due date."
+          >
+            <div class="CollectionsHowItWorks_flow" aria-hidden="true">
+              <div class="CollectionsHowItWorks_card CollectionsHowItWorks_record">
+                <p class="CollectionsHowItWorks_muted">Loan record · LOAN-1452087</p>
+                <div class="CollectionsHowItWorks_linkRow">
+                  <img src="icons/collections/link-pink-18.svg" alt="" width="18" height="18">
+                  <span class="CollectionsHowItWorks_setupLink">Repayment setup link</span>
+                  <span class="CollectionsHowItWorks_copy">
+                    <img src="icons/collections/copy-16.svg" alt="" width="16" height="16">
+                  </span>
+                </div>
+                <img class="CollectionsHowItWorks_cursor" src="icons/collections/cursor-hand-26.svg" alt="" width="26" height="26">
+              </div>
+              <span class="CollectionsHowItWorks_conn CollectionsHowItWorks_down CollectionsHowItWorks_conn1">
+                <svg class="CollectionsHowItWorks_line" width="2" height="44" viewBox="0 0 2 44">
+                  <path
+                    d="M1 1V3.625M1 43V40.375M1 8.875V14.125M1 19.375V24.625M1 29.875V35.125"
+                    stroke="#ED0F84"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  ></path>
+                </svg>
+                <svg class="CollectionsHowItWorks_head" width="14" height="8" viewBox="0 0 14 8">
+                  <path d="M1 1L7 7L13 1" stroke="#ED0F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                </svg>
+              </span>
+              <div class="CollectionsHowItWorks_phone">
+                <div class="CollectionsHowItWorks_phoneTop">
+                  <img class="CollectionsHowItWorks_logo" src="img/logo-mida-trimmed.png" alt="" width="344" height="107">
+                  <img class="CollectionsHowItWorks_close" src="icons/collections/circle-x-20.svg" alt="" width="20" height="20">
+                </div>
+                <span class="CollectionsHowItWorks_success">
+                  <img src="icons/collections/check-green-32.svg" alt="" width="32" height="32">
+                </span>
+                <p class="CollectionsHowItWorks_phoneTitle">Your direct debit has been set up</p>
+                <div class="CollectionsHowItWorks_summary">
+                  <span class="CollectionsHowItWorks_value">Sample Bank · ••••4821</span>
+                  <span class="CollectionsHowItWorks_muted">₦45,000 · 28th of each month</span>
+                </div>
+                <p class="CollectionsHowItWorks_muted CollectionsHowItWorks_redirect">Redirecting you in 5 sec</p>
+              </div>
+              <span class="CollectionsHowItWorks_conn CollectionsHowItWorks_across CollectionsHowItWorks_conn2">
+                <svg class="CollectionsHowItWorks_line" width="32" height="2" viewBox="0 0 32 2">
+                  <path
+                    d="M1 1H3.5M31 1H28.5M8.5 1H13.5M18.5 1H23.5"
+                    stroke="#ED0F84"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  ></path>
+                </svg>
+                <svg class="CollectionsHowItWorks_head" width="8" height="14" viewBox="0 0 8 14">
+                  <path d="M1 1L7 7L1 13" stroke="#ED0F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                </svg>
+              </span>
+              <span class="CollectionsHowItWorks_conn CollectionsHowItWorks_down CollectionsHowItWorks_conn2Phone">
+                <svg class="CollectionsHowItWorks_line" width="2" height="40" viewBox="0 0 2 40">
+                  <path
+                    d="M1 1V4.16667M1 39V35.8333M1 10.5V16.8333M1 23.1667V29.5"
+                    stroke="#ED0F84"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  ></path>
+                </svg>
+                <svg class="CollectionsHowItWorks_head" width="14" height="8" viewBox="0 0 14 8">
+                  <path d="M1 1L7 7L13 1" stroke="#ED0F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                </svg>
+              </span>
+              <div class="CollectionsHowItWorks_card CollectionsHowItWorks_mandate">
+                <p class="CollectionsHowItWorks_cardTitle">Repayment instrument</p>
+                <div class="CollectionsHowItWorks_fields">
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Bank</span>
+                    <span class="CollectionsHowItWorks_value">Sample Bank</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Account name</span>
+                    <span class="CollectionsHowItWorks_value">Tunde Bakare</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Account number</span>
+                    <span class="CollectionsHowItWorks_value">••••••4821</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Start date</span>
+                    <span class="CollectionsHowItWorks_value">28 Sep 2026</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Expiry date</span>
+                    <span class="CollectionsHowItWorks_value">28 Feb 2027</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Maximum amount</span>
+                    <span class="CollectionsHowItWorks_value">₦45,000</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Mandate type</span>
+                    <span class="CollectionsHowItWorks_value">Direct debit</span>
+                  </span>
+                  <span class="CollectionsHowItWorks_field">
+                    <span class="CollectionsHowItWorks_muted">Status</span>
+                    <span class="CollectionsHowItWorks_swap">
+                      <span class="CollectionsHowItWorks_chip CollectionsHowItWorks_chipNeutral CollectionsHowItWorks_before">
+                        Pending
+                      </span>
+                      <span class="CollectionsHowItWorks_chip CollectionsHowItWorks_chipSuccess CollectionsHowItWorks_after">
+                        Approved
+                      </span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <span class="CollectionsHowItWorks_conn CollectionsHowItWorks_down CollectionsHowItWorks_conn3">
+                <svg class="CollectionsHowItWorks_line" width="2" height="40" viewBox="0 0 2 40">
+                  <path
+                    d="M1 1V4.16667M1 39V35.8333M1 10.5V16.8333M1 23.1667V29.5"
+                    stroke="#ED0F84"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  ></path>
+                </svg>
+                <svg class="CollectionsHowItWorks_head" width="14" height="8" viewBox="0 0 14 8">
+                  <path d="M1 1L7 7L13 1" stroke="#ED0F84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                </svg>
+              </span>
+              <div class="CollectionsHowItWorks_card CollectionsHowItWorks_schedule">
+                <p class="CollectionsHowItWorks_scheduleTitle">Loan schedule</p>
+                <div class="CollectionsHowItWorks_row">
+                  <span>3</span>
+                  <span>28 Nov 2026</span>
+                  <span>₦45,000</span>
+                  <span class="CollectionsHowItWorks_swap">
+                    <span class="CollectionsHowItWorks_chip CollectionsHowItWorks_chipPink CollectionsHowItWorks_before">
+                      Due today
+                    </span>
+                    <span class="CollectionsHowItWorks_chip CollectionsHowItWorks_chipSuccess CollectionsHowItWorks_after">
+                      Collected
+                    </span>
+                  </span>
+                </div>
+                <div class="CollectionsHowItWorks_row">
+                  <span>4</span>
+                  <span>28 Dec 2026</span>
+                  <span>₦45,000</span>
+                  <span class="CollectionsHowItWorks_chip CollectionsHowItWorks_chipNeutral">Upcoming</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="faqs" class="Faqs_section Faqs_neutral100" aria-labelledby="faqs-title">
+        <div class="Faqs_inner" data-reveal-group="true">
+          <h2 id="faqs-title" class="Faqs_title" data-reveal-item="true">Frequently asked questions</h2>
+          <ul class="Faqs_conversation">
+            <li class="Faqs_item" data-open="true" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-what-it-is-q" class="Faqs_question" aria-expanded="true" aria-controls="faq-what-it-is">
+                  What is Collections?
+                </button>
+              </h3>
+              <div id="faq-what-it-is" role="region" aria-labelledby="faq-what-it-is-q" class="Faqs_answerRow">
+                <p class="Faqs_answer">
+                  Collections is Mida’s digital collections service for due-date repayments. It is integrated into your existing systems, sets up repayment instruments such as direct debit and runs structured, ethical collection workflows.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_alsoAsked" aria-hidden="true" data-reveal-item="true">Also asked</li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button
+                  type="button"
+                  id="faq-existing-systems-q"
+                  class="Faqs_question"
+                  aria-expanded="false"
+                  aria-controls="faq-existing-systems"
+                >
+                  Can Collections work inside our existing systems?
+                </button>
+              </h3>
+              <div id="faq-existing-systems" role="region" aria-labelledby="faq-existing-systems-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  Yes. Collections is built to be integrated into a lender’s own systems. How it connects, and what your team and Mida each do, is agreed during discovery.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-midaone-q" class="Faqs_question" aria-expanded="false" aria-controls="faq-midaone">
+                  Do we need MidaOne to use Collections?
+                </button>
+              </h3>
+              <div id="faq-midaone" role="region" aria-labelledby="faq-midaone-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  No. Collections is part of MidaOne, as its Digital Collections capability, and you can also use it on its own.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-instruments-q" class="Faqs_question" aria-expanded="false" aria-controls="faq-instruments">
+                  Which repayment instruments can Collections set up?
+                </button>
+              </h3>
+              <div id="faq-instruments" role="region" aria-labelledby="faq-instruments-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  Collections sets up direct debit, with the lender’s credentials or Mida’s, and applies Mida’s collections logic on top of the mandate.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-engagement-q" class="Faqs_question" aria-expanded="false" aria-controls="faq-engagement">
+                  How does Collections engage borrowers?
+                </button>
+              </h3>
+              <div id="faq-engagement" role="region" aria-labelledby="faq-engagement-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  Borrower profiles guide engagement around the due date, so each borrower gets the right message at the right time, on supported channels.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-vs-recovery-q" class="Faqs_question" aria-expanded="false" aria-controls="faq-vs-recovery">
+                  How is Collections different from Recovery?
+                </button>
+              </h3>
+              <div id="faq-vs-recovery" role="region" aria-labelledby="faq-vs-recovery-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  Collections focuses on collecting repayments on or around the due date. Recovery is a specialist managed service for late-stage delinquency and non-performing loans, including telecollections and field recovery.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+            <li class="Faqs_item" data-reveal-item="true">
+              <h3 class="Faqs_qWrap">
+                <button type="button" id="faq-explore-q" class="Faqs_question" aria-expanded="false" aria-controls="faq-explore">
+                  Can we explore Collections before committing?
+                </button>
+              </h3>
+              <div id="faq-explore" role="region" aria-labelledby="faq-explore-q" class="Faqs_answerRow" hidden>
+                <p class="Faqs_answer">
+                  Yes. <a href="contact.html?interest=midacollect">Request a demo</a> or<!-- --> <a href="contact.html?interest=midacollect">discuss your collections needs</a> with the Mida team.
+                </p>
+                <span class="Faqs_mark" aria-hidden="true">
+                  <img src="img/mida-m.png" alt="" width="24" height="14">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="FinalCta_section" aria-labelledby="final-cta-title" style="--cta-body-w:480px">
+        <div class="FinalCta_rings" aria-hidden="true">
+          <img class="FinalCta_ring" src="img/s8/ring-1.svg" alt="" width="1000" height="1000">
+          <img class="FinalCta_ring" src="img/s8/ring-2.svg" alt="" width="1000" height="1000">
+          <img class="FinalCta_ring" src="img/s8/ring-3.svg" alt="" width="1000" height="1000">
+          <img class="FinalCta_ring" src="img/s8/ring-4.svg" alt="" width="1000" height="1000">
+          <span class="FinalCta_dot FinalCta_pink" style="left:300px;top:260px"></span><span class="FinalCta_dot FinalCta_white" style="left:640px;top:380px"></span><span class="FinalCta_dot FinalCta_pink" style="left:420px;top:700px"></span><span class="FinalCta_dot FinalCta_white" style="left:220px;top:560px"></span><span class="FinalCta_dot FinalCta_white" style="left:560px;top:180px"></span>
+        </div>
+        <div class="FinalCta_content" data-reveal-group="true">
+          <h2 id="final-cta-title" class="FinalCta_title" data-reveal-item="true">
+            Discuss your collections requirements.
+          </h2>
+          <p class="FinalCta_body" data-reveal-item="true">
+            Tell us about your loan products, repayment instruments and collection challenges, and the systems you use today.
+          </p>
+          <div class="FinalCta_cta" data-reveal-item="true">
+            <a class="Button_button Button_primary" href="contact.html?interest=midacollect">
+              Discuss Your Collections Needs
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="Footer_footer">
+      <div class="Footer_inner">
+        <div class="Footer_top">
+          <div class="Footer_brand">
+            <a class="Footer_logo" aria-label="Mida home" href="index.html">
+              <img src="img/footer/logo-mida-white.png" alt="Mida">
+            </a>
+            <p class="Footer_tagline">Lending technology for stronger outcomes across the loan lifecycle.</p>
+            <dl class="Footer_contact">
+              <div><dt>Phone</dt><dd><a href="tel:+2347063210803">+234 706 321 0803</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:sales@getmida.com">sales@getmida.com</a></dd></div>
+            </dl>
+            <ul class="Footer_social">
+              <li>
+                <a href="https://www.linkedin.com/company/getmida" target="_blank" rel="noopener noreferrer">
+                  <img src="icons/social-linkedin.svg" alt="" width="24" height="24">
+                  <span class="visually-hidden">Mida on <!-- -->LinkedIn<!-- --> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.facebook.com/getmida" target="_blank" rel="noopener noreferrer">
+                  <img src="icons/social-facebook.svg" alt="" width="24" height="24">
+                  <span class="visually-hidden">Mida on <!-- -->Facebook<!-- --> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/getmida" target="_blank" rel="noopener noreferrer">
+                  <img src="icons/social-instagram.svg" alt="" width="24" height="24">
+                  <span class="visually-hidden">Mida on <!-- -->Instagram<!-- --> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <nav class="Footer_columns" aria-label="Footer">
+            <div class="Footer_column">
+              <h2 class="Footer_colTitle">Solutions</h2>
+              <div id="_R_1jlfiulb_" class="Footer_colBody">
+                <ul class="Footer_colLinks">
+                  <li><a class="Footer_link" href="midaone.html">MidaOne</a></li>
+                  <li><a class="Footer_link" href="voice-by-mida.html">Voice by Mida</a></li>
+                  <li><a class="Footer_link" href="midacollect.html">Collections</a></li>
+                  <li><a class="Footer_link" href="midarecovery.html">Recovery</a></li>
                   <li>
-                    <a href="index.html" class="nav__link">Home</a>
+                    <a href="https://tychebanking.com/" target="_blank" rel="noopener noreferrer" class="Footer_link">
+                      Tyche
+                      <img src="icons/arrow-up-right-light.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
                   </li>
-
-                  <!--=============== DROPDOWN 1 ===============-->
-                  <li class="dropdown__item">
-                    <div class="nav__link dropdown__button">
-                      About us
-                      <img
-                        src="assets/svgs/chevron-down.svg"
-                        alt=""
-                        srcset=""
-                      />
-                    </div>
-
-                    <div class="dropdown__container">
-                      <div class="dropdown__content">
-                        <div class="dropdown__group">
-                          <div class="dropdown__header__card">
-                            <h2 class="dropdown__header__card-title">
-                              Company
-                            </h2>
-                            <p class="dropdown__header__card-paragraph">
-                              We are powering businesses forward with innovative
-                              solutions
-                            </p>
-                            <div class="dropdown-header-card-cta-link-header">
-                              <a
-                                href="contact.html"
-                                class="dropdown-header-card-get-started-header"
-                                >Contact Us</a
-                              >
-                              <!-- <a
-                                href="contact.html"
-                                class="dropdown-header-card-book-demo-header"
-                                >Request a demo</a
-                              > -->
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="dropdown__group">
-                          <a href="about.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/About us.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>Mida Technologies</h2>
-                                <p>Get to know us better</p>
-                              </div>
-                            </div>
-                          </a>
-
-                          <a href="career.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/Career.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>Careers</h2>
-                                <p>Join our team</p>
-                              </div>
-                            </div>
-                          </a>
-                          <!-- 
-                          <a href="http://">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/Blog.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>Blog</h2>
-                                <p>See important updates</p>
-                              </div>
-                            </div>
-                          </a> -->
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-
-                  <!--=============== DROPDOWN 2 ===============-->
-                  <li class="dropdown__item">
-                    <div class="nav__link dropdown__button">
-                      Our Solutions
-                      <img
-                        src="assets/svgs/chevron-down.svg"
-                        alt=""
-                        srcset=""
-                      />
-                    </div>
-
-                    <div class="dropdown__container">
-                      <div class="dropdown__content">
-                        <div class="dropdown__group">
-                          <div class="dropdown__header__card">
-                            <h2 class="dropdown__header__card-title">
-                              Products
-                            </h2>
-                            <p class="dropdown__header__card-paragraph">
-                              We are powering businesses forward with innovative
-                              solutions
-                            </p>
-                            <div class="dropdown-header-card-cta-link-header">
-                              <a
-                                href="contact.html"
-                                class="dropdown-header-card-get-started-header"
-                                >Contact Sales</a
-                              >
-                              <!-- <a
-                                href="contact.html"
-                                class="dropdown-header-card-book-demo-header"
-                                >Request a demo</a
-                              > -->
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="dropdown__group">
-                          <a href="midacollect.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/Collections.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>MidaCollect</h2>
-                                <p>Digital due date collection</p>
-                              </div>
-                            </div>
-                          </a>
-
-                          <a href="recovery.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/Recovery.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>Recovery</h2>
-                                <p>Field collections for NPLs</p>
-                              </div>
-                            </div>
-                          </a>
-
-                          <a href="mida-omni.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/MidaOmni.svg"
-                                  alt=""
-                                  srcset=""
-                                  class="midaOmni"
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>MidaOmni</h2>
-                                <p>Rule engine for debt management</p>
-                              </div>
-                            </div>
-                          </a>
-                        </div>
-                        <div class="dropdown__group">
-                          <a href="midax.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/MidaX.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>MidaX</h2>
-                                <p>Digital skip-tracing solution</p>
-                              </div>
-                            </div>
-                          </a>
-
-                          <a href="forms.html">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/svgs/Debt buying.svg"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>MidaForms</h2>
-                                <p>Loan origination and decisioning</p>
-                              </div>
-                            </div>
-                          </a>
-
-
-                          <a target="_blank" href="https://tychebanking.com/">
-                            <div class="header-icon-list">
-                              <div class="icon-div">
-                                <img
-                                  src="assets/images/tyche-icon.png"
-                                  alt=""
-                                  srcset=""
-                                />
-                              </div>
-                              <div class="company-about-us">
-                                <h2>Tyche</h2>
-                                <p>Cloud banking platform</p>
-                              </div>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-
+                </ul>
+              </div>
+            </div>
+            <div class="Footer_column">
+              <h2 class="Footer_colTitle">Company</h2>
+              <div id="_R_2jlfiulb_" class="Footer_colBody">
+                <ul class="Footer_colLinks">
+                  <li><a class="Footer_link" href="company.html">About Us</a></li>
+                  <li><a class="Footer_link" href="careers.html">Careers</a></li>
+                  <li><a class="Footer_link" href="contact.html">Contact</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="Footer_column">
+              <h2 class="Footer_colTitle">Developers</h2>
+              <div id="_R_3jlfiulb_" class="Footer_colBody">
+                <ul class="Footer_colLinks">
                   <li>
                     <a
                       href="https://midatechnologies.gitbook.io/mida-developer-portal"
                       target="_blank"
-                      class="nav__link"
-                      >Developer</a
+                      rel="noopener noreferrer"
+                      class="Footer_link Footer_linkTight"
                     >
+                      API Documentation
+                      <img src="icons/arrow-up-right-light.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
                   </li>
-
-                  <li>
-                    <a href="contact.html" class="nav__link">Contact us</a>
-                  </li>
-
-                  <!-- <div class="cta-link-header">
-                    <a href="https://app.getmida.com/login" class="login-header"
-                      >Log in</a
-                    >
-                    <a
-                      href="contact.html"
-                      class="get-started-header"
-                      >Get Started</a
-                    >
-                  </div> -->
                 </ul>
               </div>
-            </nav>
-          </header>
-        </section>
-
-        <section
-          class="hero-section-container our-collection-hero midacollect-hero-fold"
-        >
-          <div class="midacollect-hero-grid">
-            <div class="midacollect-hero-copy">
-              <img
-                class="midacollect-product-logo"
-                src="assets/images/products/collect.png"
-                alt="MidaCollect"
-                width="120"
-                decoding="async"
-              />
-              <h1 class="midacollect-hero-title">MidaCollect</h1>
-              <p class="midacollect-hero-lead">
-                MidaCollect is a digital collections platform designed to drive
-                repayment through structured, data-driven workflows.
-              </p>
-              <a class="get-started-header" href="contact.html">Talk to Us</a>
             </div>
-            <div class="midacollect-hero-visual" aria-hidden="true">
-              <span class="midacollect-hero-blue"></span>
-              <div class="midacollect-hero-visual-frame">
-                <img
-                  src="assets/images/pages/collect.png"
-                  alt=""
-                  width="640"
-                  height="520"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <!-- <section class="logo-slider logo-slider--static"> -->
-      <section class="logo-slider logo-slider">
-        <h1 class="trusted-by">Trusted by leading institutions in Africa</h1>
-        <div class="logos">
-          <div class="logos-slide">
-            <!-- <img src="assets/images/oxygen.svg" alt="oxygen-logo" /> -->
-            <img src="assets/images/company logo/access.png" alt="access-bank-logo" />
-            <img src="assets/images/company logo/polaris.webp" alt="polarisbank" />
-            <img src="assets/images/company logo/seamless.webp" alt="seamlessHR-logo" />
-            <img src="assets/images/company logo/Sterling.png" alt="sterling-logo" />
-            <img src="assets/images/company logo/fidelity.png" alt="fidelity-logo" />
-            <img src="assets/images/company logo/carbon.png" alt="carbon-logo" />
-            <img src="assets/images/company logo/lendsqr.png" alt="Lendsqr" />
-            <img src="assets/images/company logo/lapo.png" alt="lapo-logo" />
-            <img src="assets/images/company logo/kuda.png" alt="kuda-logo" />
-            <img src="assets/images/company logo/united-capital-logo.png" alt="united-capital-logo" />
-            <img src="assets/images/company logo/umber.png" alt="umba-logo" />
-            <img src="assets/images/company logo/onepipe.png" alt="onepipe-logo" />
-          </div>
-        </div>
-      </section>
-
-
-    <section class="product-info-section">
-      <div class="product-info-problem">
-        <div class="product-info-problem-copy">
-        <h2 class="product-info-problem-title">
-            The Problem <span class="product-info-highlight">It Solves</span>
-          </h2>
-        <p class="product-info-problem-lead">
-          Collections often fail not because borrowers refuse to pay, but because lenders rely on rigid instruments, poorly timed reminders, and disconnected engagement channels. Generic repayment tools lack context, ignore borrower behavior, and escalate too late leading to missed repayments, damaged trust, and lower recovery rates.
-        </p>
-        <p class="product-info-problem-lead">
-          <strong class="product-info-highlight">MidaCollect</strong> replaces ad-hoc collections with structured, intelligent execution. It layers advanced logic on top of standard repayment instruments, coordinates borrower engagement across channels, and enables lenders to act early, turning repayment from a reactive process into a controlled, ethical system.
-        </p>
-        </div>
-        <div class="product-info-problem-visual">
-          <img
-            src="assets/images/pages/collect_problem.png"
-            alt="Repayment instrument setup flow: link, success screen, and instrument card"
-            width="640"
-            height="400"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <!-- removed
-          repayment instruments and layer on the art of Mida’s advanced
--->
-      </div>
-
-      <div class="key-capabilities">
-        <h2 class="key-capabilities-title">Key <span class="product-info-highlight">Capabilities</span></h2>
-        <div class="key-capabilities-grid">
-          <div class="key-capability-card">
-            <div class="key-capability-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3 class="key-capability-heading">Repayment Instrument Setup &amp; Tokenization</h3>
-            <p class="key-capability-body">Configure and manage repayment instruments such as direct debits and due-date collections with advanced logic layered on top.</p>
-          </div>
-          <div class="key-capability-card">
-            <div class="key-capability-icon" aria-hidden="true">
-              <img src="assets/images/icons/digital_workflow.png" alt="" width="24" height="24" loading="lazy" decoding="async" />
-            </div>
-            <h3 class="key-capability-heading">Digital Collections Workflows</h3>
-            <p class="key-capability-body">Design structured collections journeys that adapt dynamically to borrower behavior and repayment status.</p>
-          </div>
-          <div class="key-capability-card">
-            <div class="key-capability-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h3 class="key-capability-heading">Smart, Continuous Collections</h3>
-            <p class="key-capability-body">Automate repayment attempts and engagement sequences using real-time signals and borrower profiles.</p>
-          </div>
-          <div class="key-capability-card">
-            <div class="key-capability-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3 class="key-capability-heading">Localized &amp; Ethical Collections Logic</h3>
-            <p class="key-capability-body">Apply region-specific rules, messaging, and engagement patterns while maintaining ethical standards.</p>
-          </div>
-          <div class="key-capability-card">
-            <div class="key-capability-icon" aria-hidden="true">
-              <img src="assets/images/icons/collection_analysis.png" alt="" width="24" height="24" loading="lazy" decoding="async" />
-            </div>
-            <h3 class="key-capability-heading">Collections Analytics</h3>
-            <p class="key-capability-body">Track repayment performance, channel effectiveness, and recovery outcomes with real-time analytics.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="ethics-section">
-        <div class="ethics-copy">
-          <h2 class="ethics-title">Ethics By <span class="product-info-highlight">Design</span></h2>
-          <p class="ethics-lead">MidaCollect embeds ethical collections principles into every workflow. Engagement strategies are designed to respect borrowers, prioritize transparency, and protect lender reputation, while still driving strong repayment outcomes.</p>
-          <p class="ethics-lead">Ethics are not an afterthought or a policy layer. They are built directly into how collections logic operates, when customers are engaged, and how escalation occurs.</p>
-          <ul class="ethics-list">
-            <li>Respectful borrower engagement at appropriate times</li>
-            <li>Transparent communication and clear next steps</li>
-            <li>Graduated escalation based on borrower circumstances</li>
-          </ul>
-        </div>
-        <div class="ethics-visual">
-          <img src="assets/images/pages/ethics.png" alt="Professional in office representing ethical collections" width="640" height="480" loading="lazy" decoding="async" />
-        </div>
-      </div>
-
-    </section>
-
-    <section class="mida-faq">
-      <div class="faq-heading">
-        <h2>Frequently Asked Questions</h2>
-        <p>
-          Can’t find the answer here?
-          <a href="contact.html">Speak with Us</a>
-        </p>
-      </div>
-
-      <div class="mida-faq-accordion">
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            1. What types of repayment instruments can Mida set up for my loan
-            customers?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Mida leverages direct debit for collections either your credentials or ours. This mandate sits on top our advanced collections logic improving the standard success rates even more
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            2. How does Mida improve collections success rates of these
-            instruments?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Mida’s advanced collections intelligence and algorithms optimize the repayment process by layering additional logic on the generic instruments available in the market. This means our lenders can immediately enjoy better and more successful collection success rates.
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            3. What is Mida’s approach to user engagement during collections?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Mida generates personas for every user and based on their profiles, dynamically engages customers through multiple touchpoints like calls, WhatsApp, emails, visits, etc. with the right message at the right time through their preferred channels, helping increase their likelihood to repay on or before the due date.
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            4. Can I explore MidaCollect’s features before committing?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Yes, you can request a demo from our team by clicking on the ‘Request a demo’ button or explore Mida’s features yourself
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            5. How does Mida ensure the security of customer payment information
-            during the collections process?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Mida follows strict security protocols to protect customer data, ensuring all repayment instruments and sensitive information are handled securely and compliantly.
-            </div>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <div class="accordion-item-header">
-            6. What industries or sectors does Mida primarily serve?
-          </div>
-          <div class="accordion-item-body">
-            <div class="accordion-item-body-content">
-              Mida's solutions are versatile and cater to a wide range of industries, including financial services, fintech, microfinance, telecommunications, and any other sector that deals with collections and recovery operations
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- //b4 footer section -->
-    <section>
-      <div class="section-before-info-footer">
-        <div class="inner-take-action-info-footer">
-          <h1 class="footer-more-title">
-            End-to-end solutions for better debt portfolio performance
-          </h1>
-          <p class="footer-more-short-info">
-            Connect with our sales team to explore how our innovative tools can
-            transform your collections performance
-          </p>
-          <div class="talk-to-us-action-button">
-            <a class="talk-to-us-button-footer" href="contact.html"
-              >Talk to us</a
+          </nav>
+          <div class="Footer_badges">
+            <img
+              src="img/footer/badge-ndp-2025.webp"
+              alt="Mida Africa Limited: NDP Act, 2023 compliance audit, 2025"
+              width="168"
+              height="130"
+              loading="lazy"
             >
+            <img src="img/footer/badge-iso-27001.webp" alt="ISO 27001 certified" width="125" height="125" loading="lazy">
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- //footer-section -->
-    <footer>
-      <div class="info-footer-section">
-        <div class="footer-main-container">
-          <div class="footer-container">
-            <div class="md-footer-more-info">
-              <div class="inner-about-info">
-                <img
-                  src="assets/images/white_transparent.png"
-                  alt="mida-logo"
-                  srcset=""
-                />
-                <p>
-                  We believe that better repayment performance builds trust for
-                  creditors while a dynamic & ethical approach increases
-                  repayment rates for borrowers. Our solution ensures both
-                  happen. 
-                </p>
-                <div class="footer-contact-info">
-                  <a href="tel:+2347063210803" class="footer-telephone-number">
-                    Phone: <span>+234 7063210803</span>
-                  </a>
-                  <a
-                    href="mailto:support@getmida.com"
-                    class="footer-email-address"
-                  >
-                    Email: <span>support@getmida.com</span>
-                  </a>
-                </div>
-                <div class="social-media-icon-div">
-                  <a href="https://www.linkedin.com/company/getmida" target="_blank">
-                    <img
-                      src="assets/svgs/linkedIn.svg"
-                      alt="linkedIn"
-                      srcset=""
-                    />
-                  </a>
-                  <a href="https://www.facebook.com/getmida" target="_blank">
-                    <img
-                      src="assets/svgs/facebook.svg"
-                      alt="facebook"
-                      srcset=""
-                    />
-                  </a>
-                    <a href="https://www.instagram.com/getmida/" target="_blank">
-                    <img
-                      src="assets/svgs/instagram.svg"
-                      alt="instagram"
-                      srcset=""
-                    />
-                  </a>
-                  <a href="https://x.com/hellomida" target="_blank">
-                    <img src="assets/svgs/x.svg" alt="X" srcset="" />
-                  </a>
-                </div>
-              </div>
-
-              <div class="right-top-footer">
-                <div class="our-solution">
-                  <h3 class="footer-header-title">Our Solution</h3>
-                  <ul class="footer-link-list">
-                    <li><a href="midacollect.html">MidaCollect</a></li>
-                    <li><a href="recovery.html">Recovery</a></li>
-                    <li><a href="forms.html">MidaForms</a></li>
-                    <li><a href="mida-omni.html">MidaOmni</a></li>
-                    <li><a href="midax.html">MidaX</a></li>
-                    <li><a target="_blank" href="https://tychebanking.com/">Tyche</a></li>
-                  </ul>
-                </div>
-                <div class="company">
-                  <h3 class="footer-header-title">Company</h3>
-                  <ul class="footer-link-list">
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="career.html">Careers</a></li>
-                    <li>
-                      <a href="contact.html">Contact</a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="developer">
-                  <h3 class="footer-header-title">Developer</h3>
-                  <ul class="footer-link-list">
-                    <li>
-                      <a
-                        href="https://midatechnologies.gitbook.io/mida-developer-portal"
-                        >Documentation</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        href="https://midatechnologies.gitbook.io/mida-developer-portal"
-                        >API Reference</a
-                      >
-                    </li>
-                  </ul>
-                  <div class="certification-badges">
-                    <div class="ndpr-badge">
-                      <img src="assets/images/2024.png" alt="MIDA AFRICA LIMITED NDPR AUDIT COMPLIANT 2024" />
-                    </div>
-                    <div class="footer-iso-badge">
-                      <img
-                        src="assets/images/v2/iso.png"
-                        alt="ISO 27001 Information Security Management Certified"
-                        width="88"
-                        height="88"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div class="legal-footer">
-                  <h3 class="footer-header-title">Legal</h3>
-                  <ul class="footer-link-list">
-                    <li><a href="privacy-policy.html">Privacy policy</a></li>
-                    <li><a href="cookie-policy.html">Cookie policy</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="date-container">
-              <div class="hr"></div>
-              <div class="date-privacy-policy">
-                <p class="date">
-                  © Mida Technologies <span id="date-span"></span>
-                </p>
-                <div class="footer-legal-links">
-                  <a href="privacy-policy.html">
-                    Privacy policy
-                    <span
-                      ><img
-                        src="assets/svgs/arrow-up-right.svg"
-                        alt="arrow-up-right"
-                    /></span>
-                  </a>
-                  <a href="end-user-policy.html">
-                    End User Policy
-                    <span
-                      ><img
-                        src="assets/svgs/arrow-up-right.svg"
-                        alt="arrow-up-right"
-                    /></span>
-                  </a>
-                  <a href="cookie-policy.html">
-                    Cookie policy
-                    <span
-                      ><img
-                        src="assets/svgs/arrow-up-right.svg"
-                        alt="arrow-up-right"
-                    /></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="Footer_bottom">
+          <p>© 2026 Mida Technologies</p>
+          <ul class="Footer_legal">
+            <li><a class="Footer_link" href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="Footer_link" href="end-user-policy.html">End User Policy</a></li>
+            <li><a class="Footer_link" href="cookie-policy.html">Cookie Policy</a></li>
+            <li><button type="button" class="Footer_link" data-cookie-settings>Cookie settings</button></li>
+          </ul>
         </div>
       </div>
     </footer>
-    <script src="products.js" defer></script>
-    <script src="general.js" defer></script>
-    <script src="header-footer.js" defer></script>
-    <script>(function(w, d) { w.CollectId = "67e59c163b5fcbcbdb7873c0"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async=true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);</script>
   </body>
 </html>

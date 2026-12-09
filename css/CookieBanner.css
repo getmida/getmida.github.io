@@ -1,0 +1,69 @@
+/* Figma: Cookie banner / Desktop 2716:5356 (900 wide, 16 24 16 / 16 right, 24 between text and buttons) and
+   / Mobile 2716:5367 (20 all round, 16 between text and buttons). See CookieBanner.tsx.
+   Below the header (z 50) and the phone menu (z 60), so an open menu covers it. */
+.CookieBanner_banner {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 24px;
+  width: min(900px, 100% - 2 * var(--gutter));
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 16px 16px 24px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 8px 16px rgba(0, 35, 67, 0.1);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.CookieBanner_banner[data-visible] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-duration: 240ms;
+}
+.CookieBanner_banner:focus-visible { outline-offset: 4px; border-radius: 16px; }
+
+.CookieBanner_text {
+  flex: 1 1;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--neutral-800);
+}
+.CookieBanner_text a {
+  color: var(--pink-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.CookieBanner_actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Phones: full width less 12 each side, 12 above the bottom plus the safe area; text over two equal buttons. */
+@media (max-width: 599px) {
+  .CookieBanner_banner {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+    transform: translateY(16px);
+  }
+  .CookieBanner_banner[data-visible] { transform: none; }
+  .CookieBanner_actions > * { flex: 1 1; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CookieBanner_banner, .CookieBanner_banner[data-visible] { transition: none; }
+}

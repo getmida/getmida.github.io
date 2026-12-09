@@ -1,0 +1,68 @@
+/* See HeroGrid.tsx. --edge = the outer grid lines' inset from the parent's sides (100px at 1440; the content
+   stays 1240 wide above 1440). It contains %, so it resolves against whichever element uses it. */
+.HeroGrid_grid,
+.HeroGrid_guide,
+.HeroGrid_cross {
+  --edge: calc(max(0px, (100% - var(--page-max)) / 2) + var(--gutter));
+}
+
+/* ── Columns ── */
+.HeroGrid_grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.HeroGrid_cols {
+  position: absolute;
+  inset: 0 calc(var(--edge) - 1px) 0 var(--edge); /* -1px so the last 1px line sits on the right edge */
+  display: flex;
+  justify-content: space-between;
+}
+.HeroGrid_col {
+  width: 1px;
+  background: var(--hero-line, rgba(12, 16, 23, 0.05)); /* neutral-950 at 5%; a dark hero sets --hero-line */
+}
+
+/* ── Guides + crosshairs (inside the band around the copy block) ── */
+.HeroGrid_guide {
+  position: absolute;
+  z-index: -2;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--hero-guide, rgba(12, 16, 23, 0.06)); /* neutral-950 at 6%; a dark hero sets --hero-guide */
+  pointer-events: none;
+}
+.HeroGrid_guideTop { top: calc(0px - var(--guide-out, 24px)); }
+.HeroGrid_guideBottom { top: calc(100% + var(--guide-out, 24px)); }
+
+/* 11px plus, centred on the guide / outer-column intersection. pink-600 by default; a hero can set --hero-cross
+   (Recovery draws them in ink, Figma 2263:1745). */
+.HeroGrid_cross {
+  position: absolute;
+  z-index: -2;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+.HeroGrid_cross::before,
+.HeroGrid_cross::after {
+  content: "";
+  position: absolute;
+  background: var(--hero-cross, var(--pink-600));
+}
+.HeroGrid_cross::before { top: 5px; left: 0; width: 11px; height: 1px; }
+.HeroGrid_cross::after { top: 0; left: 5px; width: 1px; height: 11px; }
+.HeroGrid_crossTL, .HeroGrid_crossTR { top: calc(-5px - var(--guide-out, 24px)); }
+.HeroGrid_crossBL, .HeroGrid_crossBR { top: calc(100% + var(--guide-out, 24px) - 5px); }
+.HeroGrid_crossTL, .HeroGrid_crossBL { left: calc(var(--edge) - 5px); }
+.HeroGrid_crossTR, .HeroGrid_crossBR { left: calc(100% - var(--edge) - 5px); }
+
+/* Tablet: 8 columns. Mobile: 4. */
+@media (max-width: 1023px) {
+  .HeroGrid_col:nth-child(n + 10) { display: none; }
+}
+@media (max-width: 599px) {
+  .HeroGrid_col:nth-child(n + 6) { display: none; }
+}

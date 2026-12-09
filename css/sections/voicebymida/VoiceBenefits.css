@@ -1,0 +1,83 @@
+/* Figma: Voice by Mida S5 Why lenders use Voice by Mida #benefits (2518:2266). See VoiceBenefits.tsx.
+   1440: 869 tall, white. Header x 100 (470 wide), list x 680 (660 wide), both from 112; 112 below the list. */
+.VoiceBenefits_section {
+  background: var(--white);
+  padding: 112px 0;
+  scroll-margin-top: var(--header-h);
+}
+.VoiceBenefits_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 660px);
+  justify-content: space-between;
+  align-items: start;
+  grid-gap: 48px;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* Header: H2/Desktop 36/44, Body LG 20/30 neutral-800, 24 apart; the button 16 further down. It stays in view while
+   the list scrolls past. */
+.VoiceBenefits_header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.VoiceBenefits_title {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.54px;
+  color: var(--neutral-950);
+}
+.VoiceBenefits_body { font-size: 20px; line-height: 30px; color: var(--neutral-800); }
+.VoiceBenefits_cta { padding-top: 16px; }
+
+/* The ruled list: a neutral-200 rule above every row and below the last, 32 above and below each row's content. */
+.VoiceBenefits_list { border-bottom: 1px solid var(--neutral-200); }
+.VoiceBenefits_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--neutral-200);
+}
+.VoiceBenefits_icon { flex: none; width: 28px; height: 28px; }
+.VoiceBenefits_text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.VoiceBenefits_itemTitle { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); }
+.VoiceBenefits_itemLine { font-size: 17px; line-height: 28px; color: var(--neutral-800); }
+
+@media (max-width: 1279px) {
+  .VoiceBenefits_inner { grid-template-columns: minmax(0, 400px) minmax(0, 600px); }
+}
+
+/* Below 1024 (not designed; the note's proposal): the header stacks above the list and nothing is sticky. */
+@media (max-width: 1023px) {
+  .VoiceBenefits_section { padding: 72px 0; }
+  .VoiceBenefits_inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .VoiceBenefits_header { position: static; max-width: 640px; gap: 16px; }
+  .VoiceBenefits_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .VoiceBenefits_body { font-size: 18px; line-height: 28px; }
+  .VoiceBenefits_cta { padding-top: 8px; }
+  .VoiceBenefits_list { max-width: 680px; }
+  .VoiceBenefits_item { gap: 16px; padding: 24px 0; }
+  .VoiceBenefits_itemTitle { font-size: 20px; line-height: 28px; letter-spacing: -0.1px; }
+  .VoiceBenefits_itemLine { font-size: 16px; line-height: 26px; }
+}
+/* ── Phone: Figma Voice by Mida — Mobile 390, MV-S5 (2707:3642, 390 × 1239) ──
+   The header (H2/Mobile 28/36 · 24 · Body LG 18/28 · 24 + 16 · the button) · 32 · the ruled list: rows padded 20,
+   the 28px icon 24 from the text (title 20/28, line 16/26). */
+@media (max-width: 599px) {
+  .VoiceBenefits_inner { gap: 32px; padding: 0 24px; }
+  .VoiceBenefits_header { gap: 24px; }
+  .VoiceBenefits_title { font-size: 28px; line-height: 36px; letter-spacing: -0.336px; }
+  .VoiceBenefits_body { font-size: 18px; line-height: 28px; }
+  .VoiceBenefits_cta { padding-top: 16px; }
+  .VoiceBenefits_item { gap: 24px; padding: 20px 0; }
+}

@@ -1,0 +1,69 @@
+/* Figma: About Us v2 S7 Careers (2653:2967). See AboutCareers.tsx.
+   1440 × 720: the text at x 100 (440 wide) centred on y 360; the photo 820 × 528 at (620, 96), to the right edge. */
+.AboutCareers_section {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-50);
+}
+.AboutCareers_white { background: var(--white); }
+.AboutCareers_inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* the text centred on y 360 */
+  min-height: 720px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.AboutCareers_text { max-width: 440px; }
+.AboutCareers_label { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--pink-700); } /* H4 */
+.AboutCareers_title { margin-top: 16px; font-size: 36px; line-height: 44px; font-weight: 500; letter-spacing: -0.54px; color: var(--neutral-950); } /* H2 */
+.AboutCareers_body { margin-top: 24px; font-size: 17px; line-height: 28px; color: var(--neutral-800); }
+.AboutCareers_cta { margin-top: 32px; }
+
+/* The photo starts 520 right of the content's left edge (x 620 at 1440) and runs to the screen's right edge. */
+.AboutCareers_photo {
+  position: absolute;
+  top: 96px;
+  bottom: 96px;
+  left: max(50% - 100px, var(--gutter) + 488px);
+  right: 0;
+  overflow: hidden;
+  border-radius: 24px 0 0 24px;
+}
+.AboutCareers_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 50%; /* wider screens show more to the right; the left edge stays as drawn */
+}
+
+@media (max-width: 1279px) {
+  .AboutCareers_text { max-width: 400px; }
+  .AboutCareers_photo { left: max(50% - 100px, var(--gutter) + 448px); }
+}
+
+/* ── Below 1024 (not designed) ── */
+@media (max-width: 1023px) {
+  .AboutCareers_section { padding: 72px 0; }
+  .AboutCareers_inner { min-height: 0; max-width: 720px; }
+  .AboutCareers_text { max-width: 560px; }
+  .AboutCareers_photo {
+    position: static;
+    width: min(720px, 100% - 2 * var(--gutter));
+    aspect-ratio: 820 / 528;
+    margin: 40px auto 0;
+    border-radius: 20px;
+  }
+}
+/* ── Phone: Figma MA-S7 (390 × 718) ── label · 16 · h2 28/36 · 24 · Body 16/26 · 32 · full-width button; 32 below,
+   the team photo full width (820:528, radius 16); 72 above and below. */
+@media (max-width: 599px) {
+  .AboutCareers_section { --gutter: 24px; padding: 72px 0; }
+  .AboutCareers_title { font-size: 28px; line-height: 36px; letter-spacing: -0.34px; }
+  .AboutCareers_body { font-size: 16px; line-height: 26px; }
+  .AboutCareers_cta > a { width: 100%; }
+  .AboutCareers_photo { margin-top: 32px; border-radius: 16px; }
+}

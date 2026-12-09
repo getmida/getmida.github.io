@@ -1,0 +1,212 @@
+/* Figma: Recovery S2 The challenge (2274:1745), mobile 2276:2075. See RecoveryChallenge.tsx.
+   1240 content width: text 500 at the left gutter, stage 680 × 480 on columns 7–12 (x 660), both centred vertically;
+   112px above and below (704 tall at 1440). */
+.RecoveryChallenge_section {
+  background: var(--white);
+  padding: 112px 0;
+}
+.RecoveryChallenge_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Text ── */
+.RecoveryChallenge_text {
+  flex: 0 1 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* H2/Desktop 36/44, -1.5%: balanced on three lines in a 366 box */
+.RecoveryChallenge_title {
+  max-width: 366px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+/* Body/Desktop 17/28 */
+.RecoveryChallenge_body {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.RecoveryChallenge_nowrap { white-space: nowrap; }
+
+/* ── Stage: recovery tint, radius 24; the diagram is laid out in Figma px ── */
+.RecoveryChallenge_stage {
+  position: relative;
+  flex: 0 0 680px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--recovery-tint);
+}
+.RecoveryChallenge_stageInner {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+/* Curved connectors: from each tile's right edge (x 280) to the card's left edge (x 368, y 240.5) */
+.RecoveryChallenge_connectors {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 680px;
+  height: 480px;
+}
+.RecoveryChallenge_down { display: none; } /* the phone layout's short downward connector */
+.RecoveryChallenge_down img { display: block; }
+
+/* Factor tiles: 248 × 74, 16 apart, from (32, 68) */
+.RecoveryChallenge_factors {
+  position: absolute;
+  left: 32px;
+  top: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 248px;
+}
+.RecoveryChallenge_factor,
+.RecoveryChallenge_strategy {
+  border: 1px solid var(--neutral-200);
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 16px 40px rgba(1, 28, 57, 0.12);
+}
+.RecoveryChallenge_factor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 16px 16px;
+  border-radius: 14px;
+}
+.RecoveryChallenge_factorIcon,
+.RecoveryChallenge_strategyIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--recovery-tint);
+}
+.RecoveryChallenge_factorIcon picture,
+.RecoveryChallenge_factorIcon img,
+.RecoveryChallenge_strategyIcon img { display: block; }
+.RecoveryChallenge_text2 { display: flex; flex-direction: column; gap: 2px; }
+.RecoveryChallenge_factorTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.RecoveryChallenge_factorValue { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+
+/* Recovery strategy card: 280 wide at (368, 151), padding 20, 16 between rows */
+.RecoveryChallenge_strategy {
+  position: absolute;
+  left: 368px;
+  top: 151px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 280px;
+  padding: 20px;
+  border-radius: 16px;
+}
+.RecoveryChallenge_strategyHead { display: flex; align-items: center; gap: 12px; }
+.RecoveryChallenge_strategySub { font-size: 12px; line-height: 16px; color: var(--neutral-600); }
+.RecoveryChallenge_divider { height: 1px; background: var(--neutral-100); }
+
+.RecoveryChallenge_step { display: flex; align-items: center; justify-content: space-between; }
+.RecoveryChallenge_stepLeft { display: flex; align-items: center; gap: 10px; }
+.RecoveryChallenge_stepNum {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--neutral-50);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--neutral-800);
+}
+.RecoveryChallenge_stepText { display: flex; flex-direction: column; gap: 4px; }
+.RecoveryChallenge_stepTitle { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.RecoveryChallenge_owner { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 16px; color: var(--neutral-600); }
+.RecoveryChallenge_owner img { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; }
+
+.RecoveryChallenge_chip { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; line-height: 16px; font-weight: 500; }
+.RecoveryChallenge_chipGrey { background: var(--neutral-50); color: var(--neutral-600); }
+.RecoveryChallenge_chipRecovery { background: var(--recovery-tint); color: var(--recovery); }
+
+/* ── Motion: plays once when 40% of the stage is in view (InViewPlay sets data-play). The tiles fade in top to bottom
+   60ms apart → the connectors draw toward the card (400ms, revealed left to right) → the card's two steps appear.
+   Reduced motion or no JS: the final state, as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .RecoveryChallenge_factor {
+    transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  .js [data-play="0"] .RecoveryChallenge_factor { opacity: 0; transform: translateY(8px); }
+  /* 404 = 680 − 276: the drawn part starts at the tile-edge dots, so the clip opens across just the curves */
+  .RecoveryChallenge_connectors,
+  .RecoveryChallenge_down img { transition: -webkit-clip-path 400ms cubic-bezier(0.65, 0, 0.35, 1) 300ms; transition: clip-path 400ms cubic-bezier(0.65, 0, 0.35, 1) 300ms; transition: clip-path 400ms cubic-bezier(0.65, 0, 0.35, 1) 300ms, -webkit-clip-path 400ms cubic-bezier(0.65, 0, 0.35, 1) 300ms; }
+  .js [data-play="0"] .RecoveryChallenge_connectors { -webkit-clip-path: inset(0 404px 0 0); clip-path: inset(0 404px 0 0); }
+  .js [data-play="0"] .RecoveryChallenge_down img { -webkit-clip-path: inset(0 0 100% 0); clip-path: inset(0 0 100% 0); }
+  .RecoveryChallenge_step {
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+    transition-delay: calc(700ms + var(--i) * 120ms);
+  }
+  .js [data-play="0"] .RecoveryChallenge_step { opacity: 0; transform: translateY(4px); }
+}
+
+/* Narrower desktops: the stage keeps its Figma proportions and scales down (zoom also shrinks its layout box). */
+@media (max-width: 1439px) { .RecoveryChallenge_stage { zoom: 0.9; } }
+@media (max-width: 1279px) {
+  .RecoveryChallenge_stage { zoom: 0.78; }
+  /* the text column narrows to ~350 at 1024; one size down keeps the H2 on three lines */
+  .RecoveryChallenge_title { font-size: 32px; line-height: 40px; letter-spacing: -0.48px; }
+}
+
+/* ── Tablet: text above, the diagram below it at full size (scaled to fit below 768) ── */
+@media (max-width: 1023px) {
+  .RecoveryChallenge_section { padding: 72px 0; }
+  .RecoveryChallenge_inner { flex-direction: column; align-items: center; gap: 40px; }
+  .RecoveryChallenge_text { flex: none; width: min(680px, 100%); gap: 16px; }
+  .RecoveryChallenge_title { max-width: 520px; font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .RecoveryChallenge_body { font-size: 16px; line-height: 26px; }
+  .RecoveryChallenge_stage { flex: none; width: 680px; zoom: 1; }
+}
+@media (max-width: 767px) { .RecoveryChallenge_stage { zoom: 0.82; } }
+
+/* ── Mobile (390): 24px column; H2/Mobile 28/36 (-1.2%), body 16/26, 12 apart, the stage 32 below. The stage reflows:
+   four tiles (full width, 10 apart) · a short downward connector · the strategy card. ── */
+@media (max-width: 599px) {
+  .RecoveryChallenge_inner { padding: 0 24px; gap: 32px; }
+  .RecoveryChallenge_text { width: 100%; gap: 12px; }
+  .RecoveryChallenge_title { max-width: none; font-size: 28px; line-height: 36px; letter-spacing: -0.336px; }
+  .RecoveryChallenge_stage { width: 100%; height: auto; zoom: 1; border-radius: 20px; }
+  .RecoveryChallenge_stageInner {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+  }
+  .RecoveryChallenge_connectors { display: none; }
+  .RecoveryChallenge_factors { position: static; width: auto; gap: 10px; }
+  .RecoveryChallenge_factor { gap: 12px; padding: 12px 14px 12px 12px; }
+  .RecoveryChallenge_factorIcon { width: 36px; height: 36px; }
+  .RecoveryChallenge_factorIcon img { width: 18px; height: 18px; }
+  .RecoveryChallenge_down { display: flex; justify-content: center; }
+  .RecoveryChallenge_strategy { position: static; width: auto; gap: 14px; padding: 18px; }
+}

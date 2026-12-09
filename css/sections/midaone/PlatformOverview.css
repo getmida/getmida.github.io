@@ -1,0 +1,150 @@
+/* Figma: Platform overview (2098:942 header, 2098:945 panel). White ground; header 96px below the sub-nav,
+   panel 64px below the header, 112px to the section's end. */
+.PlatformOverview_section {
+  background: var(--white);
+  padding: 96px 0 112px;
+}
+
+/* Section header (Home S3 pattern): H2 560 | intro 520, bottom-aligned, 1240 wide. */
+.PlatformOverview_header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+/* H2/Desktop 36/44, -1.5% */
+.PlatformOverview_title {
+  flex: 0 1 560px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+.PlatformOverview_line { display: block; } /* desktop: break between the two sentences */
+/* Body/Desktop 17/28 */
+.PlatformOverview_intro {
+  flex: 0 1 520px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+
+/* ── One panel, five cells: three above two (6-column grid; top cells span 2, bottom cells span 3). 1px gaps over a
+   neutral-200 fill draw the dividers. Row heights follow the content (Figma: 332 and 272). ── */
+.PlatformOverview_panel {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-gap: 1px;
+  gap: 1px;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1240px;
+  margin: 64px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--neutral-200);
+  border-radius: 24px;
+  background: var(--neutral-200);
+}
+.PlatformOverview_cell { display: flex; grid-column: span 2; background: var(--white); }
+.PlatformOverview_cell:nth-child(n + 4) { grid-column: span 3; }
+
+.PlatformOverview_quadrant {
+  flex: 1 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 36px;
+  transition: background-color 160ms var(--ease-out);
+}
+.PlatformOverview_quadrant:focus-visible {
+  outline: 2px solid var(--pink-600);
+  outline-offset: -6px; /* focus ring inside the quadrant */
+  border-radius: 20px;
+}
+
+.PlatformOverview_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+}
+.PlatformOverview_badge { display: flex; align-items: center; gap: 12px; }
+.PlatformOverview_icon {
+  display: flex;
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  transition: background-color 160ms var(--ease-out);
+}
+/* UI/Label 13 */
+.PlatformOverview_num { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-600); }
+
+/* Arrow asset as a mask so hover can recolour it (neutral-400 → pink-600). */
+.PlatformOverview_arrow {
+  width: 20px;
+  height: 20px;
+  background-color: var(--neutral-400);
+  /* icons/arrow-down.svg, embedded: a browser will not load a mask image from a file when the page is opened from disk */
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJBcnJvdyAoanVtcCB0byBzZWN0aW9uKSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMCA0VjE2TTE1IDExTDEwIDE2TDUgMTEiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0FDQUNBQyIvPgo8L2c+Cjwvc3ZnPgo=") center / contain no-repeat;
+  mask: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJBcnJvdyAoanVtcCB0byBzZWN0aW9uKSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMCA0VjE2TTE1IDExTDEwIDE2TDUgMTEiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0FDQUNBQyIvPgo8L2c+Cjwvc3ZnPgo=") center / contain no-repeat;
+  transition: transform 200ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+/* H3/Desktop 24/32, -0.5% */
+.PlatformOverview_capTitle {
+  margin-top: 28px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.12px;
+  color: var(--neutral-950);
+}
+.PlatformOverview_capDesc {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-600);
+}
+
+/* Hover / focus: quadrant fills pink-50 (icon chip turns white so it still reads), arrow pink-600 + 2px down. */
+@media (hover: hover) and (pointer: fine) {
+  .PlatformOverview_quadrant:hover { background: var(--pink-50); }
+  .PlatformOverview_quadrant:hover .PlatformOverview_icon { background: var(--white); }
+  .PlatformOverview_quadrant:hover .PlatformOverview_arrow { background-color: var(--pink-600); transform: translateY(2px); }
+}
+.PlatformOverview_quadrant:focus-visible { background: var(--pink-50); }
+.PlatformOverview_quadrant:focus-visible .PlatformOverview_icon { background: var(--white); }
+.PlatformOverview_quadrant:focus-visible .PlatformOverview_arrow { background-color: var(--pink-600); transform: translateY(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .PlatformOverview_quadrant, .PlatformOverview_icon, .PlatformOverview_arrow { transition: none; }
+}
+
+/* Tablet: header stacks; two columns with 32px padding, 05 spans the last row. */
+@media (max-width: 1023px) {
+  .PlatformOverview_section { padding: 72px 0 80px; }
+  .PlatformOverview_header { flex-direction: column; align-items: stretch; gap: 16px; }
+  .PlatformOverview_title { flex: none; font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .PlatformOverview_line { display: inline; }
+  .PlatformOverview_intro { flex: none; }
+  .PlatformOverview_panel { margin-top: 40px; border-radius: 20px; }
+  .PlatformOverview_panel { grid-template-columns: 1fr 1fr; }
+  .PlatformOverview_cell, .PlatformOverview_cell:nth-child(n + 4) { grid-column: auto; }
+  .PlatformOverview_cell:last-child { grid-column: 1 / -1; }
+  .PlatformOverview_quadrant { padding: 32px; }
+  .PlatformOverview_capTitle { margin-top: 24px; font-size: 20px; line-height: 28px; }
+  .PlatformOverview_capDesc { font-size: 16px; line-height: 26px; }
+}
+
+/* Mobile: one column, 01 → 05, dividers between rows. */
+@media (max-width: 639px) {
+  .PlatformOverview_section { padding: 64px 0; }
+  .PlatformOverview_panel { grid-template-columns: 1fr; }
+  .PlatformOverview_cell:last-child { grid-column: auto; }
+  .PlatformOverview_quadrant { padding: 24px; }
+  .PlatformOverview_capTitle { margin-top: 20px; }
+}

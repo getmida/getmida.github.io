@@ -1,0 +1,113 @@
+/* Figma: About Us v2 S2 Our people (2648:2967). See AboutPeople.tsx.
+   1440 × 760: the figure 600 × 560 at (710, 100); the text centred on the figure's centre (y 410). */
+.AboutPeople_section { padding: 100px 0; background: var(--white); }
+.AboutPeople_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 630px; /* the figure + 30 to the right grid line */
+  align-items: center;
+  grid-column-gap: 48px;
+  column-gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+.AboutPeople_text { position: relative; top: 30px; max-width: 540px; } /* centred on the diagram's centre, 30 below the middle */
+.AboutPeople_title { font-size: 36px; line-height: 44px; font-weight: 500; letter-spacing: -0.54px; color: var(--neutral-950); } /* H2 */
+.AboutPeople_body { max-width: 460px; margin-top: 24px; font-size: 17px; line-height: 28px; color: var(--neutral-800); }
+
+/* ── Venn: 600 × 560, 30 in from the right grid line ── */
+.AboutPeople_venn {
+  position: relative;
+  isolation: isolate;
+  width: 600px;
+  height: 560px;
+  margin-right: 30px;
+}
+.AboutPeople_circle {
+  --push: translate(0, 0);
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  box-sizing: border-box;
+  border: 1px solid rgba(12, 16, 23, 0.1);
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+/* Centres (300, 200), (205, 364.5), (395, 364.5); the centroid (300, 310) is where the pill sits. */
+.AboutPeople_top { top: 30px; left: 130px; background: var(--pink-50); }
+.AboutPeople_left { top: 194.5px; left: 35px; background: var(--navy-50); }
+.AboutPeople_right { top: 194.5px; left: 225px; background: var(--neutral-100); }
+
+.AboutPeople_label {
+  position: absolute;
+  width: 180px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--neutral-950);
+}
+.AboutPeople_labelTop { top: 64px; left: 210px; }
+.AboutPeople_labelLeft { top: 399px; left: 45px; }
+.AboutPeople_labelRight { top: 399px; left: 375px; }
+
+.AboutPeople_pill {
+  position: absolute;
+  top: 282px;
+  left: 232px;
+  width: 136px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(0, 35, 67, 0.12);
+}
+/* Logo/Mida at 0.82 (90.5 × 28), 23 in; the trimmed file's margin is offset as in the header. */
+.AboutPeople_pill img { position: absolute; top: 14px; left: 21.4px; width: 90.2px; max-width: none; height: auto; }
+
+/* Motion: pushed 48px out from the centroid, then together; the pill last. Labels travel with their circles. */
+@media (prefers-reduced-motion: no-preference) {
+  .AboutPeople_circle,
+  .AboutPeople_label { transition: transform 700ms var(--ease-out); }
+  .AboutPeople_pill { transition: opacity 300ms var(--ease-out) 550ms, transform 300ms var(--ease-out) 550ms; }
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_top,
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_labelTop { transform: translate(0, -48px); }
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_left,
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_labelLeft { transform: translate(-41.6px, 23.9px); }
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_right,
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_labelRight { transform: translate(41.6px, 23.9px); }
+  .js .AboutPeople_venn[data-play="0"] .AboutPeople_pill { opacity: 0; transform: scale(0.9); }
+}
+
+/* ── Narrower desktops: the figure scales down ── */
+@media (max-width: 1279px) {
+  .AboutPeople_inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .AboutPeople_venn { zoom: 0.86; margin-right: 0; }
+}
+@media (max-width: 1099px) {
+  .AboutPeople_venn { zoom: 0.76; }
+}
+
+/* ── Below 1024 (not designed): the text, then the figure centred ── */
+@media (max-width: 1023px) {
+  .AboutPeople_section { padding: 72px 0; }
+  .AboutPeople_inner { grid-template-columns: minmax(0, 1fr); row-gap: 40px; max-width: 720px; }
+  .AboutPeople_text { top: 0; }
+  .AboutPeople_venn { justify-self: center; zoom: 0.9; }
+}
+@media (max-width: 699px) {
+  .AboutPeople_venn { zoom: 0.55; }
+}
+/* ── Phone: Figma MA-S2 (390 × 757) ── 72 above and below; h2 28/36 · 24 · Body 16/26 · 32 · the figure at 57%
+   (342 × 319.2), full width. */
+@media (max-width: 599px) {
+  .AboutPeople_section { --gutter: 24px; padding: 72px 0; }
+  .AboutPeople_inner { row-gap: 32px; }
+  .AboutPeople_title { font-size: 28px; line-height: 36px; letter-spacing: -0.34px; }
+  .AboutPeople_body { font-size: 16px; line-height: 26px; }
+  .AboutPeople_venn { zoom: 0.57; }
+}
+@media (max-width: 379px) {
+  .AboutPeople_venn { zoom: 0.52; } /* 312 wide at 360 */
+}

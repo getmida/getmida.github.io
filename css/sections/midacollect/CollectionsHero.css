@@ -1,0 +1,307 @@
+/* Figma: Collections S1 Hero v1 (2546:2335). See CollectionsHero.tsx.
+   Copy block (name + H1 + body + CTAs) starts at y 120, 48px under the header; guides 24px outside it (as on Recovery
+   and MidaOne); the composition starts 24px below the lower guide (y 529 → 553). Product heroes at 840 (owner, 2 Dec 2026; note 2791:3996): see the 1024 rule; below 1024 at least
+   one screen tall. */
+.CollectionsHero_hero {
+  --guide-out: 24px;
+  --hero-cross: var(--neutral-950); /* ink crosshairs on the tint, as on Recovery */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 48px) 0 64px;
+  background: var(--collect-tint);
+}
+
+.CollectionsHero_band {
+  position: relative; /* no z-index: the guides (z -2) stay in the hero's stacking context */
+  display: flex;
+  justify-content: center;
+}
+
+.CollectionsHero_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+
+/* Product name, H3 24 Medium in a 36px slot (Figma 2546:2362). */
+.CollectionsHero_name { font-size: 24px; line-height: 36px; font-weight: 500; letter-spacing: -0.12px; color: var(--neutral-950); }
+
+/* Display/Desktop 64/68, -2.5%, in Figma's 1000 box: "…collections that / help borrowers repay on time." The box is set
+   in em so the line break holds as the size steps down. */
+.CollectionsHero_title {
+  max-width: 15.625em;
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+}
+
+/* Body LG/Desktop 20/30 in an 800 box (three lines). */
+.CollectionsHero_body {
+  max-width: 800px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--neutral-800);
+  text-wrap: pretty;
+}
+
+.CollectionsHero_ctas { display: flex; gap: 12px; }
+
+/* ── Service composition (desktop): 1440 × 480 stage in Figma coordinates, 24px below the lower guide ── */
+.CollectionsHero_wrap {
+  --s: 1;
+  position: relative;
+  flex: none;
+  height: calc(480px * var(--s));
+  margin-top: calc(var(--guide-out) + 24px);
+}
+/* Product heroes at 840 (owner, 2 Dec 2026; build note 2791:3996; replaces the 1040 heroes of note 2781:3604). From 1024
+   (the desktop composition) the band (ground, grid) ends at y 840 and the visual keeps its place, running past it in
+   full over white: the hero box runs on 80px past the visual (room for its shadow) and a white floor (::after, above the
+   ground, grid but under the visual) covers everything from 840 down. The
+   stage is 480 tall but its art ends 440 down, so the wrap gives back 40 (scaled); the Challenge section follows, its content 112
+   under the art (Figma +153). */
+@media (min-width: 1024px) {
+  .CollectionsHero_hero { z-index: 1; height: auto; min-height: 840px; padding-bottom: 80px; margin-bottom: -80px; }
+  .CollectionsHero_hero::after { content: ""; position: absolute; z-index: -1; inset: 840px 0 0; background: var(--white); pointer-events: none; }
+  .CollectionsHero_wrap { margin-bottom: calc(-40px * var(--s)); }
+}
+@media (max-width: 1439px) { .CollectionsHero_wrap { --s: 0.94; } }
+@media (max-width: 1365px) { .CollectionsHero_wrap { --s: 0.88; } }
+@media (max-width: 1279px) { .CollectionsHero_wrap { --s: 0.78; } }
+
+.CollectionsHero_stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1440px;
+  height: 480px;
+  margin-left: -720px;
+  transform: scale(var(--s));
+  transform-origin: 50% 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.CollectionsHero_windowSlot { position: absolute; left: 340px; top: 0; width: 760px; }
+
+/* Shared type and chips (UI/Label 13 and UI/Text 13). */
+.CollectionsHero_muted { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CollectionsHero_chip {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.CollectionsHero_chipSuccess { background: var(--success-tint); color: var(--success); }
+.CollectionsHero_chipPink { background: var(--pink-50); color: var(--pink-700); }
+.CollectionsHero_chipNeutral { background: var(--neutral-100); color: var(--neutral-600); }
+.CollectionsHero_chipCollect { background: var(--collect-tint); color: var(--collect); }
+
+/* ── Window: repayment schedule (Figma 2546:2369), 760 × 440 ── */
+.CollectionsHero_window {
+  --wp: 27px; /* side padding inside the 1px border */
+  padding: 21px var(--wp) 9px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 24px rgba(0, 35, 67, 0.06);
+}
+.CollectionsHero_windowHead { display: flex; align-items: center; gap: 12px; }
+.CollectionsHero_iconCircle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--collect-tint);
+}
+.CollectionsHero_headText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.CollectionsHero_windowTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+
+/* Instalment timeline: four 160-wide columns, 16 apart, 8 in from the sides; the track joins the node centres and the
+   pink-500 progress runs from the first node to today's. */
+.CollectionsHero_timeline {
+  --pad: 8px;
+  --gap: 16px;
+  --col: calc((100% - 2 * var(--pad) - 3 * var(--gap)) / 4);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-column-gap: var(--gap);
+  column-gap: var(--gap);
+  height: 120px;
+  margin-top: 18px;
+  padding: 19px var(--pad) 0;
+  border-top: 1px solid var(--neutral-200);
+  box-sizing: content-box;
+}
+.CollectionsHero_track,
+.CollectionsHero_progress {
+  position: absolute;
+  top: calc(19px + 13px);
+  left: calc(var(--pad) + var(--col) / 2);
+  height: 2px;
+  border-radius: 1px;
+}
+.CollectionsHero_track { right: calc(var(--pad) + var(--col) / 2); background: var(--neutral-200); }
+.CollectionsHero_progress { width: calc(2 * (var(--col) + var(--gap))); background: var(--pink-500); transform-origin: left center; }
+
+.CollectionsHero_instalment { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.CollectionsHero_nodeSlot { display: flex; align-items: center; justify-content: center; height: 28px; margin-bottom: 10px; }
+.CollectionsHero_node { display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.CollectionsHero_instalment[data-state="collected"] .CollectionsHero_node { width: 20px; height: 20px; background: var(--success); }
+.CollectionsHero_instalment[data-state="today"] .CollectionsHero_node {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--pink-500);
+  background: var(--white);
+}
+.CollectionsHero_instalment[data-state="today"] .CollectionsHero_node::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink-500);
+}
+.CollectionsHero_instalment[data-state="upcoming"] .CollectionsHero_node {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--neutral-200);
+  background: var(--white);
+}
+.CollectionsHero_date { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHero_instalment .CollectionsHero_muted { margin-top: 2px; }
+.CollectionsHero_instalment .CollectionsHero_chip { margin-top: 8px; }
+
+/* This instalment's sequence: label, then four 38px rows (when · step · status), ruled in neutral-100. */
+.CollectionsHero_sequence { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--neutral-200); }
+.CollectionsHero_sequenceLabel { margin-bottom: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-600); }
+.CollectionsHero_step {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 38px;
+}
+.CollectionsHero_step + .CollectionsHero_step { border-top: 1px solid var(--neutral-100); }
+.CollectionsHero_when { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CollectionsHero_stepText { overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 18px; color: var(--neutral-950); }
+.CollectionsHero_step[data-now] .CollectionsHero_stepText { font-weight: 500; }
+
+/* ── Floating cards: mandate (100, 236) and reminder (1084, 40), 256 wide, radius 16, a soft drop shadow ── */
+.CollectionsHero_card {
+  position: absolute;
+  width: 256px;
+  padding: 18px 20px 20px;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 8px 16px rgba(0, 35, 67, 0.1);
+}
+.CollectionsHero_mandate { left: 100px; top: 236px; padding-bottom: 12px; }
+.CollectionsHero_reminder { left: 1084px; top: 40px; }
+.CollectionsHero_cardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.CollectionsHero_cardTitle { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHero_mandateRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0 8px;
+  border-top: 1px solid var(--neutral-100);
+}
+.CollectionsHero_cardHead + .CollectionsHero_mandateRow { margin-top: 16px; }
+.CollectionsHero_value { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHero_message {
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--neutral-50);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-800);
+  white-space: normal;
+}
+
+/* ── Load (plan §7.4 Motion; note 2545:2335). The copy doesn't move. The window rises in; the progress line draws to
+   today's node (600ms) and the chips up to today appear as it passes them; this instalment's rows follow 70ms apart;
+   the cards rise in; the In progress chip pulses once. CSS only, so it starts at first paint. Reduced motion: as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .CollectionsHero_windowSlot { animation: CollectionsHero_rise 500ms var(--ease-out) 150ms both; }
+  .CollectionsHero_progress { animation: CollectionsHero_draw 600ms cubic-bezier(0.65, 0, 0.35, 1) 650ms both; }
+  .CollectionsHero_instalment:not([data-state="upcoming"]) .CollectionsHero_chip { animation: CollectionsHero_pop 300ms var(--ease-out) both; }
+  .CollectionsHero_instalment:not([data-state="upcoming"]) .CollectionsHero_chip { animation-delay: calc(650ms + var(--i) * 300ms); }
+  .CollectionsHero_step { animation: CollectionsHero_rise-small 400ms var(--ease-out) both; animation-delay: calc(1300ms + var(--i) * 70ms); }
+  .CollectionsHero_mandate { animation: CollectionsHero_rise 500ms var(--ease-out) 1400ms both; }
+  .CollectionsHero_reminder { animation: CollectionsHero_rise 500ms var(--ease-out) 1480ms both; }
+  .CollectionsHero_pulse { animation: CollectionsHero_pulse 600ms var(--ease-out) 1900ms 1; }
+}
+@keyframes CollectionsHero_rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes CollectionsHero_rise-small {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes CollectionsHero_draw {
+  from { transform: scaleX(0); }
+}
+@keyframes CollectionsHero_pop {
+  from { opacity: 0; transform: scale(0.9); }
+}
+@keyframes CollectionsHero_pulse {
+  40% { transform: scale(1.08); box-shadow: 0 0 0 4px var(--pink-50); }
+}
+
+/* ── Tablet & mobile (not designed; proposal): the window in the flow (up to 760 wide), the two cards side by side under
+   it, 16 below. ── */
+@media (max-width: 1023px) {
+  .CollectionsHero_hero { min-height: 100svh; }
+  .CollectionsHero_title { font-size: clamp(40px, 6vw, 56px); }
+  .CollectionsHero_body { font-size: 18px; line-height: 28px; }
+  .CollectionsHero_wrap { height: auto; margin-top: calc(var(--guide-out) + 16px); padding: 0 var(--gutter); } /* 40px under the CTAs */
+  .CollectionsHero_stage {
+    position: static;
+    width: auto;
+    max-width: 760px;
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+  }
+  .CollectionsHero_windowSlot { position: static; width: auto; }
+  .CollectionsHero_cards { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+  .CollectionsHero_card { position: static; flex: 0 1 256px; }
+  .CollectionsHero_hero { padding-bottom: 48px; }
+}
+
+/* ── Phones: Figma Collections — Mobile 390 (2701:3514), MCo-S1 (390 × 1147) ──
+   4-column grid, guides at y 76 and 719. Intro from y 104 (name 20 in a 36 slot · 20 · H1 Display/Mobile 38/44 · 20 ·
+   Body LG/Mobile 18/28 · 20 · the two buttons full width, 12 apart). The desktop window at 62% from (24, 747), cropped
+   by the right edge; the mandate card at 80% overlapping its lower left from (16, 950). The reminder card is
+   desktop-only. `scale` (not transform) so the rise-in animations still compose. */
+@media (max-width: 599px) {
+  .CollectionsHero_hero { --guide-out: 28px; padding: calc(var(--header-h) + 40px) 0 56px; }
+  .CollectionsHero_band { padding-bottom: 8px; } /* lower guide 36 under the buttons, upper 28 over the name */
+  .CollectionsHero_intro { width: calc(100% - 48px); gap: 20px; }
+  .CollectionsHero_name { font-size: 20px; line-height: 36px; letter-spacing: -0.1px; }
+  .CollectionsHero_title { max-width: none; font-size: 38px; line-height: 44px; letter-spacing: -0.02em; }
+  .CollectionsHero_body { font-size: 18px; line-height: 28px; }
+  .CollectionsHero_ctas { flex-direction: column; align-self: stretch; }
+  .CollectionsHero_ctas > * { width: 100%; }
+
+  .CollectionsHero_wrap { height: 344px; margin-top: calc(var(--guide-out) + 28px); padding: 0; }
+  .CollectionsHero_stage { position: relative; left: 0; max-width: none; height: 100%; }
+  .CollectionsHero_windowSlot { position: absolute; left: 24px; top: 0; width: 760px; scale: 0.62; transform-origin: 0 0; }
+  .CollectionsHero_cards { display: block; margin: 0; }
+  .CollectionsHero_card { position: absolute; width: 256px; scale: 0.8; transform-origin: 0 0; }
+  .CollectionsHero_mandate { left: 16px; top: 203px; }
+  .CollectionsHero_reminder { display: none; }
+}

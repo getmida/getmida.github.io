@@ -1,0 +1,9 @@
+/* The Voice by Mida sections set H2/Mobile 28/36 on phones (as Recovery does), so the shared FAQs follow them. The
+   gutter is left alone: the hero, the call timeline and the player use the global one. */
+@media (max-width: 599px) {
+  .VoiceByMidaPage_main {
+    --h2-mobile-size: 28px;
+    --h2-mobile-lh: 36px;
+    --h2-mobile-ls: -0.336px;
+  }
+}

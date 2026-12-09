@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="17.9432" height="13.4574" viewBox="0 0 17.9432 13.4574" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="contents">
+<path id="background" d="M0 0V13.4574H17.9432V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#1D1D1D"/>
+<mask id="mask0_0_25" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="14">
+<path id="background_2" d="M0 0V13.4574H17.9432V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_25)">
+<path id="top" d="M0 0V6.72872H17.9432V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F50100"/>
+<g id="mark">
+<g id="Combined shape 1566" filter="url(#filter0_d_0_25)">
+<use xlink:href="#stroke0_0_25" fill="#FCFF01"/>
+<use xlink:href="#stroke0_0_25" fill="#FFEA42"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_25" x="4.44922" y="2.25779" width="7.27753" height="7.82074" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_25"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_25" result="shape"/>
+</filter>
+<path id="stroke0_0_25" d="M6.40919 2.25779C8.38956 2.25801 10.5962 3.86349 10.5967 5.84372C10.5967 6.68204 10.3071 7.45968 9.8252 8.0781C10.707 8.51802 11.4538 8.86222 11.4561 8.86326C11.7329 9.04503 11.8103 9.53031 11.6289 9.80759C11.4471 10.0844 11.0748 10.1617 10.7979 9.98044C10.7979 9.98044 10.0892 9.56051 9.65723 9.27732C9.45872 9.14719 9.22779 9.00777 8.9834 8.86326C8.4172 9.2438 7.73915 9.46864 7.00977 9.46872C7.00468 9.4681 4.37588 9.14418 4.45118 7.7949C4.46314 7.80393 5.10683 8.28318 6.96485 8.28318C7.26243 8.28313 7.52421 8.24008 7.75391 8.16697C6.95747 7.7324 6.28005 7.38587 6.25489 7.37302C5.97755 7.19131 5.25575 6.26946 5.43751 5.99216C5.62026 5.71582 6.71913 6.02839 6.9961 6.20994C7.0011 6.2168 7.38452 6.74192 7.92481 7.06345C8.16441 7.20598 8.43596 7.35563 8.71778 7.50681C9.15196 6.96974 9.29102 6.27684 9.29102 5.84372C9.29047 3.54815 6.44145 2.27216 6.40919 2.25779ZM7.62891 4.79197H8.19044L7.77637 5.22751L7.9834 5.83591L7.39063 5.49607L6.82422 5.874L7.00489 5.22751L6.58985 4.81443L7.15235 4.79197L7.39063 4.15329L7.62891 4.79197Z"/>
+</defs>
+</svg>

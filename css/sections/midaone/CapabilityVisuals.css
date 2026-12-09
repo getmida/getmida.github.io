@@ -1,0 +1,350 @@
+/* Product visuals inside the capability stages (CapabilitySection .stageInner). Desktop: positioned in Figma px
+   within the stage. Below 1024: the window and its overlay card stack in the flow (see the end of the file). */
+
+/* ── Shared surfaces ── */
+.CapabilityVisuals_window {
+  position: absolute;
+  width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--window-border, var(--neutral-200)); /* no border on a white stage */
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 20px 48px rgba(1, 28, 57, 0.1);
+  white-space: nowrap;
+}
+.CapabilityVisuals_overlay {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--window-border, var(--neutral-200));
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 12px 32px rgba(1, 28, 57, 0.1);
+  white-space: nowrap;
+}
+
+.CapabilityVisuals_head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.CapabilityVisuals_headText { display: flex; flex-direction: column; gap: 2px; }
+.CapabilityVisuals_headWho { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.CapabilityVisuals_headPhoto { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; }
+.CapabilityVisuals_headTitle { font-size: 16px; line-height: 22px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_headSub { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+
+.CapabilityVisuals_chip { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; font-size: 11px; line-height: 16px; font-weight: 500; }
+.CapabilityVisuals_chipNeutral { border: 1px solid var(--neutral-200); background: var(--neutral-50); color: var(--neutral-600); }
+.CapabilityVisuals_chipPink { background: var(--pink-50); color: var(--pink-700); }
+.CapabilityVisuals_chipGreen { background: var(--success-tint); color: var(--success); }
+
+.CapabilityVisuals_block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--neutral-50);
+}
+.CapabilityVisuals_blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.CapabilityVisuals_blockHeadNote { font-weight: 400; color: var(--neutral-500); }
+.CapabilityVisuals_row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.CapabilityVisuals_rowLabel { font-size: 13px; line-height: 18px; color: var(--neutral-800); }
+.CapabilityVisuals_rowValue { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+
+.CapabilityVisuals_track { position: relative; display: block; height: 6px; overflow: hidden; border-radius: 999px; background: var(--neutral-100); }
+.CapabilityVisuals_trackOnGrey { background: var(--neutral-200); }
+.CapabilityVisuals_fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--pink-500); transform-origin: 0 50%; }
+
+/* ── 01 Application review ── */
+.CapabilityVisuals_reviewWindow { left: 80px; top: 84px; }
+.CapabilityVisuals_ck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--success-tint);
+}
+.CapabilityVisuals_score { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_decision { display: flex; flex-direction: column; gap: 10px; }
+.CapabilityVisuals_decisionHead { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.CapabilityVisuals_decisionLabel { font-weight: 500; color: var(--neutral-600); }
+.CapabilityVisuals_segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 999px;
+  background: var(--neutral-50);
+}
+.CapabilityVisuals_option {
+  flex: 1 1;
+  padding: 8px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.CapabilityVisuals_approve { background: var(--neutral-950); color: var(--white); }
+
+.CapabilityVisuals_criteria { left: 40px; top: 40px; gap: 6px; padding: 8px; }
+.CapabilityVisuals_select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--neutral-50);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-950);
+}
+.CapabilityVisuals_selectLabel { font-size: 11px; line-height: 16px; font-weight: 400; color: var(--neutral-500); }
+
+/* ── 02 Portfolio segments ── */
+.CapabilityVisuals_segmentsWindow { left: 40px; top: 104px; }
+.CapabilityVisuals_table { display: flex; flex-direction: column; padding: 6px 0; border: 1px solid var(--neutral-100); border-radius: 12px; }
+.CapabilityVisuals_tr { display: flex; align-items: center; padding: 10px 16px; font-size: 13px; line-height: 18px; }
+.CapabilityVisuals_th { padding-block: 8px; font-size: 12px; font-weight: 500; color: var(--neutral-500); }
+.CapabilityVisuals_tdName { flex: 0 0 200px; color: var(--neutral-800); }
+.CapabilityVisuals_tdNum { flex: 0 0 90px; text-align: right; color: var(--neutral-600); }
+.CapabilityVisuals_tdStrategy { flex: 1 1; display: flex; margin-left: 24px; }
+.CapabilityVisuals_th .CapabilityVisuals_tdName, .CapabilityVisuals_th .CapabilityVisuals_tdNum { color: inherit; }
+.CapabilityVisuals_hot { background: var(--pink-50); }
+.CapabilityVisuals_hot .CapabilityVisuals_tdName { font-weight: 500; }
+.CapabilityVisuals_teams { gap: 12px; }
+.CapabilityVisuals_team { display: flex; flex-direction: column; gap: 6px; }
+.CapabilityVisuals_teamLine { display: flex; align-items: center; justify-content: space-between; }
+.CapabilityVisuals_teamName { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-800); }
+.CapabilityVisuals_teamSize, .CapabilityVisuals_teamMetric { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--neutral-500); }
+.CapabilityVisuals_teamMetric { color: var(--neutral-600); }
+
+.CapabilityVisuals_rule { left: 85px; top: 60px; }
+.CapabilityVisuals_ruleIf { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_ruleThen { font-size: 13px; line-height: 18px; color: var(--neutral-800); }
+
+/* ── 03 Collection workflow ── */
+.CapabilityVisuals_workflowWindow { left: 80px; top: 108px; gap: 16px; }
+.CapabilityVisuals_instrument {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--neutral-50);
+}
+.CapabilityVisuals_instrumentLeft { display: flex; align-items: center; gap: 12px; }
+.CapabilityVisuals_instrumentText { display: flex; flex-direction: column; gap: 1px; }
+.CapabilityVisuals_instrumentLabel { font-size: 11px; line-height: 16px; color: var(--neutral-500); }
+.CapabilityVisuals_instrumentValue { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_steps { position: relative; display: flex; flex-direction: column; }
+.CapabilityVisuals_connector {
+  position: absolute;
+  left: 13.5px;
+  top: 25.5px;
+  bottom: 25.5px; /* first to last marker: 204px at desktop, stretches when a step wraps */
+  width: 1px;
+  background: var(--neutral-200);
+  transform-origin: 50% 0;
+}
+.CapabilityVisuals_step { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.CapabilityVisuals_marker {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.CapabilityVisuals_markerLast { border-color: var(--pink-300); background: var(--pink-50); color: var(--pink-700); }
+.CapabilityVisuals_stepText { flex: 1 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.CapabilityVisuals_stepTitle { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_stepSub { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.CapabilityVisuals_analytics { gap: 8px; padding: 14px; }
+
+.CapabilityVisuals_localRules { left: 69px; top: 64px; }
+
+/* ── 04 Assigned loans ── */
+.CapabilityVisuals_agentsWindow { left: 40px; top: 102px; gap: 16px; }
+.CapabilityVisuals_stats { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; gap: 8px; }
+.CapabilityVisuals_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--neutral-100);
+  border-radius: 12px;
+  background: var(--neutral-50);
+}
+.CapabilityVisuals_statLabel { font-size: 11px; line-height: 16px; color: var(--neutral-500); }
+.CapabilityVisuals_statValue { font-size: 20px; line-height: 26px; font-weight: 500; color: var(--neutral-950); font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+.CapabilityVisuals_trackThin { height: 5px; }
+.CapabilityVisuals_ar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 13px; line-height: 18px; }
+.CapabilityVisuals_ar.CapabilityVisuals_th { padding-block: 8px; font-size: 11px; line-height: 18px; }
+/* Columns rebalanced for the agent photos (Figma 2162:1077): 56 / 80 / 126 / rest. */
+.CapabilityVisuals_arLoan { flex: 0 0 56px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_arDpd { flex: 0 0 80px; text-align: right; color: var(--neutral-600); }
+.CapabilityVisuals_arAgent { flex: 0 0 126px; display: flex; align-items: center; gap: 8px; color: var(--neutral-600); white-space: nowrap; }
+.CapabilityVisuals_arPhoto { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; }
+.CapabilityVisuals_arAgency {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--neutral-100);
+}
+.CapabilityVisuals_arStatus { flex: 1 1; display: flex; justify-content: flex-end; }
+.CapabilityVisuals_th .CapabilityVisuals_arLoan, .CapabilityVisuals_th .CapabilityVisuals_arDpd, .CapabilityVisuals_th .CapabilityVisuals_arAgent { color: inherit; }
+.CapabilityVisuals_arHot { background: var(--pink-50); }
+.CapabilityVisuals_proof { left: 95px; top: 58px; }
+
+/* ── 05 Skip trace ── */
+.CapabilityVisuals_traceWindow { left: 40px; top: 115px; gap: 16px; }
+.CapabilityVisuals_stale { color: var(--neutral-400); }
+/* Struck through with a drawn line (not text-decoration) so it can animate across. */
+.CapabilityVisuals_strike { background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat; }
+.CapabilityVisuals_traceHead { padding: 8px 16px; }
+.CapabilityVisuals_trace { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+.CapabilityVisuals_traceTop { background: var(--pink-50); }
+.CapabilityVisuals_traceText { display: flex; flex-direction: column; gap: 1px; }
+.CapabilityVisuals_traceValue { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.CapabilityVisuals_nextStep { display: flex; align-items: center; justify-content: space-between; }
+.CapabilityVisuals_assign {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--neutral-950);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--white);
+}
+.CapabilityVisuals_fieldTeam { left: 127px; top: 71px; }
+/* 28px slot; the export includes a 2px white ring outside the photo, so it draws at 32 over -2px margins. */
+.CapabilityVisuals_ftPhoto { flex-shrink: 0; width: 32px; height: 32px; margin: -2px; border-radius: 50%; }
+
+/* ── Motion: plays once when the stage is 40% in view (InViewPlay sets data-play). Reduced motion or no JS:
+   the final state, as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 01: ticks 120ms apart → rule chips turn to Pass → score → Approve fills (~1.6s) */
+  .CapabilityVisuals_ck { transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); transition-delay: calc(var(--i) * 120ms); }
+  .js [data-play="0"] .CapabilityVisuals_ck { opacity: 0; transform: scale(0.5); }
+  .CapabilityVisuals_pass { transition: background-color 240ms ease, color 240ms ease; transition-delay: calc(560ms + var(--i) * 140ms); }
+  .js [data-play="0"] .CapabilityVisuals_pass { background: var(--neutral-100); color: var(--neutral-400); }
+  .CapabilityVisuals_score { transition: opacity 240ms ease 1000ms; }
+  .js [data-play="0"] .CapabilityVisuals_score { opacity: 0; }
+  .CapabilityVisuals_approve { transition: background-color 300ms var(--ease-out) 1300ms, color 300ms var(--ease-out) 1300ms; }
+  .js [data-play="0"] .CapabilityVisuals_approve { background: transparent; color: var(--neutral-600); }
+
+  /* 02: rule card slides in → 31–60 row highlights, its chip pulses once → progress bars fill (600ms) */
+  .CapabilityVisuals_rule { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+  .js [data-play="0"] .CapabilityVisuals_rule { opacity: 0; transform: translateY(-10px); }
+  .CapabilityVisuals_hot { transition: background-color 300ms ease 450ms; }
+  .js [data-play="0"] .CapabilityVisuals_hot { background: transparent; }
+  [data-play="1"] .CapabilityVisuals_pulse { animation: CapabilityVisuals_chipPulse 520ms var(--ease-out) 750ms 1; }
+  .CapabilityVisuals_teams .CapabilityVisuals_fill { transition: transform 600ms var(--ease-out) 900ms; }
+  .js [data-play="0"] .CapabilityVisuals_teams .CapabilityVisuals_fill { transform: scaleX(0); }
+
+  /* 03: steps light up 1 → 5 along the connector (150ms apart) → analytics bar fills */
+  .CapabilityVisuals_connector { transition: transform 750ms linear; }
+  .js [data-play="0"] .CapabilityVisuals_connector { transform: scaleY(0); }
+  .CapabilityVisuals_step { transition: opacity 300ms ease; transition-delay: calc(var(--i) * 150ms); }
+  .js [data-play="0"] .CapabilityVisuals_step { opacity: 0.3; }
+  .CapabilityVisuals_fillLate { transition: transform 600ms var(--ease-out) 900ms; }
+  .js [data-play="0"] .CapabilityVisuals_fillLate { transform: scaleX(0); }
+
+  /* 04: figures count up (CountUp) → the callback row highlights → the payment-proof card drops in */
+  .CapabilityVisuals_fillGoal { transition: transform 600ms var(--ease-out) 300ms; }
+  .js [data-play="0"] .CapabilityVisuals_fillGoal { transform: scaleX(0); }
+  .CapabilityVisuals_arHot { transition: background-color 300ms ease 950ms; }
+  .js [data-play="0"] .CapabilityVisuals_arHot { background: transparent; }
+  .CapabilityVisuals_proof { transition: opacity 360ms var(--ease-out) 1250ms, transform 360ms var(--ease-out) 1250ms; }
+  .js [data-play="0"] .CapabilityVisuals_proof { opacity: 0; transform: translateY(-12px); }
+
+  /* 05: old number strikes through → trace rows appear one by one (150ms) → top match highlights → field-team
+     card drops in */
+  .CapabilityVisuals_strike { transition: background-size 320ms var(--ease-out) 100ms; }
+  .js [data-play="0"] .CapabilityVisuals_strike { background-size: 0% 1px; }
+  .CapabilityVisuals_trace {
+    transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out), background-color 300ms ease;
+    transition-delay: calc(450ms + var(--i) * 150ms), calc(450ms + var(--i) * 150ms), 1050ms;
+  }
+  .js [data-play="0"] .CapabilityVisuals_trace { opacity: 0; transform: translateY(6px); }
+  .js [data-play="0"] .CapabilityVisuals_traceTop { background: transparent; }
+  .CapabilityVisuals_fieldTeam { transition: opacity 360ms var(--ease-out) 1300ms, transform 360ms var(--ease-out) 1300ms; }
+  .js [data-play="0"] .CapabilityVisuals_fieldTeam { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes CapabilityVisuals_chipPulse {
+  40% { transform: scale(1.12); }
+}
+
+/* ── Below 1024: window and overlay stack in the flow, full width up to 500 ── */
+@media (max-width: 1023px) {
+  .CapabilityVisuals_window, .CapabilityVisuals_overlay { position: relative; left: auto; top: auto; }
+  .CapabilityVisuals_window { width: 100%; max-width: 500px; }
+  .CapabilityVisuals_overlay {
+    order: -1;
+    max-width: min(100%, 500px);
+    margin-bottom: 12px;
+    overflow-x: auto; /* the criteria bar scrolls sideways on small screens */
+    scrollbar-width: none;
+  }
+  .CapabilityVisuals_overlay::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 639px) {
+  .CapabilityVisuals_window { gap: 14px; padding: 16px; white-space: normal; }
+  .CapabilityVisuals_head { align-items: flex-start; }
+  .CapabilityVisuals_block { padding: 12px 14px; }
+  .CapabilityVisuals_rowValue { text-align: right; }
+  .CapabilityVisuals_tr { padding-inline: 12px; }
+  .CapabilityVisuals_tdName { flex: 1 1 auto; min-width: 0; }
+  .CapabilityVisuals_tdNum { flex: 0 0 52px; }
+  .CapabilityVisuals_tdStrategy { flex: 0 0 auto; margin-left: 12px; }
+  /* Assigned loans: the collection agent moves under the loan number so the row keeps three columns. */
+  .CapabilityVisuals_ar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px auto;
+    grid-template-areas: "loan dpd status" "agent dpd status";
+    grid-column-gap: 10px;
+    column-gap: 10px;
+    grid-row-gap: 1px;
+    row-gap: 1px;
+    padding-inline: 12px;
+  }
+  .CapabilityVisuals_arLoan { grid-area: loan; }
+  .CapabilityVisuals_arAgent { grid-area: agent; gap: 6px; margin-top: 2px; font-size: 11px; line-height: 15px; }
+  .CapabilityVisuals_arPhoto, .CapabilityVisuals_arAgency { width: 16px; height: 16px; }
+  .CapabilityVisuals_arAgency img { width: 9px; height: 9px; }
+  .CapabilityVisuals_ar.CapabilityVisuals_th .CapabilityVisuals_arAgent { margin-top: 0; }
+  .CapabilityVisuals_headPhoto { width: 36px; height: 36px; }
+  .CapabilityVisuals_headWho { gap: 10px; }
+  .CapabilityVisuals_arDpd { grid-area: dpd; }
+  .CapabilityVisuals_arStatus { grid-area: status; }
+  .CapabilityVisuals_ar.CapabilityVisuals_th .CapabilityVisuals_arAgent { font-size: inherit; line-height: inherit; }
+  .CapabilityVisuals_teamLine { flex-wrap: wrap; gap: 2px 8px; }
+  .CapabilityVisuals_decisionHead { flex-direction: column; gap: 2px; }
+}

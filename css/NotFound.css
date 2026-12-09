@@ -1,0 +1,180 @@
+/* Figma: 404 — Page not found, Desktop 1440 (2736:3253) / Mobile 390 (2736:4053); build note 2736:4279.
+   Desktop at 1440: guides at y 150 and 714 (5px outside the 554-tall window), text column x 100 / 480 wide (y 259–606),
+   window x 780 / 560 wide (y 155–709), footer at y 840.
+   Mobile at 390: guides at y 80 and 1149, text from y 96 (342 wide), the window 32 below (y 471, 662 tall), footer at
+   y 1189. Layers (back → front): column grid, guides + crosshairs (z -2) · content. */
+.NotFound_section {
+  --guide-out: 5px;
+  --hero-cross: var(--neutral-950); /* ink crosshairs, as in the frame */
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding-top: calc(var(--header-h) + 78px + var(--guide-out));
+  padding-bottom: calc(var(--guide-out) + 126px);
+  background: var(--pink-50);
+}
+.NotFound_band { position: relative; } /* no z-index: the marks (z -2) stay in the section's stacking context */
+
+/* ── Content row: text (480) · 200 · window (560), scaling together below 1440 ── */
+.NotFound_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 480fr) minmax(0, 200fr) minmax(0, 560fr);
+  grid-template-areas: "text . window";
+  align-items: center;
+  width: calc(min(100%, var(--page-max)) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.NotFound_text { grid-area: text; display: flex; flex-direction: column; align-items: flex-start; }
+
+/* UI/Label 13 · 16 · H1/Desktop 48/56 −2% (breaks after "find") · 20 · Body LG 20/30 · 40 · the buttons */
+.NotFound_eyebrow { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.NotFound_title {
+  margin-top: 16px;
+  font-size: clamp(40px, 3.34vw, 48px);
+  line-height: 1.1667;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--neutral-950);
+}
+.NotFound_body { margin-top: 20px; font-size: 20px; line-height: 30px; color: var(--neutral-800); text-wrap: pretty; }
+.NotFound_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start; /* each button keeps its own height (48; the outlined one 51), as in Figma */
+  gap: 12px;
+  margin-top: 40px;
+}
+
+/* ── The window: white, radius 20, neutral-200 border, the Contact card's shadow ── */
+.NotFound_window {
+  grid-area: window;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--neutral-200);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 8px 32px rgba(0, 35, 67, 0.1);
+}
+
+/* Address bar: a 40-tall field (search icon, "getmida.com/" + the path) and the 404 chip, padding 14/20 */
+.NotFound_addressBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--neutral-200);
+}
+.NotFound_field {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.NotFound_field svg { flex: none; width: 16px; height: 16px; margin-right: 8px; color: var(--neutral-600); }
+.NotFound_domain { flex: none; color: var(--neutral-600); }
+.NotFound_path { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--neutral-950); }
+.NotFound_chip {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+
+/* Status: H4 18/26 · 4 · Body SM 15/24 neutral-600; padding 20/24/12 */
+.NotFound_status { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px 12px; }
+.NotFound_statusTitle { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--neutral-950); }
+.NotFound_statusLine { font-size: 15px; line-height: 24px; color: var(--neutral-600); }
+
+/* Rows: 64 tall (padding 9/12), neutral-200 dividers between them; the list is inset 12 (8 below) */
+.NotFound_list { padding: 0 12px 8px; }
+.NotFound_item + .NotFound_item { border-top: 1px solid var(--neutral-200); }
+.NotFound_row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  transition: background-color 150ms var(--ease-out);
+}
+.NotFound_rowText { display: flex; flex: 1 1 auto; flex-direction: column; gap: 2px; min-width: 0; }
+.NotFound_name { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.NotFound_line { font-size: 15px; line-height: 24px; color: var(--neutral-600); }
+.NotFound_arrow { flex: none; color: var(--neutral-600); transition: transform 150ms var(--ease-out), color 150ms var(--ease-out); }
+.NotFound_row:focus-visible { outline-offset: 0; background: var(--pink-50); }
+.NotFound_row:focus-visible .NotFound_arrow { transform: translateX(2px); color: var(--pink-700); }
+@media (hover: hover) and (pointer: fine) {
+  .NotFound_row:hover { background: var(--pink-50); }
+  .NotFound_row:hover .NotFound_arrow { transform: translateX(2px); color: var(--pink-700); }
+}
+
+/* ── Motion: the window rises 12px over 300ms (the standard reveal otherwise); its rows then stagger in 40ms ── */
+@media (prefers-reduced-motion: no-preference) {
+  .NotFound_window[data-reveal-item] { transition-duration: 300ms; }
+  .reveal-ready .NotFound_window[data-reveal-item]:not([data-revealed]) { transform: translateY(12px); }
+  .reveal-ready .NotFound_window[data-revealed] .NotFound_item {
+    animation: NotFound_rowIn 300ms var(--ease-out) calc(var(--reveal-i, 0) * 70ms + 120ms + var(--i) * 40ms) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .NotFound_row, .NotFound_arrow { transition: none; }
+}
+@keyframes NotFound_rowIn {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* ── Narrow desktops: a smaller gap so the window's lines stay on one line ── */
+@media (max-width: 1279px) {
+  .NotFound_inner { grid-template-columns: minmax(0, 480fr) minmax(0, 96fr) minmax(0, 560fr); }
+}
+
+/* ── Below 1024 (the phone frame's order): the text, then the window, both up to 560 wide ── */
+@media (max-width: 1023px) {
+  .NotFound_section {
+    --guide-out: 24px;
+    padding-top: calc(var(--header-h) + 24px + var(--guide-out));
+    padding-bottom: calc(var(--guide-out) + 48px);
+  }
+  .NotFound_inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "window";
+    align-items: start;
+    row-gap: 32px;
+  }
+  .NotFound_text, .NotFound_window { max-width: 560px; }
+  .NotFound_title { font-size: 40px; line-height: 48px; }
+  .NotFound_body { font-size: 18px; line-height: 28px; }
+  .NotFound_actions { margin-top: 32px; }
+}
+
+/* ── Phone (390 frame): H1/Mobile 32/40 −1.5%, Body 16/26, stacked full-width buttons; the window radius 16 with
+   14px padding in the address bar, 16 in the status, rows padding 12 inside a 4px inset ── */
+@media (max-width: 599px) {
+  .NotFound_section {
+    --gutter: 24px;
+    --guide-out: 16px;
+    padding-top: calc(var(--header-h) + 16px + var(--guide-out));
+    padding-bottom: calc(var(--guide-out) + 40px);
+  }
+  .NotFound_eyebrow + .NotFound_title { margin-top: 12px; }
+  .NotFound_title { font-size: 32px; line-height: 40px; letter-spacing: -0.015em; }
+  .NotFound_body { margin-top: 16px; font-size: 16px; line-height: 26px; }
+  .NotFound_actions { flex-direction: column; align-self: stretch; margin-top: 28px; }
+  .NotFound_actions > * { width: 100%; }
+  .NotFound_window { border-radius: 16px; }
+  .NotFound_addressBar { padding: 14px; }
+  .NotFound_status { padding: 20px 16px 12px; }
+  .NotFound_list { padding: 0 4px 8px; }
+  .NotFound_row { padding: 12px; }
+}

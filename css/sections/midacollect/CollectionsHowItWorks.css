@@ -1,0 +1,312 @@
+/* Figma: Collections S4 How Collections works with your systems (2562:2357). See CollectionsHowItWorks.tsx.
+   Text column 460 at the left gutter; the stage 740 × 764 40px to its right (x 600), both from y 112; 112 below
+   (988 tall at 1440). */
+.CollectionsHowItWorks_section {
+  padding: 112px 0;
+  background: var(--white);
+}
+.CollectionsHowItWorks_inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Text: H2/Desktop 36/44, Body/Desktop 17/28, then the steps 32 below ── */
+.CollectionsHowItWorks_text {
+  flex: 0 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.CollectionsHowItWorks_title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.CollectionsHowItWorks_body {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.CollectionsHowItWorks_steps { margin-top: 32px; list-style: none; } /* Figma: a 12px spacer between two 20px gaps */
+.CollectionsHowItWorks_step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--neutral-100);
+}
+.CollectionsHowItWorks_num { flex: none; width: 24px; padding-top: 1px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-700); }
+.CollectionsHowItWorks_stepText { display: flex; flex-direction: column; gap: 4px; }
+.CollectionsHowItWorks_stepTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHowItWorks_stepLine { font-size: 15px; line-height: 24px; color: var(--neutral-800); }
+
+/* ── Stage: Collections tint, radius 24; the flow is laid out in Figma px ── */
+.CollectionsHowItWorks_stage {
+  position: relative;
+  flex: 0 0 740px;
+  height: 764px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--collect-tint);
+}
+.CollectionsHowItWorks_flow { position: absolute; inset: 0; white-space: nowrap; }
+.CollectionsHowItWorks_flow > * { position: absolute; }
+
+/* Shared */
+.CollectionsHowItWorks_muted { font-size: 13px; line-height: 18px; color: var(--neutral-600); }
+.CollectionsHowItWorks_value { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHowItWorks_chip {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.CollectionsHowItWorks_chipSuccess { background: var(--success-tint); color: var(--success); }
+.CollectionsHowItWorks_chipNeutral { background: var(--neutral-100); color: var(--neutral-600); }
+.CollectionsHowItWorks_chipPink { background: var(--pink-50); color: var(--pink-700); }
+.CollectionsHowItWorks_swap { display: grid; }
+.CollectionsHowItWorks_swap > * { grid-area: 1 / 1; }
+.CollectionsHowItWorks_before { opacity: 0; } /* the state before the flow plays; only shown while it waits (see Motion) */
+
+.CollectionsHowItWorks_card {
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 12px 16px rgba(10, 66, 77, 0.08);
+}
+
+/* Loan record with the setup link (40, 67), 440 × 100 */
+.CollectionsHowItWorks_record { left: 40px; top: 67px; width: 440px; height: 100px; padding: 15px 19px; }
+.CollectionsHowItWorks_linkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  margin-top: 8px;
+  padding: 0 5px 0 13px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 10px;
+  background: var(--neutral-50);
+}
+.CollectionsHowItWorks_setupLink { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--pink-600); }
+.CollectionsHowItWorks_copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 1px solid var(--neutral-200);
+  border-radius: 8px;
+  background: var(--white);
+}
+.CollectionsHowItWorks_cursor { position: absolute; left: 181px; top: 71px; }
+
+/* Connectors: dashed line, chevron head at its end */
+.CollectionsHowItWorks_conn { display: block; }
+.CollectionsHowItWorks_line, .CollectionsHowItWorks_head { position: absolute; display: block; overflow: visible; }
+.CollectionsHowItWorks_line { left: 0; top: 0; }
+.CollectionsHowItWorks_down .CollectionsHowItWorks_head { left: -6px; bottom: 0; }
+.CollectionsHowItWorks_across .CollectionsHowItWorks_head { right: 0; top: -6px; }
+.CollectionsHowItWorks_conn1 { left: 149px; top: 176px; width: 2px; height: 44px; }
+.CollectionsHowItWorks_conn2 { left: 295px; top: 378px; width: 32px; height: 2px; }
+.CollectionsHowItWorks_conn2Phone { display: none !important; }
+.CollectionsHowItWorks_conn3 { left: 517px; top: 536px; width: 2px; height: 40px; }
+
+/* The borrower's phone (40, 229), 250 × 460, radius 32 */
+.CollectionsHowItWorks_phone {
+  left: 40px;
+  top: 229px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--neutral-200);
+  border-radius: 32px;
+  background: var(--white);
+  box-shadow: 0 12px 32px rgba(10, 66, 77, 0.08);
+}
+.CollectionsHowItWorks_phoneTop { position: relative; flex: none; width: 100%; height: 60px; border-bottom: 1px solid var(--neutral-100); }
+/* Logo/Mida at 64px: the shared PNG cropped as in Logo.tsx */
+/* The trimmed logo (Figma 2562:2406): 66.6 wide with its margin, shifted 1.2px up and left so the wordmark sits where
+   the old 64px crop put it. */
+.CollectionsHowItWorks_logo { position: absolute; left: 90.8px; top: 21.8px; width: 66.6px; height: auto; max-width: none; }
+.CollectionsHowItWorks_close { position: absolute; right: 17px; top: 21px; }
+.CollectionsHowItWorks_success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-top: 51px;
+  border-radius: 50%;
+  background: var(--success-tint);
+}
+.CollectionsHowItWorks_phoneTitle {
+  width: 202px;
+  margin-top: 20px;
+  text-align: center;
+  white-space: normal;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.12px;
+  color: var(--neutral-950);
+}
+.CollectionsHowItWorks_summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 210px;
+  margin-top: 22px;
+  padding: 14px 0;
+  border-radius: 12px;
+  background: var(--neutral-50);
+}
+.CollectionsHowItWorks_redirect { position: absolute; left: 0; right: 0; bottom: 21px; text-align: center; }
+
+/* The approved mandate (336, 229), 364 × 300 */
+.CollectionsHowItWorks_mandate { left: 336px; top: 229px; width: 364px; height: 300px; padding: 17px 19px; }
+.CollectionsHowItWorks_cardTitle { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHowItWorks_fields {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  grid-row-gap: 14px;
+  row-gap: 14px;
+  margin-top: 14px;
+  padding: 13px 15px 15px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 12px;
+}
+.CollectionsHowItWorks_field { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.CollectionsHowItWorks_field .CollectionsHowItWorks_swap { margin-top: -2px; }
+
+/* The loan schedule (336, 585), 364 × 112 */
+.CollectionsHowItWorks_schedule { left: 336px; top: 585px; width: 364px; height: 112px; padding: 13px 19px 9px; }
+.CollectionsHowItWorks_scheduleTitle { margin-bottom: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-950); }
+.CollectionsHowItWorks_row {
+  display: grid;
+  grid-template-columns: 32px 116px minmax(0, 1fr) auto;
+  align-items: start;
+  height: 32px;
+  padding-top: 9px;
+  border-top: 1px solid var(--neutral-100);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--neutral-800);
+}
+.CollectionsHowItWorks_row > :last-child { justify-self: end; margin-top: -2px; }
+.CollectionsHowItWorks_row .CollectionsHowItWorks_swap > * { justify-self: end; }
+
+/* ── Motion: plays once when 35% of the stage is in view (InViewPlay sets data-play), ~2.5s in order. Reduced motion or
+   no JS: the final state (Approved, Collected), as drawn. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .CollectionsHowItWorks_cursor { transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  .js [data-play="0"] .CollectionsHowItWorks_cursor { opacity: 0; transform: translate(14px, 18px); }
+  [data-play="1"] .CollectionsHowItWorks_cursor { animation: CollectionsHowItWorks_tap 260ms var(--ease-out) 330ms 1; }
+  [data-play="1"] .CollectionsHowItWorks_linkRow { animation: CollectionsHowItWorks_flash 600ms var(--ease-out) 380ms 1; }
+
+  .CollectionsHowItWorks_line { transition: -webkit-clip-path 250ms linear; transition: clip-path 250ms linear; transition: clip-path 250ms linear, -webkit-clip-path 250ms linear; }
+  .CollectionsHowItWorks_head { transition: opacity 150ms var(--ease-out); }
+  .js [data-play="0"] .CollectionsHowItWorks_down .CollectionsHowItWorks_line { -webkit-clip-path: inset(0 0 100% 0); clip-path: inset(0 0 100% 0); }
+  .js [data-play="0"] .CollectionsHowItWorks_across .CollectionsHowItWorks_line { -webkit-clip-path: inset(0 100% 0 0); clip-path: inset(0 100% 0 0); }
+  .js [data-play="0"] .CollectionsHowItWorks_head { opacity: 0; }
+  .CollectionsHowItWorks_conn1 .CollectionsHowItWorks_line { transition-delay: 550ms; }
+  .CollectionsHowItWorks_conn1 .CollectionsHowItWorks_head { transition-delay: 790ms; }
+  .CollectionsHowItWorks_conn2 .CollectionsHowItWorks_line, .CollectionsHowItWorks_conn2Phone .CollectionsHowItWorks_line { transition-delay: 1150ms; transition-duration: 200ms; }
+  .CollectionsHowItWorks_conn2 .CollectionsHowItWorks_head, .CollectionsHowItWorks_conn2Phone .CollectionsHowItWorks_head { transition-delay: 1340ms; }
+  .CollectionsHowItWorks_conn3 .CollectionsHowItWorks_line { transition-delay: 1800ms; transition-duration: 200ms; }
+  .CollectionsHowItWorks_conn3 .CollectionsHowItWorks_head { transition-delay: 1990ms; }
+
+  .CollectionsHowItWorks_success,
+  .CollectionsHowItWorks_phoneTitle,
+  .CollectionsHowItWorks_summary,
+  .CollectionsHowItWorks_redirect { transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  .CollectionsHowItWorks_success { transition-delay: 820ms; }
+  .CollectionsHowItWorks_phoneTitle { transition-delay: 950ms; }
+  .CollectionsHowItWorks_summary { transition-delay: 1010ms; }
+  .CollectionsHowItWorks_redirect { transition-delay: 1070ms; }
+  .js [data-play="0"] .CollectionsHowItWorks_success { opacity: 0; transform: scale(0.6); }
+  .js [data-play="0"] .CollectionsHowItWorks_phoneTitle,
+  .js [data-play="0"] .CollectionsHowItWorks_summary,
+  .js [data-play="0"] .CollectionsHowItWorks_redirect { opacity: 0; transform: translateY(6px); }
+
+  .CollectionsHowItWorks_mandate,
+  .CollectionsHowItWorks_schedule { transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out); }
+  .CollectionsHowItWorks_mandate { transition-delay: 1350ms; }
+  .CollectionsHowItWorks_schedule { transition-delay: 2000ms; }
+  .js [data-play="0"] .CollectionsHowItWorks_mandate,
+  .js [data-play="0"] .CollectionsHowItWorks_schedule { opacity: 0; transform: translateY(12px); }
+
+  .CollectionsHowItWorks_before,
+  .CollectionsHowItWorks_after { transition: opacity 200ms var(--ease-out); }
+  .CollectionsHowItWorks_mandate .CollectionsHowItWorks_before, .CollectionsHowItWorks_mandate .CollectionsHowItWorks_after { transition-delay: 1700ms; }
+  .CollectionsHowItWorks_schedule .CollectionsHowItWorks_before, .CollectionsHowItWorks_schedule .CollectionsHowItWorks_after { transition-delay: 2350ms; }
+  .js [data-play="0"] .CollectionsHowItWorks_before { opacity: 1; }
+  .js [data-play="0"] .CollectionsHowItWorks_after { opacity: 0; }
+}
+@keyframes CollectionsHowItWorks_tap {
+  50% { transform: scale(0.86); }
+}
+@keyframes CollectionsHowItWorks_flash {
+  35% { border-color: var(--pink-300); background: var(--pink-50); }
+}
+
+/* ── Narrower desktops: the stage keeps its Figma proportions and scales down (zoom shrinks its layout box too) ── */
+@media (max-width: 1439px) { .CollectionsHowItWorks_stage { zoom: 0.9; } }
+@media (max-width: 1199px) {
+  .CollectionsHowItWorks_stage { zoom: 0.72; }
+  .CollectionsHowItWorks_title { font-size: 32px; line-height: 40px; letter-spacing: -0.48px; }
+}
+
+/* ── Tablet (not designed; proposal): text above, the stage below it ── */
+@media (max-width: 1023px) {
+  .CollectionsHowItWorks_section { padding: 72px 0; }
+  .CollectionsHowItWorks_inner { flex-direction: column; align-items: center; gap: 40px; }
+  .CollectionsHowItWorks_text { flex: none; width: min(680px, 100%); gap: 16px; }
+  .CollectionsHowItWorks_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .CollectionsHowItWorks_body { font-size: 16px; line-height: 26px; }
+  .CollectionsHowItWorks_stage { flex: none; width: 740px; zoom: 1; }
+}
+@media (max-width: 799px) { .CollectionsHowItWorks_stage { zoom: 0.88; } }
+@media (max-width: 699px) { .CollectionsHowItWorks_stage { zoom: 0.76; } }
+
+/* ── Phones: Figma Collections — Mobile 390 (2701:3514), MCo-S4 (390 × 1931) ──
+   72 above and below, 24px column: H2/Mobile 28/36 · 20 · body 16/26 · 52 · the four steps (as desktop) · 32 · the
+   342-wide tint stage (radius 24, 24 top and bottom). The flow runs top to bottom with each card at its desktop size,
+   zoomed: the loan record 70%, the phone 72%, the mandate and the schedule 80%; the dashed connectors at 65% (26 tall),
+   8 below one card and 10 above the next. */
+@media (max-width: 599px) {
+  .CollectionsHowItWorks_inner { padding: 0 24px; gap: 32px; }
+  .CollectionsHowItWorks_text { width: 100%; gap: 20px; }
+  .CollectionsHowItWorks_title { font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .CollectionsHowItWorks_stage { width: 100%; height: auto; zoom: 1; border-radius: 24px; }
+  .CollectionsHowItWorks_flow {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+  }
+  .CollectionsHowItWorks_flow > * { position: relative; left: auto; top: auto; flex: none; }
+  .CollectionsHowItWorks_record { zoom: 0.7; }
+  .CollectionsHowItWorks_phone { zoom: 0.72; }
+  .CollectionsHowItWorks_mandate,
+  .CollectionsHowItWorks_schedule { zoom: 0.8; }
+  .CollectionsHowItWorks_cursor { display: none; }
+  .CollectionsHowItWorks_flow .CollectionsHowItWorks_conn { zoom: 0.65; height: 40px; margin: calc(8px / 0.65) 0 calc(10px / 0.65); }
+  .CollectionsHowItWorks_conn2 { display: none; }
+  .CollectionsHowItWorks_conn2Phone { display: block !important; width: 2px; }
+}

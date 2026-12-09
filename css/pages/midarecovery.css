@@ -1,0 +1,11 @@
+/* Recovery's phone layouts use Figma's 24px column and H2/Mobile 28/36 (Recovery — Mobile 390, 2268:2072)
+   where the rest of the site uses the 20px gutter and 30/38. Set once here so shared sections (FAQs, final CTA) and
+   the hero's grid lines follow them; the header and footer sit outside <main> and keep the global gutter. */
+@media (max-width: 599px) {
+  .MidarecoveryPage_main {
+    --gutter: 24px;
+    --h2-mobile-size: 28px;
+    --h2-mobile-lh: 36px;
+    --h2-mobile-ls: -0.336px;
+  }
+}

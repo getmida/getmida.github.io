@@ -1,0 +1,449 @@
+/* Figma: Voice by Mida S1 Hero, dark on Voice blue (2489:2152). See VoiceHero.tsx and VoiceCall.tsx.
+   Copy block (logo + H1 + body + CTAs) starts at y 120, 48px under the header; guides 24px outside it; the call window
+   starts 24px below the lower guide (y 576 → 600).
+   Product heroes at 840 (owner, 2 Dec 2026; note 2791:3996): the navy band ends at 840 and the window shows in full
+   over the white below (see the 1024 rule); the two queued-call strips ("Up next") are gone on desktop and tablet. Phones keep their one
+   "Up next" card (the phone frame is unchanged). Below 1024 at least one screen tall. */
+.VoiceHero_hero {
+  /* PROPOSED colours (build note 2395:2207; not design-system variables yet) */
+  --voice-navy: #0a1e4a; /* ground: Voice blue's hue taken dark */
+  --voice-panel: #102b60; /* call window */
+  --voice-blue: #1353ca; /* the logo's blue: the glow */
+  --voice-body: #c9d5f0; /* body text, 11:1 on the ground */
+  --voice-muted: #a7b7dd; /* muted labels, 6.8:1 on the panel */
+  --cyan-500: #13b9dd; /* brand/cyan-500: outcome chips and the agent's label */
+  --line: rgba(255, 255, 255, 0.12);
+
+  --guide-out: 24px;
+  --hero-cross: var(--pink-300);
+  --hero-line: rgba(255, 255, 255, 0.07);
+  --hero-guide: rgba(255, 255, 255, 0.07);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--header-h) + 48px) 0 72px;
+  background: var(--voice-navy);
+  color: var(--white);
+}
+
+.VoiceHero_band {
+  position: relative; /* no z-index: the guides (z -2) stay in the hero's stacking context */
+  display: flex;
+  justify-content: center;
+}
+
+.VoiceHero_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+
+/* Logo/Voice by Mida (reversed): 56px tall (the kit's minimum is 48). */
+.VoiceHero_logo { display: block; width: 100.8px; height: 56px; }
+
+/* Display/Desktop: 64/68, -2.5%. Line 1 "Intelligent loan recovery,", line 2 "powered by Voice AI. [waveform]". */
+.VoiceHero_title {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+/* Line 1 "Intelligent loan recovery,", line 2 "powered by Voice AI." with the waveform at its end (8 Dec 2026). */
+.VoiceHero_line1 { display: block; }
+.VoiceHero_line2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125em; /* 20px at 64 */
+  white-space: nowrap;
+}
+/* 152.5 × 68 at 64px, so it scales with the type */
+.VoiceHero_headWave { flex: none; width: 2.383em; height: 1.0625em; }
+.VoiceHero_headWave rect { fill: var(--pink-500); }
+
+/* Body LG/Desktop 20/30 in a 920 box (five lines since the 8 Dec copy, so the guide and window sit 30 lower), #C9D5F0. */
+.VoiceHero_body {
+  max-width: 920px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--voice-body);
+  text-wrap: pretty;
+}
+
+.VoiceHero_ctas { display: flex; gap: 12px; }
+
+/* ── Composition: the call window (1000 wide), 24px under the lower guide ── */
+.VoiceHero_callWrap {
+  position: relative;
+  flex: none;
+  width: min(1000px, 100% - 2 * var(--gutter));
+  margin: calc(var(--guide-out) + 24px) auto 0;
+}
+/* Product heroes at 840 (owner, 2 Dec 2026; build note 2791:3996; replaces the 1040 heroes of note 2781:3604). From 1024
+   (the desktop composition) the band (ground, grid and the glow) ends at y 840 and the visual keeps its place, running past it in
+   full over white: the hero box runs on 80px past the visual (room for its shadow) and a white floor (::after, above the
+   ground, grid, glow but under the visual) covers everything from 840 down. The
+   Benefits section follows, its content 112 under the window (Figma +225, frame 2790:4606). */
+@media (min-width: 1024px) {
+  .VoiceHero_hero { z-index: 1; height: auto; min-height: 840px; padding-bottom: 80px; margin-bottom: -80px; }
+  .VoiceHero_hero::after { content: ""; position: absolute; z-index: -1; inset: 840px 0 0; background: var(--white); pointer-events: none; }
+}
+
+/* Glow: a Voice blue radial (62% → 0) centred on the window, blurred 30. Above the grid, behind everything else. */
+.VoiceHero_glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 760px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(19, 83, 202, 0.62) 0%,
+    rgba(19, 83, 202, 0.2) 50%,
+    rgba(19, 83, 202, 0) 100%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.VoiceHero_composition { position: relative; }
+
+.VoiceHero_peek1,
+.VoiceHero_peek2 {
+  position: absolute;
+  height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 13, 31, 0.45);
+}
+.VoiceHero_peek1 { left: 40px; right: 40px; top: -30px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.VoiceHero_peek2 { left: 80px; right: 80px; top: -46px; background: rgba(255, 255, 255, 0.04); }
+.VoiceHero_peek1,
+.VoiceHero_peek2 { display: none; } /* removed 2 Dec 2026 (owner); the phone shows peek1 again below */
+
+.VoiceHero_upNext {
+  position: absolute;
+  left: 23px;
+  top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.VoiceHero_queuedDot { flex: none; width: 8px; height: 8px; border: 1.5px solid var(--voice-muted); border-radius: 50%; }
+.VoiceHero_upNextLabel { font-weight: 500; color: var(--white); }
+.VoiceHero_upNextLoan { color: var(--voice-muted); overflow: hidden; text-overflow: ellipsis; }
+
+/* Call window: Voice panel #102B60, 1px white 12%, radius 24, deep navy shadow. */
+.VoiceHero_window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--voice-panel);
+  box-shadow: 0 24px 48px rgba(0, 13, 31, 0.45);
+  overflow: hidden;
+  text-align: left;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.VoiceHero_muted13 { font-size: 13px; line-height: 18px; color: var(--voice-muted); }
+.VoiceHero_muted13m { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--voice-muted); }
+
+/* Topbar */
+.VoiceHero_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.VoiceHero_identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.VoiceHero_iconCircle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(19, 185, 221, 0.16);
+}
+.VoiceHero_iconCircle img { display: block; }
+.VoiceHero_name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.VoiceHero_product { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--white); white-space: nowrap; }
+.VoiceHero_topRight { display: flex; align-items: center; gap: 12px; flex: none; }
+.VoiceHero_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.VoiceHero_liveDot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pink-500); }
+.VoiceHero_statusEnded .VoiceHero_liveDot { background: var(--voice-muted); }
+.VoiceHero_statusLabel { font-weight: 500; color: var(--white); }
+.VoiceHero_timer { color: var(--voice-muted); }
+
+/* Body: live transcript + the "On this call" rail (300) */
+.VoiceHero_callBody { display: flex; }
+.VoiceHero_transcript {
+  flex: 1 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 40px 32px;
+}
+.VoiceHero_borrower { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.VoiceHero_borrowerName { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--white); }
+
+/* Waveform: 84 bars across 600px; spoken bars pink-500 (white-ish when the borrower speaks), the rest white 22%. */
+.VoiceHero_wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  height: 72px;
+}
+.VoiceHero_wave > span {
+  flex: none;
+  width: 3px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 160ms ease;
+}
+.VoiceHero_wave > .VoiceHero_on { background: var(--pink-500); }
+.VoiceHero_waveBorrower > .VoiceHero_on { background: var(--voice-body); }
+
+/* Captions: two earlier lines (the older one dimmer), then the current line, H3 24/32 */
+.VoiceHero_captions { display: flex; flex-direction: column; gap: 10px; }
+.VoiceHero_earlier { display: flex; align-items: baseline; gap: 12px; min-width: 0; color: var(--voice-muted); }
+.VoiceHero_older { color: rgba(255, 255, 255, 0.4); }
+.VoiceHero_earlierWho { flex: none; width: 104px; font-size: 13px; line-height: 18px; font-weight: 500; }
+.VoiceHero_earlierText {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.VoiceHero_current { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+.VoiceHero_currentWho { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--voice-muted); }
+.VoiceHero_agentWho { color: var(--cyan-500); }
+.VoiceHero_currentText {
+  max-width: 590px;
+  min-height: 96px; /* three lines, so the window keeps its height as lines change */
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.12px;
+  color: var(--white);
+}
+.VoiceHero_ahead { color: rgba(255, 255, 255, 0.38); }
+
+/* Rail */
+.VoiceHero_rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 300px;
+  padding: 28px;
+  border-left: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.VoiceHero_steps { display: flex; flex-direction: column; gap: 14px; }
+.VoiceHero_step { display: flex; align-items: center; gap: 12px; }
+.VoiceHero_marker {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.VoiceHero_step[data-state="done"] .VoiceHero_marker { border-color: var(--white); background: var(--white); }
+.VoiceHero_step[data-state="now"] .VoiceHero_marker { border-color: var(--white); }
+.VoiceHero_step[data-state="now"] .VoiceHero_marker::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.VoiceHero_stepName { font-size: 14px; line-height: 20px; color: var(--voice-muted); white-space: nowrap; }
+.VoiceHero_step[data-state="done"] .VoiceHero_stepName,
+.VoiceHero_step[data-state="now"] .VoiceHero_stepName { font-size: 15px; font-weight: 500; color: var(--white); }
+.VoiceHero_nowTag { margin-left: -4px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-300); }
+.VoiceHero_divider { height: 1px; background: rgba(255, 255, 255, 0.08); }
+.VoiceHero_outcome { display: flex; flex-direction: column; gap: 10px; }
+.VoiceHero_slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 116px;
+  padding: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.VoiceHero_slotDone { border-style: solid; border-color: rgba(19, 185, 221, 0.4); }
+.VoiceHero_chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.VoiceHero_chip,
+.VoiceHero_chipDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 185, 221, 0.16);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--cyan-500);
+  white-space: nowrap;
+}
+.VoiceHero_chipDone { align-self: flex-start; padding-left: 8px; }
+
+/* ── Motion. Reduced motion: none of this runs (and VoiceCall shows the still frame). ── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Headline waveform: the bars rise from the centre line on load (40ms stagger, 600ms), then keep moving like speech
+     (owner, 27 Nov 2026), each bar at its own speed. The speech motion starts as each bar's rise ends. */
+  .VoiceHero_headWave rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      VoiceHero_barRise 600ms var(--ease-out) calc(200ms + var(--i) * 40ms) both,
+      VoiceHero_headTalk var(--dur) cubic-bezier(0.45, 0, 0.55, 1) calc(800ms + var(--i) * 40ms) infinite;
+  }
+  /* The spoken bars move while someone is speaking. */
+  .VoiceHero_wave[data-speaking] > .VoiceHero_on {
+    animation: VoiceHero_talk 560ms cubic-bezier(0.45, 0, 0.55, 1) var(--d) infinite alternate;
+  }
+  .VoiceHero_statusLive .VoiceHero_liveDot { animation: VoiceHero_livePulse 1.6s ease-out infinite; }
+  .VoiceHero_currentIn { animation: VoiceHero_captionIn 260ms var(--ease-out) both; }
+  .VoiceHero_chipDone { animation: VoiceHero_chipIn 200ms var(--ease-out) both; }
+  .VoiceHero_window { transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  .VoiceHero_leaving { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  /* the "Up next" card (920 wide, 30px up) comes forward as the next call */
+  .VoiceHero_entering { animation: VoiceHero_nextCall 600ms var(--ease-out) both; }
+}
+@keyframes VoiceHero_barRise {
+  from { transform: scaleY(0.1); opacity: 0.4; }
+}
+@keyframes VoiceHero_headTalk {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(var(--k)); }
+}
+@keyframes VoiceHero_talk {
+  to { transform: scaleY(var(--k)); }
+}
+@keyframes VoiceHero_livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(237, 15, 132, 0.55); }
+  100% { box-shadow: 0 0 0 7px rgba(237, 15, 132, 0); }
+}
+@keyframes VoiceHero_captionIn {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes VoiceHero_chipIn {
+  from { opacity: 0; transform: scale(0.9); }
+}
+@keyframes VoiceHero_nextCall {
+  from { opacity: 0.4; transform: translateY(-30px) scale(0.92); }
+}
+
+/* ── Below 1024: plain-text headline (no waveform), the rail under the transcript ── */
+@media (max-width: 1023px) {
+  .VoiceHero_title { font-size: clamp(40px, 6vw, 56px); text-wrap: balance; }
+  .VoiceHero_line1 { display: inline; }
+  .VoiceHero_line2 { display: inline; white-space: normal; }
+  .VoiceHero_headWave { display: none; }
+  .VoiceHero_body { font-size: 18px; line-height: 28px; }
+  .VoiceHero_hero { min-height: 100svh; padding-bottom: 64px; }
+  .VoiceHero_callWrap { margin-top: calc(var(--guide-out) + 40px); }
+}
+@media (max-width: 1023px) {
+  .VoiceHero_callBody { flex-direction: column; }
+  .VoiceHero_rail { width: auto; border-left: 0; border-top: 1px solid var(--line); }
+  .VoiceHero_slot { min-height: 0; }
+}
+
+/* ── Phone: Figma Voice by Mida — Mobile 390 (2705:3558), MV-S1 (390 × 1683) ──
+   24px gutters and the 4-column grid (white 5%), guides at y 76 and 737 with pink-300 crosshairs. Intro (y 104,
+   342 wide, gap 20): the reversed logo at 44.8, a plain H1 Display/Mobile 38/44 −2% (the inline waveform is
+   desktop-only), Body LG 18/28, full-width CTAs 12 apart. The call window (342 wide, radius 24) starts 48 under the
+   lower guide (y 785) with one "Up next" card peeking 30 above it (inset 16, 108 tall, radius 18); the topbar keeps
+   one row (name and its two-line caption, the status on the right); the transcript (padding 22/20, gap 20) has the
+   waveform at half size (300 × 36, all 84 bars), earlier lines as two 144 columns that wrap, and the current line at
+   20/32; then the "On this call" rail (padding 20). The glow (792 × 418) is centred 121 into the window. The hero
+   ends 56 under the window (no Pause button since 29 Nov; the frame keeps the 56). */
+@media (max-width: 599px) {
+  .VoiceHero_hero { --gutter: 24px; --guide-out: 28px; padding: calc(var(--header-h) + 40px) 0 56px; }
+  .VoiceHero_band { padding-bottom: 8px; } /* the lower guide 36 under the CTAs (y 737), the upper 28 over the logo (y 76) */
+  .VoiceHero_intro { width: calc(100% - 48px); gap: 20px; }
+  .VoiceHero_logo { width: 80.7px; height: 44.8px; }
+  .VoiceHero_title { font-size: 38px; line-height: 44px; letter-spacing: -0.02em; text-wrap: wrap; }
+  .VoiceHero_body { font-size: 18px; line-height: 28px; text-wrap: wrap; }
+  .VoiceHero_ctas { flex-direction: column; align-self: stretch; }
+  .VoiceHero_ctas > * { width: 100%; }
+
+  .VoiceHero_callWrap { width: calc(100% - 48px); margin-top: calc(var(--guide-out) + 48px); }
+  .VoiceHero_glow { top: 121px; width: 792px; height: 418px; filter: blur(33px); }
+  .VoiceHero_peek1 { display: block; left: 16px; right: 16px; top: -30px; height: 108px; border-radius: 18px; box-shadow: 0 7px 22px rgba(0, 13, 31, 0.45); }
+  .VoiceHero_peek2 { display: none; }
+  .VoiceHero_upNext { left: 21px; top: 5px; right: 12px; gap: 9px; font-size: 11.7px; line-height: 16.2px; }
+  .VoiceHero_queuedDot { width: 7.2px; height: 7.2px; border-width: 1.35px; }
+  .VoiceHero_upNextLoan { min-width: 0; }
+  .VoiceHero_window { border-radius: 24px; }
+  .VoiceHero_topbar { gap: 8px; padding: 14px 16px; }
+  .VoiceHero_identity { flex: 1 1 auto; }
+  .VoiceHero_name .VoiceHero_muted13 { max-width: 132px; } /* Figma's 127 box; Geist on the web sets a little wider */
+  .VoiceHero_transcript { gap: 20px; padding: 22px 20px; }
+  .VoiceHero_borrower { white-space: nowrap; }
+  .VoiceHero_borrower .VoiceHero_muted13 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* The desktop waveform (600 × 72) at half size: 300 × 36, bars 1.5 wide */
+  .VoiceHero_wave { width: 200%; max-width: 600px; transform: scale(0.5); transform-origin: 0 0; margin: 0 -100% -36px 0; }
+  .VoiceHero_earlier { gap: 12px; }
+  .VoiceHero_earlierWho { flex: 1 1; width: auto; }
+  .VoiceHero_earlierText {
+    flex: 1 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+  .VoiceHero_currentText { min-height: 160px; font-size: 20px; line-height: 32px; letter-spacing: -0.1px; } /* five lines */
+  .VoiceHero_rail { padding: 20px; }
+}
+/* While the call plays on phones, the captions keep the still frame's height (282) so the window, and the page under
+   the hero, never move; newer lines push the oldest up and out of view, like live captions. */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .VoiceHero_captions { height: 282px; overflow: hidden; justify-content: flex-end; }
+  /* "Call ended 01:15" is wider than "On call 00:13" and would squeeze the name into three lines: the ended chip
+     drops its timer on phones. */
+  .VoiceHero_statusEnded .VoiceHero_timer { display: none; }
+}

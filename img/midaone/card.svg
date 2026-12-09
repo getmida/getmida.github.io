@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Card icon" clip-path="url(#clip0_0_8)">
+<path id="Vector" d="M29 0.75H5C2.65279 0.75 0.75 2.65279 0.75 5V19C0.75 21.3472 2.65279 23.25 5 23.25H29C31.3472 23.25 33.25 21.3472 33.25 19V5C33.25 2.65279 31.3472 0.75 29 0.75Z" fill="white" stroke-width="1.5" stroke="#E1E6ED"/>
+<path id="Vector_2" d="M10.8 6H6.2C5.53726 6 5 6.53726 5 7.2V9.8C5 10.4627 5.53726 11 6.2 11H10.8C11.4627 11 12 10.4627 12 9.8V7.2C12 6.53726 11.4627 6 10.8 6Z" fill="#F791C6"/>
+<path id="Vector_3" d="M20 15H6C5.44772 15 5 15.4477 5 16C5 16.5523 5.44772 17 6 17H20C20.5523 17 21 16.5523 21 16C21 15.4477 20.5523 15 20 15Z" fill="#C8C8C8"/>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="34" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

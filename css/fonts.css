@@ -1,0 +1,17 @@
+/* Geist Sans (variable, 100–900), self-hosted. Geist is a stand-in for Aeonik (see css/globals.css).
+   The fallback face is Arial with metric overrides, so the page barely shifts when Geist swaps in. */
+@font-face {
+  font-family: GeistSans;
+  src: url(../fonts/Geist-Variable.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "GeistSans Fallback";
+  src: local("Arial");
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0.00%;
+  size-adjust: 106.28%;
+}
+.geist-sans { --font-geist-sans: "GeistSans", "GeistSans Fallback"; }

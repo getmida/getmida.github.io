@@ -1,0 +1,77 @@
+/* Figma 72:312 — S8 Final CTA (also MidaOne S11 2144:1026 and Recovery S7 2350:1849). Navy, 600 tall at 1440;
+   rings run off the top-right edge. The content is centred in the band (Figma: y 119 on Home, 134 on MidaOne and
+   Recovery, whose bodies are a line shorter). */
+.FinalCta_section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 600px;
+  padding: 112px max(var(--gutter), (100% - 1240px) / 2);
+  background: var(--navy-900);
+}
+
+/* 1000×1000 ring box at x 760 / y −200 in the 1440 frame (= 40px right of centre). */
+.FinalCta_rings {
+  position: absolute;
+  top: -200px;
+  left: calc(50% + 40px);
+  width: 1000px;
+  height: 1000px;
+}
+.FinalCta_ring {
+  position: absolute;
+  inset: 0;
+  width: 1000px;
+  height: 1000px;
+  max-width: none;
+  opacity: 0.4; /* white rings; the faint grey in Figma is a layer opacity that doesn't export */
+}
+.FinalCta_dot { position: absolute; width: 6px; height: 6px; }
+.FinalCta_pink { background: var(--pink-300); }
+.FinalCta_white { background: var(--white); opacity: 0.5; }
+
+.FinalCta_content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 760px;
+}
+/* Display/Desktop: 64/68, −2.5% */
+.FinalCta_title {
+  max-width: var(--cta-title-w, none); /* About Us sets 614 so it breaks after "lending" */
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+.FinalCta_body {
+  max-width: var(--cta-body-w, 600px); /* Recovery sets 420 so its body breaks into two even lines */
+  font-size: 20px;
+  line-height: 30px;
+  color: #c8d1dc;
+}
+.FinalCta_cta { margin-top: 40px; } /* Figma: a 16px spacer between two 24px gaps, so the button sits 64 below the body */
+
+@media (max-width: 1023px) {
+  .FinalCta_section { min-height: 0; padding: 80px var(--gutter); }
+  .FinalCta_rings { top: auto; bottom: -560px; left: 35%; transform: scale(0.7); transform-origin: 0 0; }
+  .FinalCta_dot { display: none; } /* at this size they land inside the copy and read as glitches */
+  .FinalCta_body { font-size: 18px; line-height: 28px; }
+}
+
+/* ── Phones (Figma M-S8 2151:4622, M1-S11 2155:1278, MR-S7 2351:2204): Display/Mobile 38/44 (-2%), Body LG/Mobile
+   18/28, 20 apart, and a full-width button ── */
+@media (max-width: 599px) {
+  /* 24px sides (Figma phone frames); the ring box at 0.55 (550 × 550) from (150, −160), its dots with it (3.3px). */
+  .FinalCta_section { padding: 80px 24px; }
+  .FinalCta_rings { top: -160px; bottom: auto; left: 150px; transform: scale(0.55); }
+  .FinalCta_dot { display: block; }
+  .FinalCta_content { gap: 20px; }
+  .FinalCta_title { font-size: 38px; line-height: 44px; letter-spacing: -0.76px; }
+  .FinalCta_cta { align-self: stretch; margin-top: 0; }
+  .FinalCta_cta > a { width: 100%; }
+}

@@ -1,0 +1,110 @@
+/* Figma: Careers S1 Hero v3.1 (2674:3083). See CareersHero.tsx.
+   1440 × 840 (uniform hero heights, owner, 2 Dec 2026; note 2781:3604; was 640): guides at y 96 and 660 (the band,
+   564 tall); the intro (398 tall) at y 229–627, 32 above the lower guide; 180 below it. */
+.CareersHero_hero {
+  --guide-out: 0px; /* the guides are the band's own edges */
+  --hero-cross: var(--neutral-950); /* ink crosshairs (as on the About and Contact heroes) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 840px;
+  padding: 96px 0 180px;
+  box-sizing: border-box;
+  background: var(--pink-50);
+}
+
+.CareersHero_band {
+  position: relative; /* no z-index: the guides (z −2) stay in the hero's stacking context */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 564px;
+}
+.CareersHero_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  padding: 32px 0; /* keeps the intro off the guides when it grows */
+  text-align: center;
+}
+
+/* Eyebrow chip: white pill, 8px pink-500 dot, L13. Not a link. */
+.CareersHero_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-950);
+}
+.CareersHero_chipDot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink-500); }
+
+.CareersHero_title {
+  margin-top: 24px;
+  font-size: clamp(48px, 4.45vw, 64px); /* Display 64, −2.5% */
+  line-height: 1.09375; /* Figma: 68px lines 4 apart, a 72 pitch; 70/64 keeps the h1 140 tall */
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+}
+
+/* The inline team photo: a 136 × 64 pill at 64px type (2.125em × 1em), 18px (0.28em) from the words either side:
+   the space on each side plus the margin. Centred in the line. */
+.CareersHero_photo {
+  display: inline-block;
+  width: 2.125em;
+  height: 1em;
+  margin: 0 0.06em; /* + Geist's ~14px space = 18 at 64px */
+  vertical-align: top;
+  position: relative;
+  top: 0.046875em; /* (70 − 64) / 2 / 64: centred in the 70px line */
+  border-radius: 999px;
+  overflow: hidden;
+}
+.CareersHero_photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .CareersHero_photo { animation: CareersHero_photoIn 500ms cubic-bezier(0.34, 1.32, 0.64, 1) 120ms both; }
+}
+@keyframes CareersHero_photoIn {
+  from { transform: scale(0.6); }
+}
+
+.CareersHero_body {
+  max-width: 680px;
+  margin-top: 28px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+} /* Body LG */
+.CareersHero_cta { margin-top: 36px; }
+
+/* ── Below 1024 (not designed) ── */
+@media (max-width: 1023px) {
+  .CareersHero_hero { --guide-out: 24px; min-height: 0; padding: calc(var(--header-h) + 48px) 0 56px; }
+  .CareersHero_band { min-height: 0; }
+  .CareersHero_intro { padding: 0; }
+  .CareersHero_title { font-size: clamp(36px, 6vw, 52px); }
+  .CareersHero_body { margin-top: 24px; font-size: 18px; line-height: 28px; }
+  .CareersHero_cta { margin-top: 32px; }
+}
+/* ── Phone: Figma Careers — Mobile 390 (2708:3649), MCa-S1 (390 × 636) ──
+   24px gutters and the 4-column grid (lines at 24 … 366); guides at y 76 and 588; the intro y 108–548: chip · 20 ·
+   h1 Display/Mobile 38/44 on three lines ("Find your place / among the [team] / Humans of Mida.", a natural wrap at
+   phone widths) · 20 · Body LG 18/28 · 20 · full-width button. The photo pill is 76.5 × 36 (radius 18), 12px from
+   "the", centred in the 44px line. */
+@media (max-width: 599px) {
+  .CareersHero_hero { --gutter: 24px; --guide-out: 32px; padding: 108px 0 80px; }
+  .CareersHero_band { padding-bottom: 8px; } /* the lower guide sits 40 under the button (588), the upper 32 over the chip (76) */
+  .CareersHero_br { display: none; }
+  .CareersHero_title { margin-top: 20px; font-size: 38px; line-height: 44px; letter-spacing: -0.02em; }
+  .CareersHero_photo { width: 76.5px; height: 36px; top: 4px; margin: 0 calc(12px - 0.222em); }
+  .CareersHero_body { margin-top: 20px; font-size: 18px; line-height: 28px; }
+  .CareersHero_cta { align-self: stretch; margin-top: 20px; }
+  .CareersHero_cta > a { width: 100%; }
+}

@@ -1,0 +1,142 @@
+/* Figma: Recovery S5 Coverage and engagement model (2345:1812), mobile 2347:2161. See RecoveryCoverage.tsx.
+   1440: recovery tint, 112 above and below (714 tall). Text column 460 at x 100; the white panel fills the rest
+   (700 wide, 80 after the text), radius 24, padding 8/40; rows padding 32, label column 200, 32 to the description. */
+.RecoveryCoverage_section {
+  background: var(--recovery-tint);
+  padding: 112px 0;
+}
+.RecoveryCoverage_white { background: var(--white); }
+.RecoveryCoverage_white .RecoveryCoverage_panel { border: 1px solid var(--neutral-200); }
+.RecoveryCoverage_inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Text: H2/Desktop 36/44 (-1.5%), Body 17/28, the text link (14/20 medium, brand pink-600, arrow 16), 24 apart ── */
+.RecoveryCoverage_text {
+  flex: 0 0 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.RecoveryCoverage_title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+.RecoveryCoverage_body {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.RecoveryCoverage_linkWrap { display: flex; }
+.RecoveryCoverage_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--pink-600);
+}
+.RecoveryCoverage_link img { display: block; transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .RecoveryCoverage_link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .RecoveryCoverage_link:hover img { transform: translateX(3px); }
+}
+
+/* ── Panel: three rows split by 1px neutral-200 rules ── */
+.RecoveryCoverage_panel {
+  flex: 1 1;
+  min-width: 0;
+  padding: 8px 40px;
+  border-radius: 24px;
+  background: var(--white);
+}
+.RecoveryCoverage_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 32px 0;
+}
+.RecoveryCoverage_row + .RecoveryCoverage_row { border-top: 1px solid var(--neutral-200); }
+.RecoveryCoverage_label {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.RecoveryCoverage_rowTitle { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--neutral-950); } /* H4 */
+.RecoveryCoverage_markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* UI/Label 13 on neutral-100 */
+.RecoveryCoverage_chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--neutral-100);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-800);
+  white-space: nowrap;
+}
+.RecoveryCoverage_rowBody {
+  flex: 1 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.RecoveryCoverage_nowrap { white-space: nowrap; }
+
+/* ── Narrower desktops: a tighter gap and label column so the descriptions keep a readable measure ── */
+@media (max-width: 1439px) {
+  .RecoveryCoverage_inner { gap: 56px; }
+  .RecoveryCoverage_label { flex-basis: 168px; }
+}
+
+/* ── Below 1280: the text above, the panel full width below it ── */
+@media (max-width: 1279px) {
+  .RecoveryCoverage_inner { flex-direction: column; gap: 48px; }
+  .RecoveryCoverage_text { flex: none; width: min(560px, 100%); }
+  .RecoveryCoverage_panel { align-self: stretch; }
+}
+
+/* ── Tablet: smaller type, a tighter panel ── */
+@media (max-width: 1023px) {
+  .RecoveryCoverage_section { padding: 72px 0; }
+  .RecoveryCoverage_inner { gap: 40px; }
+  .RecoveryCoverage_text { gap: 20px; }
+  .RecoveryCoverage_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .RecoveryCoverage_body { font-size: 16px; line-height: 26px; }
+  .RecoveryCoverage_panel { padding: 8px 32px; }
+  .RecoveryCoverage_row { padding: 28px 0; }
+  .RecoveryCoverage_rowBody { font-size: 16px; line-height: 26px; }
+}
+
+/* ── Mobile (390): 24px column; H2/Mobile 28/36 (-1.2%) balanced on three lines, intro 16/26, link, 20 apart; the
+   panel 32 below (radius 20, padding 4/24), each row stacked: label, chips, description, 10 apart, padding 24 ── */
+@media (max-width: 599px) {
+  .RecoveryCoverage_inner { padding: 0 24px; gap: 32px; }
+  .RecoveryCoverage_text { width: 100%; }
+  .RecoveryCoverage_title { font-size: 28px; line-height: 36px; letter-spacing: -0.336px; }
+  .RecoveryCoverage_panel { padding: 4px 24px; border-radius: 20px; }
+  .RecoveryCoverage_row { flex-direction: column; gap: 10px; padding: 24px 0; }
+  .RecoveryCoverage_label { flex: none; gap: 10px; }
+}

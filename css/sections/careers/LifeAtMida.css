@@ -1,0 +1,82 @@
+/* Figma: Careers S3 Life at Mida (2666:3069). See LifeAtMida.tsx.
+   1440 × 806: label at (100, 120); statement from y 162 (980 wide, 3 lines); the photo row y 366–686; 120 below. */
+.LifeAtMida_section {
+  --k: 1; /* photo scale */
+  --gapn: 16; /* gap between photos, px (unitless so the loop length and time can be computed from it) */
+  /* One set = the 12 photo widths (3441 at 1440) + 12 gaps (the trailing gap included so the two sets loop). */
+  --set: calc(3441 * var(--k) + 12 * var(--gapn));
+  padding: 120px 0;
+  overflow: hidden;
+  background: var(--white);
+}
+.LifeAtMida_inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.LifeAtMida_label { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--pink-700); } /* H4 */
+.LifeAtMida_statement {
+  max-width: 980px;
+  margin-top: 16px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.54px; /* H2 */
+  color: var(--neutral-950);
+}
+
+/* ── The photo row ── */
+.LifeAtMida_rowWrap { margin-top: 72px; }
+.LifeAtMida_track {
+  display: flex;
+  width: max-content;
+  margin-left: calc(-60px * var(--k)); /* Figma: the first photo starts at x −60 */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .LifeAtMida_track { animation: LifeAtMida_drift calc(var(--set) * 0.05s) linear infinite; } /* 20px/s */
+  .LifeAtMida_row[data-paused="true"] .LifeAtMida_track,
+  .LifeAtMida_row:hover .LifeAtMida_track { animation-play-state: paused; }
+}
+@keyframes LifeAtMida_drift {
+  to { transform: translateX(calc(var(--set) * -1px)); }
+}
+.LifeAtMida_set {
+  display: flex;
+  gap: calc(var(--gapn) * 1px);
+  padding-right: calc(var(--gapn) * 1px);
+}
+.LifeAtMida_photo {
+  flex: none;
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(320px * var(--k));
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--neutral-100);
+}
+.LifeAtMida_photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Reduced motion: no drift; one static set that can be scrolled sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .LifeAtMida_row { overflow-x: auto; scrollbar-width: none; }
+  .LifeAtMida_set[data-copy] { display: none; }
+}
+
+/* ── Below 1024 (not designed) ── */
+@media (max-width: 1023px) {
+  .LifeAtMida_section { --k: 0.75; --gapn: 12; padding: 72px 0; }
+  .LifeAtMida_inner { max-width: 720px; }
+  .LifeAtMida_statement { font-size: 28px; line-height: 36px; letter-spacing: -0.42px; }
+  .LifeAtMida_rowWrap { margin-top: 48px; }
+  .LifeAtMida_photo { border-radius: 14px; }
+}
+/* ── Phone: Figma Careers — Mobile 390 (2708:3649), MCa-S2 (390 × 618) ──
+   72 top and bottom, 24px gutters: label · 20 · statement H2/Mobile 28/36 · 20 · the photo row at 60% (192 tall,
+   10 apart, radius 9.6), starting at the screen's left edge and drifting as on desktop. */
+@media (max-width: 599px) {
+  .LifeAtMida_section { --gutter: 24px; --k: 0.6; --gapn: 10; padding: 72px 0; }
+  .LifeAtMida_statement { margin-top: 20px; font-size: 28px; line-height: 36px; letter-spacing: -0.336px; }
+  .LifeAtMida_rowWrap { margin-top: 20px; }
+  .LifeAtMida_track { margin-left: 0; }
+  .LifeAtMida_photo { border-radius: 9.6px; }
+}

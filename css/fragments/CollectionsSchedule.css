@@ -1,0 +1,74 @@
+/* Figma 2207:1452 (640 wide). Shell (card, topbar, title stack) comes from Fragment.module.css. */
+.CollectionsSchedule_body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+}
+
+/* Chips: 12/18 medium, 3 × 9 padding, full radius. */
+.CollectionsSchedule_chip {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.CollectionsSchedule_neutral { background: var(--neutral-100); color: var(--neutral-800); }
+.CollectionsSchedule_success { background: var(--success-tint); color: var(--success); }
+.CollectionsSchedule_collect { background: var(--collect-tint); color: var(--collect); }
+
+/* Repayment instrument: the direct-debit mandate. */
+.CollectionsSchedule_mandate {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--neutral-50);
+}
+.CollectionsSchedule_mandateText { display: flex; flex-direction: column; gap: 2px; min-width: 0; white-space: nowrap; }
+.CollectionsSchedule_mandateName { font-size: 15px; font-weight: 500; line-height: 22px; color: var(--neutral-950); }
+.CollectionsSchedule_mandateMeta { font-size: 13px; line-height: 19px; color: var(--neutral-600); overflow: hidden; text-overflow: ellipsis; }
+
+.CollectionsSchedule_label { font-size: 13px; font-weight: 500; line-height: 19px; color: var(--neutral-600); }
+
+/* Due-date schedule: dot · text · status chip, 12 apart. */
+.CollectionsSchedule_steps {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.CollectionsSchedule_step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.CollectionsSchedule_step > img { flex-shrink: 0; }
+.CollectionsSchedule_stepText {
+  flex: 1 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+}
+.CollectionsSchedule_stepName { font-size: 14px; font-weight: 500; line-height: 20px; color: var(--neutral-950); }
+.CollectionsSchedule_stepMeta { font-size: 12px; line-height: 17px; color: var(--neutral-600); overflow: hidden; text-overflow: ellipsis; }
+
+/* Ethics by design (blueprint §7.5). */
+.CollectionsSchedule_ethics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--neutral-800);
+}
+.CollectionsSchedule_ethics img { flex-shrink: 0; }

@@ -1,0 +1,235 @@
+/* Figma: MidaOne S8 Option B (2118:924). White band; the loan record sits on a pink-50 stage (colour system v3). Desktop: a scroll track — the sticky panel stays under
+   header + sub-nav (132px) while the page scrolls one --step per stage (4.5 steps: the last stage holds a while). */
+.HowItWorks_section {
+  --sticky-top: calc(var(--header-h) + 60px);
+  --step: min(45vh, 420px); /* keep in sync with stepPx() in HowItWorks.tsx */
+  position: relative;
+  height: calc(100vh - var(--sticky-top) + 4.5 * var(--step));
+  background: var(--white);
+}
+.HowItWorks_sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--sticky-top);
+  display: flex;
+  align-items: center;
+  height: calc(100vh - var(--sticky-top));
+  min-height: 600px;
+}
+.HowItWorks_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex: 1 1; /* fills the sticky row; content-box keeps the gutters outside the 1240 */
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+
+/* ── Left: H2 + stage list ── */
+.HowItWorks_left {
+  flex: 0 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.HowItWorks_title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+  text-wrap: balance;
+}
+.HowItWorks_stages { display: flex; flex-direction: column; border-bottom: 1px solid var(--neutral-200); }
+.HowItWorks_stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--neutral-200);
+  transition: padding 200ms var(--ease-out);
+}
+.HowItWorks_stage[data-state="active"] { padding: 22px 0; }
+
+/* Markers: done = pink-50 / pink-300 ring; active = pink-600; next = white / neutral-300; stage 5 (conditional)
+   is dashed until active. */
+.HowItWorks_marker {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--pink-300);
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--pink-700);
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+[data-state="next"] > .HowItWorks_marker { border-color: var(--neutral-300); background: var(--white); color: var(--neutral-600); }
+.HowItWorks_cond:not([data-state="active"]) > .HowItWorks_marker { border-style: dashed; border-color: var(--pink-300); background: var(--white); color: var(--pink-700); }
+[data-state="active"] > .HowItWorks_marker { border-color: var(--pink-600); background: var(--pink-600); color: var(--white); }
+
+.HowItWorks_stageText { flex: 1 1; min-width: 0; display: flex; flex-direction: column; padding: 2px 0; }
+/* H4 18/26 */
+.HowItWorks_stageTitle {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--neutral-800);
+  cursor: pointer;
+  transition: color 200ms var(--ease-out);
+}
+h3.HowItWorks_stageTitle { cursor: auto; }
+[data-state="active"] .HowItWorks_stageTitle { color: var(--neutral-950); }
+[data-state="next"] .HowItWorks_stageTitle, .HowItWorks_cond:not([data-state="active"]) .HowItWorks_stageTitle { color: var(--neutral-600); }
+@media (hover: hover) and (pointer: fine) {
+  button.HowItWorks_stageTitle:hover { color: var(--neutral-950); }
+}
+
+/* Collapsible description + capability link (always in the DOM). */
+.HowItWorks_more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms var(--ease-out);
+}
+[data-state="active"] .HowItWorks_more { grid-template-rows: 1fr; }
+.HowItWorks_moreInner { min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.HowItWorks_desc { margin-top: 10px; font-size: 15px; line-height: 24px; color: var(--neutral-600); }
+.HowItWorks_capLinks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.HowItWorks_capLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+@media (hover: hover) and (pointer: fine) {
+  .HowItWorks_capLink:hover { text-decoration: underline; }
+}
+
+.HowItWorks_inlineEvent { display: none; }
+
+/* ── Right: the loan record on a pink-50 stage (680 wide, record inset 40) ── */
+.HowItWorks_recordStage {
+  flex: 0 1 680px;
+  min-width: 0;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--pink-50);
+}
+.HowItWorks_record {
+  padding: 32px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 2px 6px rgba(1, 28, 57, 0.05), 0 20px 48px rgba(1, 28, 57, 0.08);
+}
+.HowItWorks_record > div { display: flex; flex-direction: column; gap: 20px; }
+.HowItWorks_recordHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.HowItWorks_recordTitleWrap { display: flex; flex-direction: column; gap: 2px; }
+.HowItWorks_recordTitle { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--neutral-950); }
+.HowItWorks_recordSub { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+
+.HowItWorks_timeline { position: relative; display: flex; flex-direction: column; }
+/* Line from the first marker's centre to the last (5 rows of 64px → 256px); the fill runs to the active event. */
+.HowItWorks_line {
+  position: absolute;
+  left: 25.5px;
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--neutral-200);
+}
+.HowItWorks_lineFill {
+  position: absolute;
+  inset: 0;
+  background: var(--pink-300);
+  transform: scaleY(calc(var(--active) / 4));
+  transform-origin: 50% 0;
+  transition: transform 200ms var(--ease-out);
+}
+.HowItWorks_event {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: background-color 200ms var(--ease-out);
+}
+.HowItWorks_event[data-state="active"] { background: var(--pink-50); }
+.HowItWorks_eventText { flex: 1 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+.HowItWorks_eventTitle { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.HowItWorks_eventSub { font-size: 12px; line-height: 16px; color: var(--neutral-500); }
+.HowItWorks_cond:not([data-state="active"]) .HowItWorks_eventTitle { color: var(--neutral-500); }
+.HowItWorks_cond:not([data-state="active"]) .HowItWorks_eventSub { color: var(--neutral-400); }
+.HowItWorks_capChip {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pink-50);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.HowItWorks_event[data-state="active"] .HowItWorks_capChip { background: var(--white); }
+.HowItWorks_cond .HowItWorks_capChip { border: 1px dashed var(--pink-300); background: var(--white); padding: 2px 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .HowItWorks_stage, .HowItWorks_marker, .HowItWorks_stageTitle, .HowItWorks_more, .HowItWorks_lineFill, .HowItWorks_event { transition: none; }
+}
+
+/* ── Below 1024: no pinning. Each stage is a card (Option C style) with its record event inline. ── */
+@media (max-width: 1023px) {
+  .HowItWorks_section { height: auto; padding: 72px 0; }
+  .HowItWorks_sticky { position: static; display: block; height: auto; min-height: 0; }
+  .HowItWorks_inner { display: block; }
+  .HowItWorks_left { gap: 32px; }
+  .HowItWorks_title { font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .HowItWorks_recordStage { display: none; }
+  .HowItWorks_stages { gap: 12px; border-bottom: 0; }
+  .HowItWorks_stage,
+  .HowItWorks_stage[data-state="active"] {
+    padding: 20px;
+    border: 1px solid var(--neutral-200);
+    border-radius: 16px;
+    background: var(--white);
+  }
+  .HowItWorks_stage.HowItWorks_cond { border: 1px dashed var(--pink-300); }
+  /* All cards read the same on mobile: numbered chip, dark title, description and link shown. */
+  .HowItWorks_stage > .HowItWorks_marker,
+  .HowItWorks_stage.HowItWorks_cond > .HowItWorks_marker { border: 0; background: var(--pink-50); color: var(--pink-700); }
+  .HowItWorks_stage.HowItWorks_cond > .HowItWorks_marker { border: 1px dashed var(--pink-300); background: var(--white); }
+  .HowItWorks_stage .HowItWorks_stageTitle,
+  .HowItWorks_stage.HowItWorks_cond .HowItWorks_stageTitle { color: var(--neutral-950); }
+  .HowItWorks_more { grid-template-rows: 1fr; }
+  .HowItWorks_inlineEvent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--neutral-50);
+  }
+  .HowItWorks_inlineEvent .HowItWorks_eventTitle { font-size: 13px; line-height: 18px; }
+}
+@media (max-width: 639px) {
+  .HowItWorks_section { padding: 64px 0; }
+  .HowItWorks_stage, .HowItWorks_stage[data-state="active"] { gap: 12px; padding: 16px; }
+}

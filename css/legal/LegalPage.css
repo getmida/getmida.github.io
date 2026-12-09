@@ -1,0 +1,298 @@
+/* Figma: Legal pages (2715:3158 / 2716:3163 / 2716:3499; phones 2716:4282 / 2716:4537 / 2716:4832). See LegalPage.tsx. */
+
+/* ── Hero: navy-50, 584 tall at 1440. Guides at y 96 and 512 (the band's edges); copy 72 below the top guide, 56
+   above the bottom one; 72 below the bottom guide. ── */
+.LegalPage_hero {
+  --guide-out: 0px;
+  --hero-cross: var(--neutral-950); /* ink crosshairs */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 96px 0 72px;
+  background: var(--navy-50);
+}
+.LegalPage_band {
+  position: relative; /* no z-index: the guides (z −2) stay in the hero's stacking context */
+  padding: 72px var(--gutter) 56px;
+}
+.LegalPage_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+.LegalPage_eyebrow {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--pink-700);
+}
+.LegalPage_title {
+  margin-top: 12px;
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--neutral-950);
+}
+.LegalPage_summary {
+  max-width: 640px;
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--neutral-800);
+}
+.LegalPage_date {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--neutral-600);
+}
+
+/* Tabs: a white pill (1px neutral-200, 4 inside, 4 between), tabs 36 tall, 16 sides, L15. */
+.LegalPage_tabsScroll {
+  max-width: 100%;
+  margin-top: 40px;
+}
+.LegalPage_tabs {
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 999px;
+  background: var(--white);
+}
+.LegalPage_tab {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--neutral-600);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.LegalPage_tab[aria-current="page"] {
+  background: var(--pink-50);
+  color: var(--pink-700);
+}
+@media (hover: hover) {
+  .LegalPage_tab:not([aria-current]):hover { background: var(--neutral-50); color: var(--neutral-950); }
+}
+.LegalPage_tab:focus-visible { border-radius: 999px; outline-offset: 0; }
+
+/* ── Body: on white, 96 below the hero; the footer 120 below the text. Contents (262) · 98 · text (640). ── */
+.LegalPage_body {
+  padding: 96px var(--gutter) 120px;
+}
+.LegalPage_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 262px) minmax(0, 640px);
+  grid-column-gap: clamp(40px, 6.8vw, 98px);
+  column-gap: clamp(40px, 6.8vw, 98px);
+  align-items: start;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+/* Contents: sticky 120 from the top. Label L13 neutral-600 · 12 · items (2px left rule, 14 inside, 7 above and
+   below, 14/20). The current section: pink-500 rule, ink Medium. */
+.LegalPage_toc {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 120px;
+}
+.LegalPage_tocLabel {
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--neutral-600);
+}
+.LegalPage_tocToggle { display: none; }
+.LegalPage_tocLink {
+  display: block;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid var(--neutral-200);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--neutral-600);
+  transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.LegalPage_tocLink[aria-current] {
+  border-left-color: var(--pink-500);
+  color: var(--neutral-950);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .LegalPage_tocLink:not([aria-current]):hover { color: var(--neutral-950); border-left-color: var(--neutral-400); }
+}
+.LegalPage_tocLink:focus-visible { outline-offset: 0; border-radius: 0 4px 4px 0; }
+
+/* Text: sections 56 apart; inside a section 16 between blocks. h2 H3 24/32, h3 H4 18/26, Body 17/28 neutral-800,
+   bullets 6px neutral-600 dots 14 before the text, 10 between items. Bold lead-ins in Medium ink. */
+.LegalPage_prose {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  min-width: 0;
+  color: var(--neutral-800);
+  font-size: 17px;
+  line-height: 28px;
+  overflow-wrap: break-word;
+}
+.LegalPage_block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.LegalPage_block > * { align-self: stretch; }
+.LegalPage_block h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--neutral-950);
+}
+.LegalPage_block h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--neutral-950);
+}
+.LegalPage_block ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.LegalPage_block li {
+  position: relative;
+  padding-left: 20px;
+}
+.LegalPage_block li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px; /* centred on the first 28px line */
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neutral-600);
+}
+.LegalPage_block strong {
+  font-weight: 500;
+  color: var(--neutral-950);
+}
+.LegalPage_block a,
+.LegalPage_block li button {
+  color: var(--pink-700);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.LegalPage_block li button {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 500;
+  text-align: left;
+}
+@media (hover: hover) {
+  .LegalPage_block a:hover,
+  .LegalPage_block li button:hover { color: var(--pink-600); }
+}
+.LegalPage_block .LegalPage_settings { align-self: flex-start; } /* Cookie settings (PROPOSED), 16 below the list */
+
+/* Tablet and phones: one column. "On this page" becomes a bordered button above the text (12 radius, 16 sides,
+   L15) that opens the list in place. */
+@media (max-width: 1023px) {
+  .LegalPage_hero { padding-top: 76px; }
+  .LegalPage_layout {
+    display: block;
+    width: auto;
+    max-width: 640px;
+    margin: 0;
+  }
+  .LegalPage_toc { position: static; margin-bottom: 40px; }
+  .LegalPage_tocLabel { display: none; }
+  .LegalPage_tocToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 16px;
+    border: 1px solid var(--neutral-200);
+    border-radius: 12px;
+    background: var(--white);
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--neutral-950);
+  }
+  .LegalPage_tocToggle svg { transition: transform 180ms var(--ease-out); }
+  .LegalPage_toc[data-open] .LegalPage_tocToggle svg { transform: rotate(180deg); }
+  .LegalPage_tocToggle:focus-visible { border-radius: 12px; }
+
+  .js .LegalPage_tocBody {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 180ms var(--ease-out),
+      opacity 180ms var(--ease-out),
+      visibility 0s linear 180ms;
+  }
+  .js .LegalPage_toc[data-open] .LegalPage_tocBody {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 180ms var(--ease-out),
+      opacity 180ms var(--ease-out);
+  }
+  .LegalPage_tocList { min-height: 0; overflow: hidden; }
+  .LegalPage_tocList > :first-child { margin-top: 12px; }
+}
+
+@media (max-width: 599px) {
+  .LegalPage_page { --gutter: 24px; }
+  /* Hero 438 at 390: guides at y 76 and 390; copy 32 below the top guide, 36 above the bottom one. */
+  .LegalPage_hero { padding: 76px 0 48px; }
+  .LegalPage_band { padding: 32px var(--gutter) 36px; }
+  .LegalPage_title { margin-top: 8px; font-size: 32px; line-height: 40px; letter-spacing: -0.015em; }
+  .LegalPage_summary { margin-top: 12px; font-size: 18px; line-height: 28px; }
+  .LegalPage_date { margin-top: 10px; }
+  /* Tabs scroll sideways and bleed to the right edge. */
+  .LegalPage_tabsScroll {
+    align-self: stretch;
+    max-width: none;
+    margin: 28px calc(-1 * var(--gutter)) 0 0;
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .LegalPage_tabsScroll::-webkit-scrollbar { display: none; }
+  .LegalPage_tab { padding: 8px 14px; }
+
+  /* Body: 40 above, 80 below; sections 40 apart, 14 between blocks (16 in the opening block); h2 20/28, text 16/26. */
+  .LegalPage_body { padding: 40px var(--gutter) 80px; }
+  .LegalPage_prose { gap: 40px; font-size: 16px; line-height: 26px; }
+  .LegalPage_block { gap: 14px; }
+  .LegalPage_prose > div.LegalPage_block { gap: 16px; }
+  .LegalPage_block h2 { font-size: 20px; line-height: 28px; }
+  .LegalPage_block li::before { top: 10px; }
+  .LegalPage_block .LegalPage_settings { align-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .LegalPage_tab, .LegalPage_tocLink, .LegalPage_tocToggle svg { transition: none; }
+  .js .LegalPage_tocBody,
+  .js .LegalPage_toc[data-open] .LegalPage_tocBody { transition: none; }
+}

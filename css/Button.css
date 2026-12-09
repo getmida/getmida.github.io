@@ -1,0 +1,46 @@
+.Button_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.Button_button:active { transform: scale(0.97); }
+
+.Button_primary {
+  background: var(--pink-600);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .Button_primary:hover { background: var(--pink-700); }
+  .Button_secondary:hover { background: var(--neutral-950); color: var(--white); }
+  .Button_secondary:hover img { filter: invert(1); }
+}
+
+/* On dark: white fill, navy text (Figma Button kind "On dark", 6:25). */
+.Button_onDark {
+  background: var(--white);
+  color: var(--navy-900);
+}
+@media (hover: hover) {
+  .Button_onDark:hover { background: var(--pink-50); }
+}
+
+.Button_secondary {
+  border: 1.5px solid var(--neutral-950);
+  color: var(--neutral-950);
+}
+
+.Button_block { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .Button_button { transition: none; }
+  .Button_button:active { transform: none; }
+}

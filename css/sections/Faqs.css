@@ -1,0 +1,163 @@
+/* Shared FAQ section (Faqs.tsx). Figma: MidaOne S10 chat replies (2142:1026); Recovery S6 (2350:1812) uses the
+   same geometry. Heading 300 wide at the left; a 1px column rule at x 480; the conversation column (828) starts 32px
+   after it. 112px above and below.
+   Questions stay in order; the open one becomes the dark bubble in place with its answer replying under it. */
+.Faqs_section {
+  padding: 112px 0;
+}
+.Faqs_neutral { background: var(--neutral-50); } /* MidaOne */
+.Faqs_white { background: var(--white); } /* Recovery: the section above is the recovery tint */
+.Faqs_neutral100 { background: var(--neutral-100); } /* Voice by Mida: the section above (Trust) is white */
+.Faqs_inner {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+}
+.Faqs_title {
+  flex: 0 0 300px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.54px;
+}
+.Faqs_conversation {
+  flex: 1 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-left: 80px;
+  padding-left: 32px;
+  border-left: 1px solid var(--neutral-200);
+}
+
+/* An open exchange gets room around it: 36px between question and answer (Figma), and the same below. */
+.Faqs_item { display: flex; flex-direction: column; align-items: flex-start; }
+.Faqs_item[data-open] { gap: 36px; margin-bottom: 24px; }
+.Faqs_item[data-open]:not(:first-child) { margin-top: 24px; }
+.Faqs_qWrap { max-width: 100%; } /* a real heading box (display: contents can drop heading semantics) */
+
+/* "Also asked": UI/Label 13 in neutral-600, 72 below the open answer (24 + 12 + 36), 12 above the questions. */
+.Faqs_alsoAsked { margin-top: 36px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--neutral-600); }
+.Faqs_alsoAsked[hidden] { display: none; }
+
+/* Closed: outlined question chip. Open: dark question bubble with its tail bottom-left. H4 18/26. */
+.Faqs_question {
+  max-width: 100%;
+  padding: 14px 22px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 16px;
+  background: var(--white);
+  text-align: left;
+  font: inherit;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  color: var(--neutral-950);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-radius 200ms var(--ease-out),
+    padding 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .Faqs_item:not([data-open]) .Faqs_question:hover { border-color: var(--pink-300); background: var(--pink-50); }
+}
+.Faqs_question:active { transform: scale(0.98); }
+.Faqs_item[data-open] .Faqs_question {
+  padding: 16px 22px;
+  border-color: var(--neutral-950);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--neutral-950);
+  color: var(--white);
+}
+.Faqs_question:focus-visible { outline-offset: 3px; }
+
+/* Answer: white reply bubble on the right (tail bottom-right) with the Mida "m". Body 17/28. */
+.Faqs_answerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  align-self: stretch;
+}
+.Faqs_answerRow[hidden] { display: none; }
+.Faqs_answer {
+  width: 540px;
+  max-width: calc(100% - 42px);
+  padding: 18px 22px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--pink-50); /* colour system v3: pink-50 answer bubble, no border or shadow */
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--neutral-800);
+}
+.Faqs_answer a { color: var(--pink-700); text-decoration: underline; text-underline-offset: 2px; }
+.Faqs_answer .nowrap { white-space: nowrap; } /* compound words stay whole (design system §3.2) */
+.Faqs_mark {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--neutral-200);
+  border-radius: 9px;
+  background: var(--white);
+}
+.Faqs_mark img { width: 24px; height: auto; }
+
+/* Motion: the answer fades and rises 8px after a 150ms pause (once the question has restyled). */
+@media (prefers-reduced-motion: no-preference) {
+  .Faqs_answerRow:not([hidden]) { animation: Faqs_reply 300ms var(--ease-out) 150ms both; }
+}
+@keyframes Faqs_reply {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .Faqs_question { transition: none; }
+}
+
+/* ── Below 1024: heading above, conversation full width; bubbles full width minus 32px ── */
+@media (max-width: 1023px) {
+  .Faqs_section { padding: 72px 0; }
+  .Faqs_inner { flex-direction: column; gap: 32px; }
+  .Faqs_title { flex: none; font-size: 30px; line-height: 38px; letter-spacing: -0.45px; }
+  .Faqs_conversation { align-self: stretch; margin-left: 0; padding-left: 0; border-left: 0; }
+  .Faqs_item[data-open] { gap: 20px; }
+  .Faqs_alsoAsked { margin-top: 20px; }
+  .Faqs_qWrap { max-width: calc(100% - 32px); }
+  .Faqs_question { padding: 12px 18px; font-size: 16px; line-height: 24px; }
+  .Faqs_item[data-open] .Faqs_question { padding: 14px 18px; }
+  .Faqs_answer { width: auto; max-width: calc(100% - 32px - 38px); font-size: 16px; line-height: 26px; }
+}
+@media (max-width: 639px) {
+  .Faqs_section { padding: 64px 0; }
+}
+/* Phones: a page can set its own H2/Mobile size (Recovery uses Figma's 28/36; MidaOne keeps 30/38). */
+@media (max-width: 599px) {
+  .Faqs_title {
+    font-size: var(--h2-mobile-size, 30px);
+    line-height: var(--h2-mobile-lh, 38px);
+    letter-spacing: var(--h2-mobile-ls, -0.45px);
+  }
+  /* Phone conversation (Figma MCo-S7 2702:3844; phone build note 2709:3658): 72 top/bottom, 24px sides; questions at
+     the desktop size (H4 18/26); the answer bubble runs the full width beside the Mida mark; "Also asked" questions
+     are full-width chips, 12 apart. */
+  .Faqs_section { padding: 72px 0; }
+  .Faqs_inner { padding: 0 24px; }
+  .Faqs_qWrap { max-width: 100%; }
+  .Faqs_item:not([data-open]) .Faqs_qWrap,
+  .Faqs_item:not([data-open]) .Faqs_question { width: 100%; }
+  .Faqs_question { padding: 14px 22px; font-size: 18px; line-height: 26px; }
+  .Faqs_item[data-open] { gap: 36px; }
+  .Faqs_item[data-open] .Faqs_question { padding: 16px 22px; }
+  .Faqs_alsoAsked { margin-top: 36px; }
+  .Faqs_answer { flex: 1 1; width: auto; max-width: none; font-size: 17px; line-height: 28px; }
+}

@@ -1,0 +1,85 @@
+/* Figma: MidaOne S1 Hero (2088:889). Copy block (logo + H1 + body + CTAs) starts at y 120, 48px under the header;
+   guides 24px outside it; the product composition starts at the lower guide (its window 48px below it) and runs to
+   the bottom of the hero, which clips the window. */
+.MidaOneHero_hero {
+  --guide-out: 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--header-h) + 48px);
+  background: var(--pink-50);
+}
+
+.MidaOneHero_band {
+  position: relative; /* no z-index: the guides (z -2) stay in the hero's stacking context */
+  display: flex;
+  justify-content: center;
+}
+
+.MidaOneHero_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+
+/* Logo/MidaOne (product identity): 130.5 × 36. */
+.MidaOneHero_logo { width: 130.5px; height: auto; }
+
+/* Display/Desktop: 64/68, -2.5%. One line at 1440; wraps to two below ~1200px. */
+.MidaOneHero_title {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+  text-wrap: balance;
+}
+
+/* Body LG/Desktop: 20/30 */
+.MidaOneHero_body {
+  max-width: 940px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--neutral-800);
+  text-wrap: pretty;
+}
+
+.MidaOneHero_ctas {
+  display: flex;
+  gap: 12px;
+}
+
+.MidaOneHero_composition {
+  margin-top: var(--guide-out);
+}
+
+/* Product heroes at 840 (owner, 2 Dec 2026; build note 2791:3996; replaces the 1040 heroes of note 2781:3604). From 1024
+   (the desktop composition) the band (ground, grid) ends at y 840 and the visual keeps its place, running past it in
+   full over white: the hero box runs on 80px past the visual (room for its shadow) and a white floor (::after, above the
+   ground, grid but under the visual) covers everything from 840 down. The
+   sub-nav sits 48 below the window (Figma +317), so the hero pulls it up 32. Below 1024 unchanged: at least one screen
+   tall. */
+@media (min-width: 1024px) {
+  .MidaOneHero_hero { z-index: 1; height: auto; min-height: 840px; padding-bottom: 80px; margin-bottom: -32px; }
+  .MidaOneHero_hero::after { content: ""; position: absolute; z-index: -1; inset: 840px 0 0; background: var(--white); pointer-events: none; }
+}
+
+/* Tablet & mobile */
+@media (max-width: 1023px) {
+  .MidaOneHero_hero { min-height: 100svh; padding-top: calc(var(--header-h) + 48px); }
+  .MidaOneHero_title { font-size: clamp(40px, 6vw, 56px); }
+  .MidaOneHero_body { font-size: 18px; line-height: 28px; }
+  .MidaOneHero_composition { margin-top: calc(var(--guide-out) + 32px); }
+}
+
+@media (max-width: 599px) {
+  .MidaOneHero_logo { width: 108px; }
+  .MidaOneHero_title { font-size: clamp(32px, 9.25vw, 40px); line-height: 1.1; }
+  .MidaOneHero_ctas { flex-direction: column; align-self: stretch; }
+  .MidaOneHero_ctas > * { width: 100%; }
+}

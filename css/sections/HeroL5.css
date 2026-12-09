@@ -1,0 +1,195 @@
+/* Figma: S1 Hero L5 (2079:819) + short-screen check (2081:841). Desktop layout rule (note 2079:909): hero is
+   100svh (min 640px). Copy top at y 150 (78px under the header), tightening to y 104 (32px under it) when the
+   viewport is under ~760px tall. Type doesn't shrink with height. The globe hangs off the copy block, not the
+   bottom of the hero, so its top always sits just under the CTAs and as much globe as possible stays above the
+   fold (~341px below the lower guide at 840 tall, ~227px at 680). Everything sits over the 12-column grid.
+   More globe (owner, 18 Nov 2026): the copy sits 56px under the header (was 78), the hero runs 96px past the fold so
+   the globe carries on as you scroll, and the height cap rose from 900 to 1080 so tall screens show more globe
+   instead of the next section. The globe text stays within the first screenful.
+   Uniform hero heights (owner, 2 Dec 2026; note 2781:3604): from 1024 the hero is 840 tall, as in Figma (was 100svh +
+   96, capped at 1080); below 1024, min-height 100svh as before. The globe composition is unchanged.
+   Layers (back → front): grid, guides + crosshairs (z -2) · globe canvas (z -1) · copy. */
+.HeroL5_hero {
+  /* Outer edges of the 12-column grid (x 100 → 1340 at 1440; stays 1240 wide above 1440). */
+  --edge: calc(max(0px, (100% - var(--page-max)) / 2) + var(--gutter));
+  --grid-line: rgba(12, 16, 23, 0.05); /* neutral-950 at 5% */
+  --guide-line: rgba(12, 16, 23, 0.06); /* neutral-950 at 6% */
+  --guide-out: 24px; /* guides sit 24px outside the copy block (y 126 and 499) */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 840px; /* uniform hero heights (owner, 2 Dec 2026; note 2781:3604): 840 like the Figma frame */
+  padding-top: calc(var(--header-h) + 56px);
+  background: var(--pink-50);
+}
+@media (min-width: 1024px) and (max-height: 759px) {
+  .HeroL5_hero { padding-top: calc(var(--header-h) + 32px); }
+}
+
+/* ── Column grid (decorative, static) ── */
+.HeroL5_grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.HeroL5_cols {
+  position: absolute;
+  inset: 0 calc(var(--edge) - 1px) 0 var(--edge); /* -1px so the last 1px line sits on the right edge */
+  display: flex;
+  justify-content: space-between;
+}
+.HeroL5_col {
+  width: 1px;
+  background: var(--grid-line);
+}
+
+/* ── Globe: in front of the grid, behind the copy ── */
+.HeroL5_globe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.HeroL5_globe[data-ready] { opacity: 1; }
+
+/* ── Globe text (component Globe/Text chip 2188:1063): lines pop out of points on the globe. Positioned by
+   ParticleSphere each frame (transform + opacity only). White, radius 12, soft navy shadow; line in ink
+   (UI/Label 15), product in pink-700 (UI/Label 13), max width 320. ── */
+.HeroL5_globeText {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.HeroL5_chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(320px, 100vw - 32px);
+  padding: 10px 14px 11px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 10px 24px -8px rgba(0, 35, 67, 0.24), 0 1px 3px rgba(0, 35, 67, 0.1);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.HeroL5_chipLine { font-size: 15px; line-height: 20px; font-weight: 500; color: var(--neutral-950); }
+.HeroL5_chipName { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--pink-700); }
+
+/* ── Band: full width, as tall as the copy block ── */
+.HeroL5_band {
+  position: relative; /* no z-index: guides/crosses (z -2) stay in the section's stacking context, behind the globe */
+  display: flex;
+  justify-content: center;
+}
+.HeroL5_guide {
+  position: absolute;
+  z-index: -2;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--guide-line);
+  pointer-events: none;
+}
+.HeroL5_guideTop { top: calc(0px - var(--guide-out)); }
+.HeroL5_guideBottom { top: calc(100% + var(--guide-out)); }
+
+/* 11px pink-600 plus, centred on the guide/outer-column intersection. */
+.HeroL5_cross {
+  position: absolute;
+  z-index: -2;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+.HeroL5_cross::before,
+.HeroL5_cross::after {
+  content: "";
+  position: absolute;
+  background: var(--pink-600);
+}
+.HeroL5_cross::before { top: 5px; left: 0; width: 11px; height: 1px; }
+.HeroL5_cross::after { top: 0; left: 5px; width: 1px; height: 11px; }
+.HeroL5_crossTL, .HeroL5_crossTR { top: calc(-5px - var(--guide-out)); }
+.HeroL5_crossBL, .HeroL5_crossBR { top: calc(100% + var(--guide-out) - 5px); }
+.HeroL5_crossTL, .HeroL5_crossBL { left: calc(var(--edge) - 5px); }
+.HeroL5_crossTR, .HeroL5_crossBR { left: calc(100% - var(--edge) - 5px); }
+
+/* ── Copy ── */
+.HeroL5_intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1100px, 100% - 2 * var(--gutter));
+  text-align: center;
+}
+
+/* Display/Desktop: 64/68, -2.5%. */
+.HeroL5_title {
+  font-size: clamp(40px, 4.45vw, 64px);
+  font-weight: 500;
+  line-height: 1.0625;
+  letter-spacing: -0.025em;
+  color: var(--neutral-950);
+  text-wrap: balance;
+}
+
+/* Body LG/Desktop: 20/30 */
+.HeroL5_body {
+  max-width: 872px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--neutral-800);
+  text-wrap: pretty;
+}
+
+.HeroL5_ctas {
+  display: flex;
+  gap: 12px;
+}
+
+/* ── Load: the grid draws in top to bottom (600ms, ease-out), the guides and crosshairs appear as it passes
+   them, then the globe fades up (its fade waits 500ms). CSS only, so it starts at first paint. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .HeroL5_grid { animation: HeroL5_drawDown 600ms var(--ease-out) both; }
+  .HeroL5_guideTop, .HeroL5_crossTL, .HeroL5_crossTR { animation: HeroL5_appear 300ms ease-out 120ms both; }
+  .HeroL5_guideBottom, .HeroL5_crossBL, .HeroL5_crossBR { animation: HeroL5_appear 300ms ease-out 330ms both; }
+  .HeroL5_globe { transition-delay: 500ms; }
+}
+@keyframes HeroL5_drawDown {
+  from { -webkit-clip-path: inset(0 0 100% 0); clip-path: inset(0 0 100% 0); }
+  to { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); }
+}
+@keyframes HeroL5_appear {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .HeroL5_globe { transition: none; }
+}
+
+/* ── Tablet: 8-column grid; the copy sets the height, the bottom padding is the room the globe rises into ── */
+@media (max-width: 1023px) {
+  .HeroL5_hero { max-height: none; height: auto; min-height: 100svh; padding-top: calc(var(--header-h) + 48px); padding-bottom: 340px; }
+  .HeroL5_col:nth-child(n + 10) { display: none; }
+  .HeroL5_title { font-size: clamp(40px, 6vw, 56px); }
+  .HeroL5_body { font-size: 18px; line-height: 28px; }
+}
+
+/* ── Mobile: 4-column grid, stacked full-width CTAs ── */
+@media (max-width: 599px) {
+  .HeroL5_hero { padding-bottom: 360px; } /* room for signals below the 80px clear zone under the CTAs (+80 for more globe) */
+  .HeroL5_col:nth-child(n + 6) { display: none; }
+  .HeroL5_title { font-size: clamp(32px, 9.25vw, 40px); line-height: 1.1; }
+  .HeroL5_ctas { flex-direction: column; align-self: stretch; }
+  .HeroL5_ctas > * { width: 100%; }
+}
