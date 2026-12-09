@@ -3,8 +3,8 @@
 // Pre-fill: contact.html?interest=midaone|voice-by-mida|midacollect|midarecovery|… ticks that area (the site's
 // CTAs link here that way); without ?interest nothing is ticked.
 // Short fields pair up (name | email, company | job title, country | phone) and stack where the panel is narrow.
-// Areas of interest (at least one) is a fieldset of eight checkbox tiles; ticking Tyche or Developer/API shows a
-// note with a link to their own site. Then the message, then "How did you hear about us?" (optional).
+// Areas of interest (at least one) is a fieldset of eight checkbox tiles; ticking Developer/API shows a
+// note with a link to the API documentation. Then the message, then "How did you hear about us?" (optional).
 // Validation: a field is checked when the visitor leaves it after typing in it, and every field on send. On a
 // failed send the error summary opens the panel (role=alert, focused), with one link per field; values are kept.
 // Errors clear as they are fixed.
@@ -81,7 +81,6 @@
   // What is in the page, of the things that come and go.
   let summary = null; // the error summary: { box, count, noun, list, items }
   const messages = {}; // field → { p, text }: the message under a field
-  let tycheNote = null;
   let developerNote = null;
   let submitLabel = "Submit";
 
@@ -394,38 +393,22 @@
     return { li: h("li", null, link), text };
   }
 
-  /** What follows the area tiles: which elements describe the group, and the notes for Tyche and Developer/API
-   *  (each links to its own site). */
+  /** What follows the area tiles: which elements describe the group, and the note for Developer/API
+   *  (it links to the API documentation). */
   function renderAreaNotes() {
-    const tyche = values.interests.includes("Tyche");
     const developer = values.interests.includes("Developer/API");
     setAttribute(
       fieldset,
       "aria-describedby",
       describe(
         "interest",
-        ["contact-interest-help", tyche ? "contact-interest-tyche" : "", developer ? "contact-interest-dev" : ""]
+        ["contact-interest-help", developer ? "contact-interest-dev" : ""]
           .filter(Boolean)
           .join(" ")
       )
     );
 
     const newTab = () => h("span", { class: "visually-hidden" }, " (opens in a new tab)");
-    if (tyche && !tycheNote) {
-      tycheNote = h(
-        "p",
-        { id: "contact-interest-tyche", class: "ContactForm_note" },
-        "Tyche has its own website.",
-        " ",
-        h("a", { href: url(links.tyche), target: "_blank", rel: "noopener noreferrer" }, "Visit tychebanking.com", newTab()),
-        " ",
-        "if that’s where you meant to go, or carry on here."
-      );
-      fieldset.insertBefore(tycheNote, developerNote);
-    } else if (!tyche && tycheNote) {
-      tycheNote.remove();
-      tycheNote = null;
-    }
     if (developer && !developerNote) {
       developerNote = h(
         "p",
@@ -463,7 +446,7 @@
 
   // ── On load ──────────────────────────────────────────────────────────────────────────────────────────────────
   // The page is the same for every address, so the area that ?interest=… names is ticked here: the box is ticked
-  // by default, and its note (Tyche, Developer/API) is shown.
+  // by default, and its note (Developer/API) is shown.
   for (const box of boxes) if (values.interests.includes(box.value)) box.defaultChecked = true;
   renderAreaNotes();
   combobox.render(countryProps());
